@@ -1,0 +1,29 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large data & VM artifacts (NEVER commit)
+*.gz
+*.parquet
+*.iso
+*.vdi
+*.vmdk
+*.ova
+data/
+raw/
+vms/
+
+# Secrets & local kubeconfig
+.env
+*.pem
+*.key
+kubeconfig
+k3s.yaml
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
