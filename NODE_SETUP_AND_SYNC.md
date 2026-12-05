@@ -130,6 +130,15 @@ docker --version                           # Docker cài thành công
 ls -ld /data/minio/disk1 /data/minio/disk2 /data/spark-local  # Cả 3 thư mục tồn tại
 ```
 
+### 4.1. Tắt máy ảo an toàn & Lưu ý khi khởi động lại (lúc tập hợp 3 máy)
+- **Cách tắt chuẩn (KHÔNG bấm nút X chọn *Power off the machine* để tránh hỏng ổ đĩa/Docker):**
+  - Trong VM chạy: `sudo poweroff` *(hoặc từ Windows: `VBoxManage controlvm <vm> acpipowerbutton`, hoặc bấm X chọn **Send the shutdown signal**)*.
+- **Khuyến nghị tạo Snapshot sạch:** Sau khi tắt máy hoàn toàn, trong VirtualBox bấm **Snapshots → Take** đặt tên `clean-node-ready` (mất 2 giây) để nếu cấu hình K3s lỗi có thể quay lại trạng thái sạch ngay.
+- **Lưu ý quan trọng khi mang 3 máy ra mạng LAN chung để khởi động lại:**
+  1. **Đổi Card mạng Bridged (nếu chuyển từ Wi-Fi sang dây LAN):** Trước khi Start VM, vào **Settings → Network → Adapter 1** đổi trường **Name** sang đúng card **Ethernet** (hoặc card đang nối mạng LAN chung của 3 máy).
+  2. **Kiểm tra lại IP mới:** Do VM đang dùng DHCP, sang router/mạng khác IP sẽ đổi. Sau khi bật VM, chạy `hostname -I` để lấy IP LAN mới nhất trước khi cài/join K3s.
+  3. **Sửa lỗi lệch múi giờ/thời gian (nếu có):** K8s/MinIO rất nhạy cảm với lệch giờ giữa 3 node; đảm bảo 3 VM có mạng để tự đồng bộ NTP (`timedatectl status`).
+
 ---
 
 ## 5. Giai Đoạn Sau: Lệnh Ghép 3 Máy Thành Cluster K3s (Chưa Chạy Ngay)
