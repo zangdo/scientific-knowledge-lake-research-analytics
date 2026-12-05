@@ -1,0 +1,251 @@
+{
+  "manifest_version": 1,
+  "tier": "large",
+  "snapshot": {
+    "date": "2026-10-14",
+    "jsonl_manifest": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+    "parquet_manifest": "https://openalex.s3.amazonaws.com/data/parquet/manifest.json"
+  },
+  "selection_rule": {
+    "description": "Rank works partitions by eligible share (desc, ties newest first), keep share >= min_eligible_share, order files round-robin across partitions (k-th file of each partition in rank order), fill tiers greedily and nested (micro ⊆ small ⊆ medium ⊆ large) up to each compressed-size cap.",
+    "min_eligible_share": 0.3,
+    "year_range_for_etl_filter": [
+      2015,
+      2025
+    ],
+    "pool_partitions_ranked": [
+      "2026-09-30",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-09-21",
+      "2026-10-01",
+      "2026-08-23",
+      "2026-10-05",
+      "2026-05-21",
+      "2026-10-08",
+      "2026-07-29",
+      "2026-09-07",
+      "2026-10-03",
+      "2026-10-09",
+      "2026-08-28"
+    ]
+  },
+  "requires": [
+    "manifest_dimensions.json"
+  ],
+  "entities": {
+    "works": {
+      "format": "jsonl.gz",
+      "files": [
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0000.gz",
+          "content_length": 754615944,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0001.gz",
+          "content_length": 18583764,
+          "record_count": 9600
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0003.gz",
+          "content_length": 16793430,
+          "record_count": 9192
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0005.gz",
+          "content_length": 18971356,
+          "record_count": 10911
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-29/part_0000.gz",
+          "content_length": 540428182,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-29/part_0001.gz",
+          "content_length": 269111935,
+          "record_count": 189993
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-29/part_0003.gz",
+          "content_length": 253319336,
+          "record_count": 189570
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-23/part_0000.gz",
+          "content_length": 799463739,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-23/part_0001.gz",
+          "content_length": 377506876,
+          "record_count": 192748
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-28/part_0000.gz",
+          "content_length": 295535178,
+          "record_count": 204784
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-28/part_0001.gz",
+          "content_length": 294418538,
+          "record_count": 204406
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-07/part_0000.gz",
+          "content_length": 332986440,
+          "record_count": 264099
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-07/part_0001.gz",
+          "content_length": 333091597,
+          "record_count": 263103
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-21/part_0000.gz",
+          "content_length": 738180502,
+          "record_count": 392571
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-21/part_0001.gz",
+          "content_length": 742730658,
+          "record_count": 392275
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-21/part_0002.gz",
+          "content_length": 735827028,
+          "record_count": 391400
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-30/part_0000.gz",
+          "content_length": 985079418,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-30/part_0001.gz",
+          "content_length": 741730115,
+          "record_count": 301501
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-01/part_0000.gz",
+          "content_length": 583376950,
+          "record_count": 297402
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-01/part_0001.gz",
+          "content_length": 582027919,
+          "record_count": 296438
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-01/part_0002.gz",
+          "content_length": 588219672,
+          "record_count": 296993
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-03/part_0000.gz",
+          "content_length": 508568535,
+          "record_count": 243141
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-03/part_0001.gz",
+          "content_length": 509918901,
+          "record_count": 243775
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0000.gz",
+          "content_length": 694402264,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0001.gz",
+          "content_length": 157147493,
+          "record_count": 89784
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0002.gz",
+          "content_length": 705574174,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0003.gz",
+          "content_length": 136776892,
+          "record_count": 89019
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-06/part_0000.gz",
+          "content_length": 804751873,
+          "record_count": 387505
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-06/part_0001.gz",
+          "content_length": 799372797,
+          "record_count": 386993
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-06/part_0002.gz",
+          "content_length": 804686146,
+          "record_count": 387134
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-07/part_0000.gz",
+          "content_length": 541881176,
+          "record_count": 256779
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-07/part_0001.gz",
+          "content_length": 541001737,
+          "record_count": 255912
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-07/part_0002.gz",
+          "content_length": 543284593,
+          "record_count": 256809
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-08/part_0000.gz",
+          "content_length": 928439480,
+          "record_count": 338524
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-08/part_0001.gz",
+          "content_length": 928346816,
+          "record_count": 339160
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-09/part_0000.gz",
+          "content_length": 929809245,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-09/part_0001.gz",
+          "content_length": 451207090,
+          "record_count": 190132
+        }
+      ]
+    }
+  },
+  "totals": {
+    "files": 37,
+    "content_length": 19987167789,
+    "record_count": 10171653,
+    "estimated_eligible_works": 4801945,
+    "partitions": [
+      "2026-05-21",
+      "2026-07-29",
+      "2026-08-23",
+      "2026-08-28",
+      "2026-09-07",
+      "2026-09-21",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-03",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09"
+    ],
+    "cap_bytes": 20000000000
+  }
+}

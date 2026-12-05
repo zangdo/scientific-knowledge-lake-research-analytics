@@ -1,0 +1,91 @@
+{
+  "manifest_version": 1,
+  "tier": "small",
+  "snapshot": {
+    "date": "2026-10-14",
+    "jsonl_manifest": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+    "parquet_manifest": "https://openalex.s3.amazonaws.com/data/parquet/manifest.json"
+  },
+  "selection_rule": {
+    "description": "Rank works partitions by eligible share (desc, ties newest first), keep share >= min_eligible_share, order files round-robin across partitions (k-th file of each partition in rank order), fill tiers greedily and nested (micro ⊆ small ⊆ medium ⊆ large) up to each compressed-size cap.",
+    "min_eligible_share": 0.3,
+    "year_range_for_etl_filter": [
+      2015,
+      2025
+    ],
+    "pool_partitions_ranked": [
+      "2026-09-30",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-09-21",
+      "2026-10-01",
+      "2026-08-23",
+      "2026-10-05",
+      "2026-05-21",
+      "2026-10-08",
+      "2026-07-29",
+      "2026-09-07",
+      "2026-10-03",
+      "2026-10-09",
+      "2026-08-28"
+    ]
+  },
+  "requires": [
+    "manifest_dimensions.json"
+  ],
+  "entities": {
+    "works": {
+      "format": "jsonl.gz",
+      "files": [
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0001.gz",
+          "content_length": 18583764,
+          "record_count": 9600
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0003.gz",
+          "content_length": 16793430,
+          "record_count": 9192
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-05-21/part_0005.gz",
+          "content_length": 18971356,
+          "record_count": 10911
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-30/part_0000.gz",
+          "content_length": 985079418,
+          "record_count": 400000
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0001.gz",
+          "content_length": 157147493,
+          "record_count": 89784
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0003.gz",
+          "content_length": 136776892,
+          "record_count": 89019
+        },
+        {
+          "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-07/part_0000.gz",
+          "content_length": 541881176,
+          "record_count": 256779
+        }
+      ]
+    }
+  },
+  "totals": {
+    "files": 7,
+    "content_length": 1875233529,
+    "record_count": 865285,
+    "estimated_eligible_works": 563085,
+    "partitions": [
+      "2026-05-21",
+      "2026-09-30",
+      "2026-10-05",
+      "2026-10-07"
+    ],
+    "cap_bytes": 2000000000
+  }
+}
