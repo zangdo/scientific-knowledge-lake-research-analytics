@@ -84,6 +84,7 @@ Cài đủ 5 công cụ sau trên **cả 3 máy Windows** (bỏ qua công cụ n
    ```
    *(Hoặc tạo thủ công trong VirtualBox với: RAM 60–65% host, CPU 50–65% host, 120 GB VDI dynamic, Adapter 1 = **Bridged Adapter**).*
 3. Khởi động VM (`& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" startvm k3s-node-1`) và cài Ubuntu Server:
+   - **Mẹo cài siêu nhanh (~2–3 phút, tránh kẹt `vn.archive.ubuntu.com`):** Tạm ngắt mạng VM lúc cài (bỏ tích *Devices → Network → Connect Network Adapter* hoặc chạy `VBoxManage modifyvm <vm> --cableconnected1 off`) rồi chọn *Continue without network* — bộ cài sẽ lấy 100% gói từ file ISO 3.8 GB. Cài xong nhớ bật lại mạng!
    - Username: `bigdata`
    - Server name (hostname): `k3s-node-1` *(hoặc `2` / `3`)*
    - **BẮT BUỘC tích chọn:** `[X] Install OpenSSH server`
