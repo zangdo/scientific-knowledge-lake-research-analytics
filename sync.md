@@ -49,6 +49,22 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-06 — Máy 2 (Thành viên B) — Ngày 1 phần Data: khảo sát S3, manifest, ER + DDL
+- **Đã làm** (chi tiết trong [`docs/DATA_MODEL.md`](./docs/DATA_MODEL.md)):
+  - Khung project `uv` (`pyproject.toml`, `uv.lock`, `src/openalex_lake/`, `tests/`).
+  - Công cụ `uv run openalex-manifest`. Đã đóng băng `manifests/manifest_{micro,small,medium,large}.json` + `manifest_dimensions.json` cho snapshot **2026-10-14**.
+  - DDL Iceberg `sql/ddl/silver.sql` (9 bảng) + `sql/ddl/experiments.sql` (E1/E4). **Đã chạy thử trên Spark 3.5.6 + Iceberg 1.9.2** (trong VM node-2).
+- **Tier:** micro 0.21 GB / 119K works · small 1.88 GB / 865K · medium 7.99 GB / 4.07M · large 19.99 GB / 10.17M. Mọi tier đều cần thêm dimensions 0.57 GB + authors Parquet (chỉ các cột cần) 4.23 GB.
+- **Khác kế hoạch:** xem `docs/DATA_MODEL.md` Mục 5 (bố cục S3 mới, chọn phân vùng theo tỷ lệ đạt chuẩn thay vì "mới nhất", authors lấy từ Parquet + semi-join).
+- **Ghi chú cho Thành viên A (Downloader, Ngày 2):**
+  - Đọc `manifests/manifest_<tier>.json` + `manifests/manifest_dimensions.json`. `url` dạng `s3://openalex/...`, đổi sang `https://openalex.s3.amazonaws.com/...` nếu tải qua HTTP. Bucket công khai, không cần key (`--no-sign-request`).
+  - **Tải song song:** 1 luồng chỉ ~2 MB/s, 8 range-GET song song ~7.4 MB/s (đo từ mạng nhà Máy 2).
+  - Kiểm tra `content_length` từng file khớp manifest. Snapshot có thể bị thay sau **2027-01-13**, nên cần tải Bronze xong trước ngày đó.
+  - `authors`: `format: parquet` + `columns` (9 cột). Chỉ đọc các cột đó (pyarrow `read_table(columns=…)` hoặc Spark đọc thẳng `s3a://openalex/...` ẩn danh), khoảng 4.23 GB thay vì 74 GB.
+  - Đề xuất đường dẫn Bronze: `s3a://bronze/openalex/2026-10-14/{jsonl,parquet}/<entity>/updated_date=…/part_NNNN.*` (A chốt, ghi lại vào đây).
+  - Spark image: DDL đã kiểm tra với `iceberg-spark-runtime-3.5_2.12:1.9.2`. Nếu A chọn phiên bản khác thì báo B chạy lại kiểm tra.
+- **Máy 2:** VM node-2 đang **bật** (đã cài thêm `openjdk-17-jre-headless`, `uv` để chạy thử Spark local).
+
 ### 2026-12-05 — Máy 2 — Thêm luật "pull & đọc `.md` mới", sửa lịch sử 2 commit
 - Thêm vào Mục 1: trước khi làm bất cứ việc gì phải pull và đọc mọi file `.md` mới/bị sửa.
 - Đã đọc `docs/PROJECT_PLAN_7_DAYS.md` (Máy 1 push).
@@ -84,6 +100,8 @@
 | 6 | `VBoxManage modifyvm <vm> --cableconnected1 on` lỗi khi VM đang chạy | `modifyvm` chỉ dùng được khi VM tắt | Khi VM đang chạy: `VBoxManage controlvm <vm> setlinkstate1 on`. Khi VM tắt: `modifyvm` để lưu vĩnh viễn. |
 | 7 | Lúc boot có dòng đỏ `vmwgfx ... *ERROR* ... unsupported hypervisor` | Driver đồ họa VMSVGA trên VirtualBox | Vô hại, bỏ qua. |
 | 8 | VirtualBox chạy chậm / VM ì | Hyper-V/WSL2 (Docker Desktop) đang bật → VirtualBox chạy qua lớp Hyper-V | Kiểm tra `(Get-CimInstance Win32_ComputerSystem).HypervisorPresent` (nên là `False`). Máy 16 GB: **tắt Docker Desktop** khi chạy VM. |
+| 9 | PySpark trên Windows: `The system cannot find the file C:\Users\HOANG.` khi tạo SparkSession | Script `.cmd` của Spark vỡ khi đường dẫn user có dấu cách | Chạy Spark trong VM Linux (`ssh bigdata@<VM_IP>`, có `uv` + Java 17), hoặc đặt project/cache ở đường dẫn không có dấu cách. |
+| 10 | Python ghi danh sách URL rồi `curl` báo lỗi hết | Python trên Windows ghi `\r\n` → URL dính `\r` | `tr -d '\r' < file` trước khi đọc trong Git Bash. |
 
 ---
 
@@ -137,3 +155,6 @@ EOF
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
 - [ ] Chọn Master, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` (K3s server + 2 agent) → `kubectl get nodes` đủ 3 node `Ready`.
 - [ ] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
+- [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
+- [ ] (A) Ngày 2: Downloader theo `manifests/` (xem ghi chú cho A ở nhật ký 2026-12-06), tải Tier 0 (micro) + dimensions + authors.
+- [ ] (B) Ngày 2: PySpark ETL Bronze → Silver theo `docs/DATA_MODEL.md` Mục 4.3 + kiểm tra chất lượng (Mục 4.4), chạy thử trên micro.
