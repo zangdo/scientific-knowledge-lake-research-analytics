@@ -172,6 +172,7 @@ Kết quả kỳ vọng: cả 3 node (`k3s-node-1`, `k3s-node-2`, `k3s-node-3`) 
 
 - Mỗi máy sau khi hoàn thành **Bước 1 → Bước 4**, hãy cập nhật dòng tương ứng của mình trong bảng **Mục 7** bên dưới, rồi `git commit` và `git push` lên repo chung để các máy khác / agent khác biết trạng thái cụm.
 - **Không commit** file dữ liệu lớn (`.gz`, `.parquet`, ISO Ubuntu, file `.vdi`).
+- Nhật ký công việc từng node, thông tin truy cập (IP/SSH/snapshot) và các sự cố đã gặp được ghi trong **[`sync.md`](./sync.md)**. Đọc trước khi làm, ghi thêm sau khi làm.
 
 ---
 
@@ -180,5 +181,5 @@ Kết quả kỳ vọng: cả 3 node (`k3s-node-1`, `k3s-node-2`, `k3s-node-3`) 
 | Node | Chủ máy | Host OS / CPU / RAM | Ổ trống | VM Specs (vCPU / RAM / Disk) | Host Tools (`git/uv/kubectl/helm/VBox`) | VM `setup-node.sh` | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | `k3s-node-1` | Máy 1 (hiện tại) | Win 11 Home / i5-12450H (8C/12T) / 24 GB | C: 108 GB, D: 243 GB | **8 vCPU / 16 GB / 120 GB** (`D:\VMs\k3s-node-1`, Bridged) | **DONE** (`git 2.56.1`, `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.2`, `VBox 7.2.22`, `gh 2.106.1`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `118 GB`, `/data/*` OK) | `Ready for K3s Join` |
-| `k3s-node-2` | Máy 2 (Hoàng Hải) | Win 11 Home / i9-12900H (14C/20T) / 16 GB | C: 33 GB, D: 282 GB | **10 vCPU / 10 GB / 120 GB** (`D:\VMs\k3s-node-2`, Bridged) | **DONE** (`git 2.51.2`, `uv 0.13.13`, `kubectl 1.36.1`, `helm 4.3.2`, `VBox 7.2.22`, `gh 2.103.3`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `118 GB`, `/data/*` OK, snapshot `clean-node-ready`) | `Ready for K3s Join` |
+| `k3s-node-2` | Máy 2 | Win 11 Home / i9-12900H (14C/20T) / 16 GB | C: 33 GB, D: 282 GB | **10 vCPU / 10 GB / 120 GB** (`D:\VMs\k3s-node-2`, Bridged) | **DONE** (`git 2.51.2`, `uv 0.13.13`, `kubectl 1.36.1`, `helm 4.3.2`, `VBox 7.2.22`, `gh 2.103.3`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `118 GB`, `/data/*` OK, snapshot `clean-node-ready`) | `Ready for K3s Join` |
 | `k3s-node-3` | *(Điền tên)* | *(Chờ kiểm tra)* | *(Chờ)* | *(Chờ)* | Chưa cài | Chưa chạy | `Pending` |

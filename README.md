@@ -159,6 +159,7 @@ erDiagram
 .
 ├── README.md                    # Project overview, architecture & experiment matrix
 ├── NODE_SETUP_AND_SYNC.md       # Single Source of Truth for 3-node Windows -> K3s sync
+├── sync.md                      # Operational sync log: per-node access info, work log, known issues
 ├── scripts/
 │   ├── create-vm.ps1            # Automated VirtualBox Ubuntu 24.04 VM provisioning (Windows)
 │   └── setup-node.sh            # Universal Linux node preparation script (node-agnostic)

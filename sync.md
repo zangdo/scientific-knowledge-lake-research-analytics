@@ -1,0 +1,123 @@
+# Sync Log — Nhật Ký Đồng Bộ 3 Node
+
+> **Vai trò của file này:**
+> - [`NODE_SETUP_AND_SYNC.md`](./NODE_SETUP_AND_SYNC.md) là **hướng dẫn chuẩn** (cài gì, cài thế nào) + bảng trạng thái chính thức (Mục 7).
+> - `sync.md` (file này) là **nhật ký vận hành**: ai đã làm gì trên node nào, thông tin truy cập từng node, sự cố đã gặp & cách sửa, lệnh hay dùng.
+>
+> Người hoặc AI Agent nào bắt đầu làm việc trên bất kỳ máy nào: **đọc file này trước**, làm xong **ghi thêm 1 mục vào Mục 3**.
+
+---
+
+## 1. Quy Trình Đồng Bộ (Mỗi Phiên Làm Việc)
+
+1. **Trước khi làm:** `git pull --rebase` rồi đọc Mục 2 (trạng thái node) và Mục 3 (nhật ký gần nhất).
+2. **Trong khi làm:** gặp lỗi mới → ghi ngay vào Mục 4 (triệu chứng / nguyên nhân / cách sửa).
+3. **Sau khi làm:**
+   - Thêm 1 mục nhật ký vào **đầu** Mục 3 (mới nhất ở trên).
+   - Cập nhật Mục 2 nếu thông tin truy cập thay đổi (IP, snapshot, ...).
+   - Cập nhật bảng **Mục 7** trong `NODE_SETUP_AND_SYNC.md` nếu trạng thái node thay đổi.
+   - `git add` → `git commit` → `git push`.
+4. **Quy ước commit message:** `docs:` (tài liệu), `chore:` (cấu hình repo), `feat:` (manifest/code mới), `fix:` (sửa lỗi). Nhắc tên node khi liên quan, ví dụ `docs: mark k3s-node-3 ready for K3s join`.
+5. **KHÔNG commit:**
+   - Bí mật: K3s `node-token`, mật khẩu VM, `k3s.yaml`/kubeconfig (chứa chứng chỉ), access key MinIO.
+   - Dữ liệu lớn: `.gz`, `.parquet`, ISO, `.vdi`.
+
+---
+
+## 2. Thông Tin Truy Cập Từng Node
+
+> IP lấy qua DHCP nên **sẽ đổi** khi đổi mạng/router. Khi tập hợp 3 máy trên LAN chung, cập nhật lại cột IP.
+
+| Node | Máy | VM (VirtualBox) | MAC Adapter 1 | IP LAN gần nhất | SSH / sudo | Snapshot | Repo trong VM |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` | *(điền)* | *(điền)* | *(điền)* | *(điền)* | *(điền)* |
+| `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (10 vCPU / 10 GB / 120 GB) | `08:00:27:21:43:45` | `192.168.1.40` (mạng nhà Máy 2, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
+| `k3s-node-3` | *(chưa)* | — | — | — | — | — | — |
+
+---
+
+## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-05 — `k3s-node-2` (Máy 2) — Hoàn thành Bước 1 → 4, `Ready for K3s Join`
+- **Host:** Win 11 Home, i9-12900H (14C/20T), 16 GB RAM. Hyper-V/WSL2 tắt, VirtualBox chạy native.
+- **Bước 2:** cài `uv 0.13.13`, `helm 4.3.2`, `VirtualBox 7.2.22` (thêm vào User `PATH`). Có sẵn `git 2.51.2`, `kubectl 1.36.1` (bản đi kèm Docker Desktop).
+- **Bước 3:** ISO `ubuntu-24.04.5-live-server-amd64.iso` đã kiểm SHA256 khớp. `create-vm.ps1 -VmName k3s-node-2 -MemoryMB 10240 -Cpus 10`, Bridged qua *Killer E2600 Gigabit Ethernet*. Cài offline (ngắt cáp ảo), không LVM, `/` = 118 GB.
+- **Sau cài:** thêm netplan DHCP cho `enp0s3` (vì cài offline). Chép SSH key và bật sudo không mật khẩu (xem Mục 4, lỗi #3).
+- **Bước 4:** clone repo vào VM, chạy `sudo ./scripts/setup-node.sh` → OK. Reboot 1 lần.
+- **Definition of Ready:** PASS hết (hostname, IP `192.168.1.40`, Swap `0B`, `/` 118 GB, Docker `29.10.1` chạy không cần sudo, `/data/*` có đủ, `overlay` + `br_netfilter`, `ip_forward=1`, UFW tắt, NTP đã đồng bộ).
+- **Kết thúc:** tắt VM bằng ACPI, chụp snapshot `clean-node-ready`. VM hiện đang **tắt**.
+- **Khác so với hướng dẫn chuẩn:** thêm `/etc/sudoers.d/90-bigdata` (NOPASSWD) để agent tự động hóa được qua SSH.
+
+### 2026-12-05 — `k3s-node-1` (Máy 1) — Khởi tạo repo & hoàn thành node 1
+- Khởi tạo repo, `create-vm.ps1`, `setup-node.sh`, ép LF cho `*.sh` qua `.gitattributes`.
+- Thêm mẹo cài offline tránh kẹt `vn.archive.ubuntu.com` + lệnh netplan DHCP.
+- `k3s-node-1` đạt `Ready for K3s Join` (8 vCPU / 16 GB / 120 GB).
+- Thêm hướng dẫn tắt VM an toàn, snapshot, checklist khi khởi động lại trên LAN chung (Mục 4.1).
+
+---
+
+## 4. Sự Cố Đã Gặp & Cách Khắc Phục
+
+| # | Triệu chứng | Nguyên nhân | Cách sửa |
+| :-: | :--- | :--- | :--- |
+| 1 | Boot VM dừng ~2 phút ở `Job systemd-networkd-wait-online.service ... start running` | Cài offline nên Ubuntu chưa có cấu hình mạng | Không phải treo, đợi tự qua (~2 phút) rồi Enter để ra `login:`. Sau đó áp netplan DHCP (#2). |
+| 2 | Quét LAN không thấy VM; `ip -br link` thấy `enp0s3 DOWN` | Cài offline → không có netplan cho card mạng | `printf "network:\n  version: 2\n  ethernets:\n    enp0s3:\n      dhcp4: true\n" \| sudo tee /etc/netplan/01-netcfg.yaml && sudo chmod 600 /etc/netplan/01-netcfg.yaml && sudo netplan apply` |
+| 3 | Đã chép SSH key nhưng vẫn hỏi mật khẩu; `wc -c ~/.ssh/authorized_keys` ra **115** thay vì **111** | PowerShell (cửa sổ Admin) chèn **BOM** UTF-8 (`EF BB BF`, 3 byte) khi pipe `type key.pub \| ssh ...` | Trong VM: `sed -i 's/^\xEF\xBB\xBF//; s/\r$//' ~/.ssh/authorized_keys`. **Phòng tránh:** dùng lệnh không pipe ở Mục 5.3. |
+| 4 | `ssh host "... \"chuỗi\" ..."` từ PowerShell 5.1 báo `syntax error near unexpected token` | PowerShell 5.1 xóa dấu `"` lồng bên trong khi truyền tham số cho chương trình ngoài | Bên trong chỉ dùng nháy đơn `'`, hoặc chạy từ Git Bash: `ssh host 'bash -s' <<'EOF' ... EOF` |
+| 5 | `git` báo `detected dubious ownership in repository` | Ổ `D:` là hệ thống file không ghi nhận chủ sở hữu | `git config --global --add safe.directory '<đường dẫn repo, dùng dấu />'` |
+| 6 | `VBoxManage modifyvm <vm> --cableconnected1 on` lỗi khi VM đang chạy | `modifyvm` chỉ dùng được khi VM tắt | Khi VM đang chạy: `VBoxManage controlvm <vm> setlinkstate1 on`. Khi VM tắt: `modifyvm` để lưu vĩnh viễn. |
+| 7 | Lúc boot có dòng đỏ `vmwgfx ... *ERROR* ... unsupported hypervisor` | Driver đồ họa VMSVGA trên VirtualBox | Vô hại, bỏ qua. |
+| 8 | VirtualBox chạy chậm / VM ì | Hyper-V/WSL2 (Docker Desktop) đang bật → VirtualBox chạy qua lớp Hyper-V | Kiểm tra `(Get-CimInstance Win32_ComputerSystem).HypervisorPresent` (nên là `False`). Máy 16 GB: **tắt Docker Desktop** khi chạy VM. |
+
+---
+
+## 5. Lệnh Hay Dùng
+
+### 5.1. Bật / tắt / snapshot VM (PowerShell trên Windows)
+```powershell
+VBoxManage startvm k3s-node-2 --type headless          # Bật không mở cửa sổ
+VBoxManage controlvm k3s-node-2 acpipowerbutton        # Tắt an toàn (ACPI)
+VBoxManage snapshot k3s-node-2 list                    # Xem snapshot
+VBoxManage snapshot k3s-node-2 restore clean-node-ready  # Khôi phục (VM phải đang tắt)
+```
+
+### 5.2. Tìm IP của VM trên LAN theo MAC (khi chưa vào được console)
+```powershell
+# Đổi 192.168.1 thành dải mạng hiện tại của máy Windows
+$jobs = 1..254 | ForEach-Object { (New-Object System.Net.NetworkInformation.Ping).SendPingAsync("192.168.1.$_", 500) }
+[Threading.Tasks.Task]::WaitAll($jobs) 2>$null
+Get-NetNeighbor -AddressFamily IPv4 | Where-Object { $_.LinkLayerAddress -like '08-00-27*' } | Select-Object IPAddress, LinkLayerAddress
+```
+*(`08-00-27` là tiền tố MAC của VirtualBox.)*
+
+### 5.3. Chép SSH key từ Windows vào VM (không bị lỗi BOM)
+Chạy trong PowerShell, nhập mật khẩu VM 1 lần:
+```powershell
+ssh bigdata@<VM_IP> "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo '$(Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub)' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+*(Chưa có key thì tạo trước: `ssh-keygen -t ed25519`.)*
+
+### 5.4. (Tùy chọn) Cho phép sudo không mật khẩu để agent tự động hóa
+```powershell
+ssh -t bigdata@<VM_IP> "echo 'bigdata ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/90-bigdata && sudo chmod 440 /etc/sudoers.d/90-bigdata"
+```
+
+### 5.5. Chạy lại checklist Definition of Ready từ xa (Git Bash)
+```bash
+ssh bigdata@<VM_IP> 'bash -s' <<'EOF'
+hostname; ip -4 addr show | grep inet; free -h; df -h /
+docker --version; ls -ld /data/minio/disk1 /data/minio/disk2 /data/spark-local
+lsmod | grep -E "^(overlay|br_netfilter)" | cut -d" " -f1; sysctl -n net.ipv4.ip_forward
+sudo ufw status; timedatectl show -p NTPSynchronized
+EOF
+```
+
+---
+
+## 6. Việc Tiếp Theo
+
+- [ ] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
+- [ ] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
+- [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
+- [ ] Chọn Master, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` (K3s server + 2 agent) → `kubectl get nodes` đủ 3 node `Ready`.
+- [ ] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
