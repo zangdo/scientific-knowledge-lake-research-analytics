@@ -163,10 +163,14 @@ erDiagram
 ├── scripts/
 │   ├── create-vm.ps1            # Automated VirtualBox Ubuntu 24.04 VM provisioning (Windows)
 │   └── setup-node.sh            # Universal Linux node preparation script (node-agnostic)
+├── pyproject.toml / uv.lock     # uv project (Python tooling: manifests, ETL, analytics)
+├── src/openalex_lake/           # manifest.py (subset manifests); (Upcoming) Spark ETL & analytics jobs
+├── manifests/                   # Frozen subset manifests (micro/small/medium/large + dimensions) for snapshot 2026-10-14
+├── sql/ddl/                     # Iceberg DDL: silver.sql (curated layer), experiments.sql (E1/E4 layouts)
+├── tests/                       # pytest (uv run pytest)
 ├── k8s/                         # (Upcoming) K3s manifests for MinIO, Iceberg REST, Spark, Trino, Superset
-├── src/                         # (Upcoming) Python OpenAlex downloader (uv), Spark ETL & analytics jobs
 ├── benchmarks/                  # (Upcoming) Automated experiment harness & Spark History metrics collector
-└── docs/                        # (Upcoming) Execution plans, DAG screenshots, charts & final report
+└── docs/                        # 7-day plan, DATA_MODEL.md (survey, subset strategy, ER, DDL); (Upcoming) report
 ```
 
 ---
