@@ -10,7 +10,18 @@
 
 ## 1. Quy Trình Đồng Bộ (Mỗi Phiên Làm Việc)
 
-1. **Trước khi làm:** `git pull --rebase` rồi đọc Mục 2 (trạng thái node) và Mục 3 (nhật ký gần nhất).
+1. **Trước khi làm BẤT CỨ việc gì (bắt buộc với cả người và AI Agent):**
+   - Pull về và liệt kê các file `.md` mới/bị sửa:
+     ```bash
+     # Git Bash
+     old=$(git rev-parse HEAD); git pull --rebase; git diff --name-status "$old" HEAD -- '*.md'
+     ```
+     ```powershell
+     # PowerShell
+     $old = git rev-parse HEAD; git pull --rebase; git diff --name-status $old HEAD -- '*.md'
+     ```
+   - **Thấy file `.md` nào mới (`A`) hoặc bị sửa (`M`) → phải đọc ngay**, trước khi làm việc khác: file mới đọc toàn bộ, file sửa xem `git diff $old HEAD -- <file>`.
+   - Sau đó đọc Mục 2 (thông tin truy cập node) và Mục 3 (nhật ký gần nhất).
 2. **Trong khi làm:** gặp lỗi mới → ghi ngay vào Mục 4 (triệu chứng / nguyên nhân / cách sửa).
 3. **Sau khi làm:**
    - Thêm 1 mục nhật ký vào **đầu** Mục 3 (mới nhất ở trên).
@@ -37,6 +48,11 @@
 ---
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-05 — Máy 2 — Thêm luật "pull & đọc `.md` mới", sửa lịch sử 2 commit
+- Thêm vào Mục 1: trước khi làm bất cứ việc gì phải pull và đọc mọi file `.md` mới/bị sửa.
+- Đã đọc `docs/PROJECT_PLAN_7_DAYS.md` (Máy 1 push).
+- **Force-push trên `main`:** viết lại message 2 commit của Máy 2 (bỏ dòng `Co-Authored-By`), nội dung file không đổi: `f1f749d` → `611edc5`, `c2e6fac` → `4dd90ff`. Ai đã pull 2 commit cũ thì chạy `git fetch && git reset --hard origin/main` (khi không có thay đổi chưa commit).
 
 ### 2026-12-05 — `k3s-node-2` (Máy 2) — Hoàn thành Bước 1 → 4, `Ready for K3s Join`
 - **Host:** Win 11 Home, i9-12900H (14C/20T), 16 GB RAM. Hyper-V/WSL2 tắt, VirtualBox chạy native.
