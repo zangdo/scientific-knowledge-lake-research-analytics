@@ -84,7 +84,10 @@ Cài đủ 5 công cụ sau trên **cả 3 máy Windows** (bỏ qua công cụ n
    ```
    *(Hoặc tạo thủ công trong VirtualBox với: RAM 60–65% host, CPU 50–65% host, 120 GB VDI dynamic, Adapter 1 = **Bridged Adapter**).*
 3. Khởi động VM (`& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" startvm k3s-node-1`) và cài Ubuntu Server:
-   - **Mẹo cài siêu nhanh (~2–3 phút, tránh kẹt `vn.archive.ubuntu.com`):** Tạm ngắt mạng VM lúc cài (bỏ tích *Devices → Network → Connect Network Adapter* hoặc chạy `VBoxManage modifyvm <vm> --cableconnected1 off`) rồi chọn *Continue without network* — bộ cài sẽ lấy 100% gói từ file ISO 3.8 GB. Cài xong nhớ bật lại mạng!
+   - **Mẹo cài siêu nhanh (~2–3 phút, tránh kẹt `vn.archive.ubuntu.com`):** Tạm ngắt mạng VM lúc cài (bỏ tích *Devices → Network → Connect Network Adapter* hoặc chạy `VBoxManage modifyvm <vm> --cableconnected1 off`) rồi chọn *Continue without network* — bộ cài sẽ lấy 100% gói từ file ISO 3.8 GB. Cài xong bật lại mạng (`setlinkstate1 on`); nếu `ip -4 addr` chưa có IP LAN, chạy nhanh trong VM:
+     ```bash
+     printf "network:\n  version: 2\n  ethernets:\n    enp0s3:\n      dhcp4: true\n" | sudo tee /etc/netplan/01-netcfg.yaml && sudo chmod 600 /etc/netplan/01-netcfg.yaml && sudo netplan apply
+     ```
    - Username: `bigdata`
    - Server name (hostname): `k3s-node-1` *(hoặc `2` / `3`)*
    - **BẮT BUỘC tích chọn:** `[X] Install OpenSSH server`
@@ -167,6 +170,6 @@ Kết quả kỳ vọng: cả 3 node (`k3s-node-1`, `k3s-node-2`, `k3s-node-3`) 
 
 | Node | Chủ máy | Host OS / CPU / RAM | Ổ trống | VM Specs (vCPU / RAM / Disk) | Host Tools (`git/uv/kubectl/helm/VBox`) | VM `setup-node.sh` | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `k3s-node-1` | Máy 1 (hiện tại) | Win 11 Home / i5-12450H (8C/12T) / 24 GB | C: 108 GB, D: 243 GB | **8 vCPU / 16 GB / 120 GB** (`D:\VMs\k3s-node-1`, Bridged) | **DONE** (`git 2.56.1`, `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.2`, `VBox 7.2.22`) | Chưa chạy | `VM Created — Chờ cài Ubuntu & Bước 4` |
+| `k3s-node-1` | Máy 1 (hiện tại) | Win 11 Home / i5-12450H (8C/12T) / 24 GB | C: 108 GB, D: 243 GB | **8 vCPU / 16 GB / 120 GB** (`D:\VMs\k3s-node-1`, Bridged) | **DONE** (`git 2.56.1`, `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.2`, `VBox 7.2.22`, `gh 2.106.1`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `118 GB`, `/data/*` OK) | `Ready for K3s Join` |
 | `k3s-node-2` | *(Điền tên)* | *(Chờ kiểm tra)* | *(Chờ)* | *(Chờ)* | Chưa cài | Chưa chạy | `Pending` |
 | `k3s-node-3` | *(Điền tên)* | *(Chờ kiểm tra)* | *(Chờ)* | *(Chờ)* | Chưa cài | Chưa chạy | `Pending` |
