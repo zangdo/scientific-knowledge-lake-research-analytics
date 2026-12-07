@@ -15,6 +15,12 @@ data/
 raw/
 vms/
 
+# Local Spark / pipeline run artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+reports/
+
 # Secrets & local kubeconfig
 .env
 *.pem

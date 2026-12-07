@@ -158,3 +158,20 @@ CREATE TABLE IF NOT EXISTS lake.silver.topics (
     updated_date                  DATE
 ) USING iceberg
 TBLPROPERTIES ('format-version' = '2', 'write.parquet.compression-codec' = 'zstd');
+
+-- ----------------------------------------------------------------------------- data quality
+-- Appended by the Silver ETL (src/openalex_lake/etl/quality.py): one row per check per run, plus
+-- one 'run_report' row whose `details` holds the full run report (JSON).
+CREATE TABLE IF NOT EXISTS lake.silver.dq_report (
+    run_id                        STRING  NOT NULL,
+    run_ts                        TIMESTAMP,
+    tier                          STRING,
+    table_name                    STRING,
+    check_name                    STRING,
+    value                         BIGINT,
+    denominator                   BIGINT,
+    ratio                         DOUBLE,
+    status                        STRING  COMMENT 'ok | warn | fail | info',
+    details                       STRING  COMMENT 'JSON'
+) USING iceberg
+TBLPROPERTIES ('format-version' = '2', 'write.parquet.compression-codec' = 'zstd');

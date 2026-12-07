@@ -9,12 +9,17 @@ dependencies = []
 [project.optional-dependencies]
 # Only needed to measure projected Parquet sizes (openalex-manifest --measure-authors).
 parquet = ["pyarrow>=17"]
+# Local Spark runs (ETL / Gold / benchmarks). On K3s the Spark image provides PySpark instead.
+spark = ["pyspark==3.5.6"]
 
 [project.scripts]
 openalex-manifest = "openalex_lake.manifest:main"
+openalex-silver = "openalex_lake.etl.silver:main"
+openalex-gold = "openalex_lake.etl.gold:main"
+openalex-bench = "openalex_lake.bench.runner:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "sqlglot>=25"]
 
 [build-system]
 requires = ["hatchling"]
@@ -23,5 +28,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/openalex_lake"]
 
+# Ship SQL scripts and frozen manifests inside the package (resolved by openalex_lake.resources).
+[tool.hatch.build.targets.wheel.force-include]
+"sql" = "openalex_lake/sql"
+"manifests" = "openalex_lake/manifests"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["spark: needs pyspark + Java 17 (run in the Linux VM: uv run --extra spark pytest -m spark)"]
