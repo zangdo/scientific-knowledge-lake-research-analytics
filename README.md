@@ -163,14 +163,21 @@ erDiagram
 ├── scripts/
 │   ├── create-vm.ps1            # Automated VirtualBox Ubuntu 24.04 VM provisioning (Windows)
 │   └── setup-node.sh            # Universal Linux node preparation script (node-agnostic)
-├── pyproject.toml / uv.lock     # uv project (Python tooling: manifests, ETL, analytics)
-├── src/openalex_lake/           # manifest.py (subset manifests); (Upcoming) Spark ETL & analytics jobs
+├── pyproject.toml / uv.lock     # uv project (Python tooling: manifests, ETL, analytics, benchmarks)
+├── src/openalex_lake/
+│   ├── manifest.py              # Deterministic subset manifests (openalex-manifest)
+│   ├── etl/                     # Bronze -> Silver (openalex-silver) + data quality, Silver -> Gold (openalex-gold)
+│   └── bench/                   # Benchmark harness E1-E4 (openalex-bench) + Spark REST metrics collector
+├── jobs/                        # spark-submit entry points (silver.py, gold.py, bench.py)
 ├── manifests/                   # Frozen subset manifests (micro/small/medium/large + dimensions) for snapshot 2026-10-14
-├── sql/ddl/                     # Iceberg DDL: silver.sql (curated layer), experiments.sql (E1/E4 layouts)
-├── tests/                       # pytest (uv run pytest)
+├── sql/
+│   ├── ddl/                     # Iceberg DDL: silver.sql (curated layer + dq_report), experiments.sql (E1/E4 layouts)
+│   ├── gold/                    # Spark SQL Gold tables for the 5 analytics groups
+│   └── analytics/trino/         # Interactive Trino queries (Superset datasets)
+├── tests/                       # pytest: pure-Python units + Spark end-to-end (-m spark)
 ├── k8s/                         # (Upcoming) K3s manifests for MinIO, Iceberg REST, Spark, Trino, Superset
-├── benchmarks/                  # (Upcoming) Automated experiment harness & Spark History metrics collector
-└── docs/                        # 7-day plan, DATA_MODEL.md (survey, subset strategy, ER, DDL); (Upcoming) report
+├── benchmarks/                  # Experiment results (CSV/JSONL + plans); results-dev/ = local dry runs
+└── docs/                        # 7-day plan, DATA_MODEL.md, ETL_ANALYTICS_BENCHMARKS.md; (Upcoming) report
 ```
 
 ---

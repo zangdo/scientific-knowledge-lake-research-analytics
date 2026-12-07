@@ -42,12 +42,27 @@
 | Node | Máy | VM (VirtualBox) | MAC Adapter 1 | IP LAN gần nhất | SSH / sudo | Snapshot | Repo trong VM |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` | *(điền)* | *(điền)* | *(điền)* | *(điền)* | *(điền)* |
-| `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (10 vCPU / 10 GB / 120 GB) | `08:00:27:21:43:45` | `192.168.1.40` (mạng nhà Máy 2, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
+| `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (**6 vCPU** / 10 GB / 120 GB) | `08:00:27:21:43:45` | `192.168.1.40` (mạng nhà Máy 2, 2026-12-05). **Tạm thời (2026-12-07):** NIC1 = NAT, SSH `ssh -p 2222 bigdata@127.0.0.1` từ chính Máy 2 (xem Mục 4, lỗi #12) | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
 | `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (6 vCPU / 20 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | `192.168.4.108` (qua `198.18.0.22` Cloudflare Tunnel) | Key `duality` & `id_ed25519`; `bigdata` sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4` |
 
 ---
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-07 — Máy 2 (Thành viên B) — Ngày 2–4 phần Data: ETL Silver/Gold, 5 nhóm phân tích, harness E1–E4
+- **VM node-2:** đổi **10 → 6 vCPU** (RAM 10 GB giữ nguyên) cho đồng bộ 3 máy. Đang ở Wi-Fi trường nên NIC1 tạm là **NAT + chuyển cổng SSH** (`ssh -p 2222 bigdata@127.0.0.1`, xem Mục 4, lỗi #12). Khi gom 3 máy về LAN phải đổi lại Bridged (Ethernet).
+- **Đã làm** (hướng dẫn chạy + thiết kế: [`docs/ETL_ANALYTICS_BENCHMARKS.md`](./docs/ETL_ANALYTICS_BENCHMARKS.md)):
+  - `openalex-silver`: Bronze → Silver (9 bảng) + bảng kiểm tra chất lượng `lake.silver.dq_report`.
+  - `openalex-gold` + `sql/gold/`: 15 bảng Gold cho 5 nhóm phân tích. `sql/analytics/trino/`: 17 truy vấn cho Superset.
+  - `openalex-bench`: harness E1–E4 (đo qua Spark REST API, ghi `runs.csv` + bảng `lake.bench.runs`), `skew-profile` cho E3.
+  - `jobs/{silver,gold,bench}.py`: entry point cho `spark-submit`. Test: 16 unit (Windows) + 3 Spark end-to-end (VM) đều PASS.
+- **Chạy thử tier micro trong VM** (`local[6]`, catalog Hadoop local, Bronze tải về `/data/bronze`): Silver 46,098 works đạt chuẩn / 119,487 dòng Bronze, 0 bản trùng, ~105 s. Gold 15 bảng ~47 s. Benchmark E1–E4 chạy hết (`benchmarks/results-dev/micro/`, chỉ để kiểm tra harness, không dùng số liệu cho báo cáo).
+- **Phát hiện từ dữ liệu thật:**
+  - ~3–6% authorship trong OpenAlex có `author.id = null` (tác giả chưa định danh). ETL giữ lại vì vẫn dùng được cho thống kê cơ quan / quốc gia.
+  - `authors` phải đọc **đủ 517 file** Parquet mới có coverage đúng. Đọc 3 file → 0 tác giả khớp.
+  - `cited_in_subset` của micro chỉ ~0.1%, nên `citation_flow` chỉ có ý nghĩa ở tier lớn.
+- **Cần A (Ngày 2–3):** Spark image có code repo + JAR Iceberg/S3; catalog REST tên `lake`; catalog Trino cũng tên **`lake`**; Bronze theo đường dẫn `s3a://bronze/openalex/2026-10-14/{jsonl,parquet}/...` (hoặc báo B đường dẫn khác để truyền `--bronze-root`). Danh sách conf: tài liệu trên, Mục 2.2.
+- **Chưa làm (để Ngày 5–7):** chạy chính thức trên cluster (Small/Medium/Large), phân tích kết quả, biểu đồ, báo cáo.
 
 ### 2026-12-07 — `k3s-node-3` (Máy 3 / `DESKTOP-MHFC8K5`) — Hoàn thành Bước 1 → 4, `Ready for K3s Join`
 - **Host:** Win 11 Pro, i7-12850HX (16C/24T), 32 GB RAM, `D:` trống 472 GB. Truy cập từ xa qua Cloudflare Zero Trust (`bulubulu-balabala`, `198.18.0.22`).
@@ -109,6 +124,8 @@
 | 9 | PySpark trên Windows: `The system cannot find the file C:\Users\HOANG.` khi tạo SparkSession | Script `.cmd` của Spark vỡ khi đường dẫn user có dấu cách | Chạy Spark trong VM Linux (`ssh bigdata@<VM_IP>`, có `uv` + Java 17), hoặc đặt project/cache ở đường dẫn không có dấu cách. |
 | 10 | Python ghi danh sách URL rồi `curl` báo lỗi hết | Python trên Windows ghi `\r\n` → URL dính `\r` | `tr -d '\r' < file` trước khi đọc trong Git Bash. |
 | 11 | VM trên host bật WSL2/Hyper-V (`HypervisorPresent=True`) bị `cpu_stopper_thread` / `soft lockup` khi boot | VirtualBox chạy chế độ NEM với quá nhiều vCPU (`12`) + controller `LsiLogic` | Chuyển disk controller sang `SATA (IntelAhci)`, giảm xuống `4 vCPU` và bật `--paravirtprovider hyperv`. |
+| 12 | Mang laptop sang mạng khác (vd. Wi-Fi trường `Hust.Student`, /16, cách ly client): VM Bridged không có IP / không SSH được | Card Bridged trỏ vào Ethernet đã rút dây; bridge qua Wi-Fi trên mạng công cộng thường bị chặn | Khi **chỉ cần làm việc trên 1 máy**: đổi NIC1 sang NAT + chuyển cổng SSH: `VBoxManage controlvm <vm> nic1 nat`, `VBoxManage controlvm <vm> natpf1 "ssh,tcp,127.0.0.1,2222,,22"`, `setlinkstate1 off` rồi `on` → `ssh -p 2222 bigdata@127.0.0.1`. **Trước khi join K3s** đổi lại Bridged (Ethernet): tắt VM, `VBoxManage modifyvm <vm> --nic1 bridged --bridgeadapter1 "<card Ethernet>"`. |
+| 13 | Đổi số vCPU báo lỗi khi VM đang chạy / đang "saved" | `modifyvm` cần VM tắt hẳn | Bật VM, tắt bằng ACPI (`controlvm <vm> acpipowerbutton`), rồi `modifyvm <vm> --cpus N`. Snapshot `clean-node-ready` vẫn lưu cấu hình cũ (10 vCPU): nếu restore thì chạy lại `--cpus 6`. |
 
 ---
 
@@ -160,8 +177,12 @@ EOF
 - [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
 - [ ] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
-- [x] Chọn Master: **chốt `k3s-node-3` (`DESKTOP-MHFC8K5` — 6 vCPU / 20 GB RAM, chạy 24/7)** làm K3s Master (Control Plane); `k3s-node-1` (8 vCPU / 16 GB) & `k3s-node-2` (10 vCPU / 10 GB) làm Workers. Khi tập hợp LAN, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` → `kubectl get nodes` đủ 3 node `Ready`.
+- [x] Chọn Master: **chốt `k3s-node-3` (`DESKTOP-MHFC8K5` — 6 vCPU / 20 GB RAM, chạy 24/7)** làm K3s Master (Control Plane); `k3s-node-1` (8 vCPU / 16 GB) & `k3s-node-2` (6 vCPU / 10 GB) làm Workers. Khi tập hợp LAN, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` → `kubectl get nodes` đủ 3 node `Ready`.
 - [ ] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
 - [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
 - [ ] (A) Ngày 2: Downloader theo `manifests/` (xem ghi chú cho A ở nhật ký 2026-12-06), tải Tier 0 (micro) + dimensions + authors.
-- [ ] (B) Ngày 2: PySpark ETL Bronze → Silver theo `docs/DATA_MODEL.md` Mục 4.3 + kiểm tra chất lượng (Mục 4.4), chạy thử trên micro.
+- [x] (B) Ngày 2: PySpark ETL Bronze → Silver theo `docs/DATA_MODEL.md` Mục 4.3 + kiểm tra chất lượng (Mục 4.4), chạy thử trên micro.
+- [x] (B) Ngày 3–4: Gold + 5 nhóm truy vấn phân tích (Spark SQL + Trino), harness benchmark E1–E4 + `skew-profile` (chạy thử micro trong 1 VM).
+- [ ] (A) Spark image + catalog `lake` (Iceberg REST) + MinIO + Trino catalog `lake`, rồi chạy `jobs/silver.py --tier micro` trên cluster (xem `docs/ETL_ANALYTICS_BENCHMARKS.md` Mục 2.2).
+- [ ] (B) Ngày 5–6: chạy chính thức E1–E4 trên cluster (Small/Medium/Large), hỗ trợ A chạy E5. Ngày 7: phân tích + báo cáo.
+- [ ] (Máy 2) Khi gom về LAN: tắt VM node-2, đổi NIC1 từ NAT về Bridged (Ethernet), kiểm tra IP ở Mục 2.

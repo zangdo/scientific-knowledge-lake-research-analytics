@@ -53,7 +53,7 @@
    - Giữ các phân vùng có tỷ lệ đạt chuẩn **≥ 0.30** (14 phân vùng), xếp hạng theo tỷ lệ giảm dần (hòa thì phân vùng mới hơn đứng trước).
    - Sắp file **xen kẽ giữa các phân vùng** (file thứ k của mỗi phân vùng theo thứ hạng), để mỗi tier trộn nhiều đợt cập nhật.
    - Lấy file tham lam và **lồng nhau** (micro ⊆ small ⊆ medium ⊆ large) cho tới trần dung lượng nén của từng tier (cận trên trong kế hoạch).
-4. **ETL** vẫn lọc `publication_year ∈ [2015, 2025]` như kế hoạch. Các works chưa đạt chuẩn khác vẫn nằm ở Bronze và được thống kê trong data-quality report.
+4. **ETL** (`openalex-silver --scope research`, mặc định) đưa vào Silver đúng tập works **đạt chuẩn** như trên, tức lọc năm `[2015, 2025]` như kế hoạch cộng loại bài. Works không đạt chuẩn vẫn nằm ở Bronze và được đếm theo từng lý do loại trong data-quality report. `--scope year` chỉ lọc năm (giữ mọi `type`) khi cần thêm khối lượng. Chi tiết: [`ETL_ANALYTICS_BENCHMARKS.md`](./ETL_ANALYTICS_BENCHMARKS.md).
 
 ### 2.2. Kết quả (snapshot 2026-10-14)
 
@@ -89,7 +89,7 @@ uv run pytest      # test tính lồng nhau / không vượt trần / tất đ�
 | :--- | :--- | :--- | :--- |
 | **Bronze** | File gốc theo manifest, giữ nguyên đường dẫn `updated_date=.../part_NNNN` | JSONL `.gz` (works, dims), Parquet chỉ các cột cần (authors) | Downloader (A) |
 | **Silver** | Bảng đã làm sạch, tách mảng lồng thành bảng cầu, ID chuẩn hóa | Iceberg (Parquet + zstd) | Spark ETL (B) |
-| **Gold** | Bảng tổng hợp cho 5 nhóm phân tích và dashboard | Iceberg | Spark ETL (B), Ngày 3 |
+| **Gold** | Bảng tổng hợp cho 5 nhóm phân tích và dashboard (`sql/gold/`, 15 bảng) | Iceberg | Spark SQL (B) |
 
 **Đề xuất đường dẫn Bronze trên MinIO** (A chốt): `s3a://bronze/openalex/2026-10-14/jsonl/<entity>/updated_date=…/part_NNNN.gz` và `s3a://bronze/openalex/2026-10-14/parquet/authors/updated_date=…/part_NNNN.parquet`.
 
@@ -220,7 +220,7 @@ Các biến thể cho thí nghiệm (`sql/ddl/experiments.sql`, tạo bằng CTA
 | `sources.host_organization_id` | `host_organization` | |
 | `topics.{subfield,field,domain}_{id,name}` | `{subfield,field,domain}.{id,display_name}` | id chỉ giữ số |
 
-### 4.4. Kiểm tra chất lượng dữ liệu (làm trong ETL, Ngày 2)
+### 4.4. Kiểm tra chất lượng dữ liệu (đã cài trong ETL → bảng `lake.silver.dq_report`, xem [`ETL_ANALYTICS_BENCHMARKS.md`](./ETL_ANALYTICS_BENCHMARKS.md) Mục 3.3)
 - Khóa NULL / trùng: `work_id` (một work có thể nằm ở nhiều phân vùng không → kiểm tra trùng), `author_id` NULL (~0.5% trong mẫu).
 - `publication_year` ngoài [2015, 2025]: đếm và loại khỏi Silver.
 - Khóa ngoại mồ côi: `primary_topic_id ∉ topics`, `source_id ∉ sources`, `institution_id ∉ institutions`.
