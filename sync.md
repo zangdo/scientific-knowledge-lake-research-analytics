@@ -43,11 +43,17 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` | *(điền)* | *(điền)* | *(điền)* | *(điền)* | *(điền)* |
 | `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (10 vCPU / 10 GB / 120 GB) | `08:00:27:21:43:45` | `192.168.1.40` (mạng nhà Máy 2, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
-| `k3s-node-3` | *(chưa)* | — | — | — | — | — | — |
+| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | `192.168.4.108` (qua `198.18.0.22` Cloudflare Tunnel) | Key `duality` & `id_ed25519`; `bigdata` sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4` |
 
 ---
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-07 — `k3s-node-3` (Máy 3 / `DESKTOP-MHFC8K5`) — Hoàn thành Bước 1 → 4, `Ready for K3s Join`
+- **Host:** Win 11 Pro, i7-12850HX (16C/24T), 32 GB RAM, `D:` trống 472 GB. Truy cập từ xa qua Cloudflare Zero Trust (`bulubulu-balabala`, `198.18.0.22`).
+- **Bước 2:** cài `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.3`, `VirtualBox 7.2.22`; đã có `git 2.56.1`. Clone repo vào `D:\Project4`.
+- **Bước 3–4 (Headless CLI):** dùng `noble-server-cloudimg-amd64.ova` (563 MB) + `seed.iso` (`cidata`, user `bigdata`, SSH keys, DHCP) + `120 GB` VDI, chạy `setup-node.sh` → Docker `29.10.1`, Swap `0B`, `/` `116 GB`, `/data/minio/disk{1,2}` & `/data/spark-local` OK, UFW tắt.
+- **Lưu ý sự cố đã xử lý:** do host bật WSL2 (`HypervisorPresent=True`), VM ban đầu dùng `12 vCPU` + `LsiLogic` bị soft-lockup; đã chuyển ổ đĩa sang `SATA (IntelAhci)`, `4 vCPU / 16 GB RAM`, `--paravirtprovider hyperv` → boot nhanh và SSH ổn định (xem Mục 4, lỗi #11). Đã đổi hostname thành `k3s-node-3` để không trùng với `k3s-node-2` của Máy 2. VM hiện đang **bật** tại `192.168.4.108`.
 
 ### 2026-12-06 — Máy 2 (Thành viên B) — Ngày 1 phần Data: khảo sát S3, manifest, ER + DDL
 - **Đã làm** (chi tiết trong [`docs/DATA_MODEL.md`](./docs/DATA_MODEL.md)):
@@ -102,6 +108,7 @@
 | 8 | VirtualBox chạy chậm / VM ì | Hyper-V/WSL2 (Docker Desktop) đang bật → VirtualBox chạy qua lớp Hyper-V | Kiểm tra `(Get-CimInstance Win32_ComputerSystem).HypervisorPresent` (nên là `False`). Máy 16 GB: **tắt Docker Desktop** khi chạy VM. |
 | 9 | PySpark trên Windows: `The system cannot find the file C:\Users\HOANG.` khi tạo SparkSession | Script `.cmd` của Spark vỡ khi đường dẫn user có dấu cách | Chạy Spark trong VM Linux (`ssh bigdata@<VM_IP>`, có `uv` + Java 17), hoặc đặt project/cache ở đường dẫn không có dấu cách. |
 | 10 | Python ghi danh sách URL rồi `curl` báo lỗi hết | Python trên Windows ghi `\r\n` → URL dính `\r` | `tr -d '\r' < file` trước khi đọc trong Git Bash. |
+| 11 | VM trên host bật WSL2/Hyper-V (`HypervisorPresent=True`) bị `cpu_stopper_thread` / `soft lockup` khi boot | VirtualBox chạy chế độ NEM với quá nhiều vCPU (`12`) + controller `LsiLogic` | Chuyển disk controller sang `SATA (IntelAhci)`, giảm xuống `4 vCPU` và bật `--paravirtprovider hyperv`. |
 
 ---
 
@@ -150,7 +157,7 @@ EOF
 
 ## 6. Việc Tiếp Theo
 
-- [ ] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
+- [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
 - [ ] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
 - [ ] Chọn Master, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` (K3s server + 2 agent) → `kubectl get nodes` đủ 3 node `Ready`.
