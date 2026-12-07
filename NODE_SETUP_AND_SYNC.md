@@ -145,7 +145,7 @@ ls -ld /data/minio/disk1 /data/minio/disk2 /data/spark-local  # Cả 3 thư mụ
 
 > **CHỈ CHẠY PHẦN NÀY** khi cả 3 máy đã tập hợp trên cùng 1 mạng LAN (ưu tiên cắm dây Ethernet) và đã chọn được máy mạnh nhất làm Master.
 
-### 5.1. Trên máy được chọn làm Master (ví dụ `k3s-node-1`)
+### 5.1. Trên máy được chọn làm Master (**đã chốt: `k3s-node-2` — 10 vCPU / 10 GB RAM**)
 ```bash
 curl -sfL https://get.k3s.io | sh -s - server \
   --write-kubeconfig-mode 644 \

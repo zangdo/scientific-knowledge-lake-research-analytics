@@ -160,7 +160,7 @@ EOF
 - [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
 - [ ] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
-- [ ] Chọn Master, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` (K3s server + 2 agent) → `kubectl get nodes` đủ 3 node `Ready`.
+- [x] Chọn Master: **chốt `k3s-node-2` (10 vCPU / 10 GB RAM)** làm K3s Master (Control Plane); `k3s-node-1` (16 GB) & `k3s-node-3` (16 GB) làm Workers gánh chính Spark Executors nặng. Khi tập hợp LAN, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` → `kubectl get nodes` đủ 3 node `Ready`.
 - [ ] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
 - [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
 - [ ] (A) Ngày 2: Downloader theo `manifests/` (xem ghi chú cho A ở nhật ký 2026-12-06), tải Tier 0 (micro) + dimensions + authors.
