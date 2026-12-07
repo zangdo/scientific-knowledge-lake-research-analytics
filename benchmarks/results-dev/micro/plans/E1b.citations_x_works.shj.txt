@@ -1,0 +1,219 @@
+-- E1b.citations_x_works.shj  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- HashAggregate (9)
+   +- Exchange (8)
+      +- HashAggregate (7)
+         +- Project (6)
+            +- ShuffledHashJoin Inner BuildRight (5)
+               :- Exchange (2)
+               :  +- BatchScan lake.silver.work_citations (1)
+               +- Exchange (4)
+                  +- BatchScan lake.silver.works (3)
+
+
+(1) BatchScan lake.silver.work_citations
+Output [2]: [cited_work_id#8707, citing_year#8708]
+lake.silver.work_citations (branch=null) [filters=, groupedBy=]
+
+(2) Exchange
+Input [2]: [cited_work_id#8707, citing_year#8708]
+Arguments: hashpartitioning(cited_work_id#8707, 200), ENSURE_REQUIREMENTS, [plan_id=4539]
+
+(3) BatchScan lake.silver.works
+Output [2]: [work_id#8709, primary_domain_id#8731]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(4) Exchange
+Input [2]: [work_id#8709, primary_domain_id#8731]
+Arguments: hashpartitioning(work_id#8709, 200), ENSURE_REQUIREMENTS, [plan_id=4540]
+
+(5) ShuffledHashJoin
+Left keys [1]: [cited_work_id#8707]
+Right keys [1]: [work_id#8709]
+Join type: Inner
+Join condition: None
+
+(6) Project
+Output [2]: [citing_year#8708, primary_domain_id#8731]
+Input [4]: [cited_work_id#8707, citing_year#8708, work_id#8709, primary_domain_id#8731]
+
+(7) HashAggregate
+Input [2]: [citing_year#8708, primary_domain_id#8731]
+Keys [2]: [primary_domain_id#8731, citing_year#8708]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#8749L]
+Results [3]: [primary_domain_id#8731, citing_year#8708, count#8750L]
+
+(8) Exchange
+Input [3]: [primary_domain_id#8731, citing_year#8708, count#8750L]
+Arguments: hashpartitioning(primary_domain_id#8731, citing_year#8708, 200), ENSURE_REQUIREMENTS, [plan_id=4545]
+
+(9) HashAggregate
+Input [3]: [primary_domain_id#8731, citing_year#8708, count#8750L]
+Keys [2]: [primary_domain_id#8731, citing_year#8708]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#8734L]
+Results [3]: [primary_domain_id#8731, citing_year#8708, count(1)#8734L AS citations#8700L]
+
+(10) AdaptiveSparkPlan
+Output [3]: [primary_domain_id#8731, citing_year#8708, citations#8700L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (26)
++- AdaptiveSparkPlan (25)
+   +- == Final Plan ==
+      * HashAggregate (17)
+      +- AQEShuffleRead (16)
+         +- ShuffleQueryStage (15), Statistics(sizeInBytes=4.4 KiB, rowCount=113)
+            +- Exchange (14)
+               +- * HashAggregate (13)
+                  +- * Project (12)
+                     +- * ShuffledHashJoin Inner BuildRight (11)
+                        :- AQEShuffleRead (5)
+                        :  +- ShuffleQueryStage (4), Statistics(sizeInBytes=14.6 MiB, rowCount=3.83E+5)
+                        :     +- Exchange (3)
+                        :        +- * ColumnarToRow (2)
+                        :           +- BatchScan lake.silver.work_citations (1)
+                        +- AQEShuffleRead (10)
+                           +- ShuffleQueryStage (9), Statistics(sizeInBytes=2.1 MiB, rowCount=4.61E+4)
+                              +- Exchange (8)
+                                 +- * ColumnarToRow (7)
+                                    +- BatchScan lake.silver.works (6)
+   +- == Initial Plan ==
+      HashAggregate (24)
+      +- Exchange (23)
+         +- HashAggregate (22)
+            +- Project (21)
+               +- ShuffledHashJoin Inner BuildRight (20)
+                  :- Exchange (18)
+                  :  +- BatchScan lake.silver.work_citations (1)
+                  +- Exchange (19)
+                     +- BatchScan lake.silver.works (6)
+
+
+(1) BatchScan lake.silver.work_citations
+Output [2]: [cited_work_id#8753, citing_year#8754]
+lake.silver.work_citations (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [cited_work_id#8753, citing_year#8754]
+
+(3) Exchange
+Input [2]: [cited_work_id#8753, citing_year#8754]
+Arguments: hashpartitioning(cited_work_id#8753, 200), ENSURE_REQUIREMENTS, [plan_id=4604]
+
+(4) ShuffleQueryStage
+Output [2]: [cited_work_id#8753, citing_year#8754]
+Arguments: 0
+
+(5) AQEShuffleRead
+Input [2]: [cited_work_id#8753, citing_year#8754]
+Arguments: coalesced
+
+(6) BatchScan lake.silver.works
+Output [2]: [work_id#8755, primary_domain_id#8777]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(7) ColumnarToRow [codegen id : 2]
+Input [2]: [work_id#8755, primary_domain_id#8777]
+
+(8) Exchange
+Input [2]: [work_id#8755, primary_domain_id#8777]
+Arguments: hashpartitioning(work_id#8755, 200), ENSURE_REQUIREMENTS, [plan_id=4615]
+
+(9) ShuffleQueryStage
+Output [2]: [work_id#8755, primary_domain_id#8777]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [2]: [work_id#8755, primary_domain_id#8777]
+Arguments: coalesced
+
+(11) ShuffledHashJoin [codegen id : 3]
+Left keys [1]: [cited_work_id#8753]
+Right keys [1]: [work_id#8755]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 3]
+Output [2]: [citing_year#8754, primary_domain_id#8777]
+Input [4]: [cited_work_id#8753, citing_year#8754, work_id#8755, primary_domain_id#8777]
+
+(13) HashAggregate [codegen id : 3]
+Input [2]: [citing_year#8754, primary_domain_id#8777]
+Keys [2]: [primary_domain_id#8777, citing_year#8754]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#8801L]
+Results [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+
+(14) Exchange
+Input [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+Arguments: hashpartitioning(primary_domain_id#8777, citing_year#8754, 200), ENSURE_REQUIREMENTS, [plan_id=4680]
+
+(15) ShuffleQueryStage
+Output [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+Arguments: 2
+
+(16) AQEShuffleRead
+Input [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+Arguments: coalesced
+
+(17) HashAggregate [codegen id : 4]
+Input [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+Keys [2]: [primary_domain_id#8777, citing_year#8754]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#8780L]
+Results [3]: [primary_domain_id#8777, citing_year#8754, count(1)#8780L AS citations#8751L]
+
+(18) Exchange
+Input [2]: [cited_work_id#8753, citing_year#8754]
+Arguments: hashpartitioning(cited_work_id#8753, 200), ENSURE_REQUIREMENTS, [plan_id=4578]
+
+(19) Exchange
+Input [2]: [work_id#8755, primary_domain_id#8777]
+Arguments: hashpartitioning(work_id#8755, 200), ENSURE_REQUIREMENTS, [plan_id=4579]
+
+(20) ShuffledHashJoin
+Left keys [1]: [cited_work_id#8753]
+Right keys [1]: [work_id#8755]
+Join type: Inner
+Join condition: None
+
+(21) Project
+Output [2]: [citing_year#8754, primary_domain_id#8777]
+Input [4]: [cited_work_id#8753, citing_year#8754, work_id#8755, primary_domain_id#8777]
+
+(22) HashAggregate
+Input [2]: [citing_year#8754, primary_domain_id#8777]
+Keys [2]: [primary_domain_id#8777, citing_year#8754]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#8801L]
+Results [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+
+(23) Exchange
+Input [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+Arguments: hashpartitioning(primary_domain_id#8777, citing_year#8754, 200), ENSURE_REQUIREMENTS, [plan_id=4584]
+
+(24) HashAggregate
+Input [3]: [primary_domain_id#8777, citing_year#8754, count#8802L]
+Keys [2]: [primary_domain_id#8777, citing_year#8754]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#8780L]
+Results [3]: [primary_domain_id#8777, citing_year#8754, count(1)#8780L AS citations#8751L]
+
+(25) AdaptiveSparkPlan
+Output [3]: [primary_domain_id#8777, citing_year#8754, citations#8751L]
+Arguments: isFinalPlan=true
+
+(26) OverwriteByExpression
+Input [3]: [primary_domain_id#8777, citing_year#8754, citations#8751L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@20fe536, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

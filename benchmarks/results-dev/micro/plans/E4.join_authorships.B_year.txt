@@ -1,0 +1,249 @@
+-- E4.join_authorships.B_year  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- SortMergeJoin Inner (7)
+               :- Sort (3)
+               :  +- Exchange (2)
+               :     +- BatchScan lake.silver.works (1)
+               +- Sort (6)
+                  +- Exchange (5)
+                     +- BatchScan lake.silver.work_authorships (4)
+
+
+(1) BatchScan lake.silver.works
+Output [2]: [work_id#32130, primary_domain_id#32152]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(2) Exchange
+Input [2]: [work_id#32130, primary_domain_id#32152]
+Arguments: hashpartitioning(work_id#32130, 200), ENSURE_REQUIREMENTS, [plan_id=18006]
+
+(3) Sort
+Input [2]: [work_id#32130, primary_domain_id#32152]
+Arguments: [work_id#32130 ASC NULLS FIRST], false, 0
+
+(4) BatchScan lake.silver.work_authorships
+Output [1]: [work_id#32155]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(5) Exchange
+Input [1]: [work_id#32155]
+Arguments: hashpartitioning(work_id#32155, 200), ENSURE_REQUIREMENTS, [plan_id=18007]
+
+(6) Sort
+Input [1]: [work_id#32155]
+Arguments: [work_id#32155 ASC NULLS FIRST], false, 0
+
+(7) SortMergeJoin
+Left keys [1]: [work_id#32130]
+Right keys [1]: [work_id#32155]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [1]: [primary_domain_id#32152]
+Input [3]: [work_id#32130, primary_domain_id#32152, work_id#32155]
+
+(9) HashAggregate
+Input [1]: [primary_domain_id#32152]
+Keys [1]: [primary_domain_id#32152]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#32178L]
+Results [2]: [primary_domain_id#32152, count#32179L]
+
+(10) Exchange
+Input [2]: [primary_domain_id#32152, count#32179L]
+Arguments: hashpartitioning(primary_domain_id#32152, 200), ENSURE_REQUIREMENTS, [plan_id=18014]
+
+(11) HashAggregate
+Input [2]: [primary_domain_id#32152, count#32179L]
+Keys [1]: [primary_domain_id#32152]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#32164L]
+Results [2]: [primary_domain_id#32152, count(1)#32164L AS authorships#32124L]
+
+(12) AdaptiveSparkPlan
+Output [2]: [primary_domain_id#32152, authorships#32124L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (30)
++- AdaptiveSparkPlan (29)
+   +- == Final Plan ==
+      * HashAggregate (19)
+      +- AQEShuffleRead (18)
+         +- ShuffleQueryStage (17), Statistics(sizeInBytes=152.0 B, rowCount=5)
+            +- Exchange (16)
+               +- * HashAggregate (15)
+                  +- * Project (14)
+                     +- * SortMergeJoin Inner (13)
+                        :- * Sort (6)
+                        :  +- AQEShuffleRead (5)
+                        :     +- ShuffleQueryStage (4), Statistics(sizeInBytes=2.1 MiB, rowCount=4.61E+4)
+                        :        +- Exchange (3)
+                        :           +- * ColumnarToRow (2)
+                        :              +- BatchScan lake.silver.works (1)
+                        +- * Sort (12)
+                           +- AQEShuffleRead (11)
+                              +- ShuffleQueryStage (10), Statistics(sizeInBytes=4.4 MiB, rowCount=1.44E+5)
+                                 +- Exchange (9)
+                                    +- * ColumnarToRow (8)
+                                       +- BatchScan lake.silver.work_authorships (7)
+   +- == Initial Plan ==
+      HashAggregate (28)
+      +- Exchange (27)
+         +- HashAggregate (26)
+            +- Project (25)
+               +- SortMergeJoin Inner (24)
+                  :- Sort (21)
+                  :  +- Exchange (20)
+                  :     +- BatchScan lake.silver.works (1)
+                  +- Sort (23)
+                     +- Exchange (22)
+                        +- BatchScan lake.silver.work_authorships (7)
+
+
+(1) BatchScan lake.silver.works
+Output [2]: [work_id#32181, primary_domain_id#32203]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [work_id#32181, primary_domain_id#32203]
+
+(3) Exchange
+Input [2]: [work_id#32181, primary_domain_id#32203]
+Arguments: hashpartitioning(work_id#32181, 200), ENSURE_REQUIREMENTS, [plan_id=18079]
+
+(4) ShuffleQueryStage
+Output [2]: [work_id#32181, primary_domain_id#32203]
+Arguments: 0
+
+(5) AQEShuffleRead
+Input [2]: [work_id#32181, primary_domain_id#32203]
+Arguments: coalesced
+
+(6) Sort [codegen id : 3]
+Input [2]: [work_id#32181, primary_domain_id#32203]
+Arguments: [work_id#32181 ASC NULLS FIRST], false, 0
+
+(7) BatchScan lake.silver.work_authorships
+Output [1]: [work_id#32206]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(8) ColumnarToRow [codegen id : 2]
+Input [1]: [work_id#32206]
+
+(9) Exchange
+Input [1]: [work_id#32206]
+Arguments: hashpartitioning(work_id#32206, 200), ENSURE_REQUIREMENTS, [plan_id=18091]
+
+(10) ShuffleQueryStage
+Output [1]: [work_id#32206]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [1]: [work_id#32206]
+Arguments: coalesced
+
+(12) Sort [codegen id : 4]
+Input [1]: [work_id#32206]
+Arguments: [work_id#32206 ASC NULLS FIRST], false, 0
+
+(13) SortMergeJoin [codegen id : 5]
+Left keys [1]: [work_id#32181]
+Right keys [1]: [work_id#32206]
+Join type: Inner
+Join condition: None
+
+(14) Project [codegen id : 5]
+Output [1]: [primary_domain_id#32203]
+Input [3]: [work_id#32181, primary_domain_id#32203, work_id#32206]
+
+(15) HashAggregate [codegen id : 5]
+Input [1]: [primary_domain_id#32203]
+Keys [1]: [primary_domain_id#32203]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#32233L]
+Results [2]: [primary_domain_id#32203, count#32234L]
+
+(16) Exchange
+Input [2]: [primary_domain_id#32203, count#32234L]
+Arguments: hashpartitioning(primary_domain_id#32203, 200), ENSURE_REQUIREMENTS, [plan_id=18181]
+
+(17) ShuffleQueryStage
+Output [2]: [primary_domain_id#32203, count#32234L]
+Arguments: 2
+
+(18) AQEShuffleRead
+Input [2]: [primary_domain_id#32203, count#32234L]
+Arguments: coalesced
+
+(19) HashAggregate [codegen id : 6]
+Input [2]: [primary_domain_id#32203, count#32234L]
+Keys [1]: [primary_domain_id#32203]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#32215L]
+Results [2]: [primary_domain_id#32203, count(1)#32215L AS authorships#32180L]
+
+(20) Exchange
+Input [2]: [work_id#32181, primary_domain_id#32203]
+Arguments: hashpartitioning(work_id#32181, 200), ENSURE_REQUIREMENTS, [plan_id=18047]
+
+(21) Sort
+Input [2]: [work_id#32181, primary_domain_id#32203]
+Arguments: [work_id#32181 ASC NULLS FIRST], false, 0
+
+(22) Exchange
+Input [1]: [work_id#32206]
+Arguments: hashpartitioning(work_id#32206, 200), ENSURE_REQUIREMENTS, [plan_id=18048]
+
+(23) Sort
+Input [1]: [work_id#32206]
+Arguments: [work_id#32206 ASC NULLS FIRST], false, 0
+
+(24) SortMergeJoin
+Left keys [1]: [work_id#32181]
+Right keys [1]: [work_id#32206]
+Join type: Inner
+Join condition: None
+
+(25) Project
+Output [1]: [primary_domain_id#32203]
+Input [3]: [work_id#32181, primary_domain_id#32203, work_id#32206]
+
+(26) HashAggregate
+Input [1]: [primary_domain_id#32203]
+Keys [1]: [primary_domain_id#32203]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#32233L]
+Results [2]: [primary_domain_id#32203, count#32234L]
+
+(27) Exchange
+Input [2]: [primary_domain_id#32203, count#32234L]
+Arguments: hashpartitioning(primary_domain_id#32203, 200), ENSURE_REQUIREMENTS, [plan_id=18055]
+
+(28) HashAggregate
+Input [2]: [primary_domain_id#32203, count#32234L]
+Keys [1]: [primary_domain_id#32203]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#32215L]
+Results [2]: [primary_domain_id#32203, count(1)#32215L AS authorships#32180L]
+
+(29) AdaptiveSparkPlan
+Output [2]: [primary_domain_id#32203, authorships#32180L]
+Arguments: isFinalPlan=true
+
+(30) OverwriteByExpression
+Input [2]: [primary_domain_id#32203, authorships#32180L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@c10772, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

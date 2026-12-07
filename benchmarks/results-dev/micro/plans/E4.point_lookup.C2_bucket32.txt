@@ -1,0 +1,46 @@
+-- E4.point_lookup.C2_bucket32  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+* Filter (3)
++- * ColumnarToRow (2)
+   +- BatchScan lake.exp.works_bucketed (1)
+
+
+(1) BatchScan lake.exp.works_bucketed
+Output [3]: [work_id#41007, publication_year#41010, cited_by_count#41017]
+lake.exp.works_bucketed (branch=null) [filters=work_id IS NOT NULL, work_id = 'W108870359', groupedBy=work_id_bucket]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#41007, publication_year#41010, cited_by_count#41017]
+
+(3) Filter [codegen id : 1]
+Input [3]: [work_id#41007, publication_year#41010, cited_by_count#41017]
+Condition : (work_id#41007 = W108870359)
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (4)
++- * Filter (3)
+   +- * ColumnarToRow (2)
+      +- BatchScan lake.exp.works_bucketed (1)
+
+
+(1) BatchScan lake.exp.works_bucketed
+Output [3]: [work_id#41041, publication_year#41044, cited_by_count#41051]
+lake.exp.works_bucketed (branch=null) [filters=work_id IS NOT NULL, work_id = 'W108870359', groupedBy=work_id_bucket]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#41041, publication_year#41044, cited_by_count#41051]
+
+(3) Filter [codegen id : 1]
+Input [3]: [work_id#41041, publication_year#41044, cited_by_count#41051]
+Condition : (work_id#41041 = W108870359)
+
+(4) OverwriteByExpression
+Input [3]: [work_id#41041, publication_year#41044, cited_by_count#41051]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@26023fd, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

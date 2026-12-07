@@ -1,0 +1,148 @@
+-- E4.filter_year_domain.A_unpartitioned  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- BatchScan lake.exp.works_unpartitioned (1)
+
+
+(1) BatchScan lake.exp.works_unpartitioned
+Output [4]: [publication_year#24608, cited_by_count#24615, primary_field_id#24626, primary_domain_id#24627]
+lake.exp.works_unpartitioned (branch=null) [filters=publication_year IS NOT NULL, primary_domain_id IS NOT NULL, publication_year >= 2020, publication_year <= 2022, primary_domain_id = '3', groupedBy=]
+
+(2) Filter
+Input [4]: [publication_year#24608, cited_by_count#24615, primary_field_id#24626, primary_domain_id#24627]
+Condition : ((((isnotnull(publication_year#24608) AND isnotnull(primary_domain_id#24627)) AND (publication_year#24608 >= 2020)) AND (publication_year#24608 <= 2022)) AND (primary_domain_id#24627 = 3))
+
+(3) Project
+Output [2]: [cited_by_count#24615, primary_field_id#24626]
+Input [4]: [publication_year#24608, cited_by_count#24615, primary_field_id#24626, primary_domain_id#24627]
+
+(4) HashAggregate
+Input [2]: [cited_by_count#24615, primary_field_id#24626]
+Keys [1]: [primary_field_id#24626]
+Functions [2]: [partial_count(1), partial_sum(cited_by_count#24615)]
+Aggregate Attributes [2]: [count#24641L, sum#24642L]
+Results [3]: [primary_field_id#24626, count#24643L, sum#24644L]
+
+(5) Exchange
+Input [3]: [primary_field_id#24626, count#24643L, sum#24644L]
+Arguments: hashpartitioning(primary_field_id#24626, 200), ENSURE_REQUIREMENTS, [plan_id=15723]
+
+(6) HashAggregate
+Input [3]: [primary_field_id#24626, count#24643L, sum#24644L]
+Keys [1]: [primary_field_id#24626]
+Functions [2]: [count(1), sum(cited_by_count#24615)]
+Aggregate Attributes [2]: [count(1)#24630L, sum(cited_by_count#24615)#24631L]
+Results [3]: [primary_field_id#24626, count(1)#24630L AS works#24598L, sum(cited_by_count#24615)#24631L AS citations#24599L]
+
+(7) AdaptiveSparkPlan
+Output [3]: [primary_field_id#24626, works#24598L, citations#24599L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (16)
++- AdaptiveSparkPlan (15)
+   +- == Final Plan ==
+      * HashAggregate (9)
+      +- AQEShuffleRead (8)
+         +- ShuffleQueryStage (7), Statistics(sizeInBytes=400.0 B, rowCount=10)
+            +- Exchange (6)
+               +- * HashAggregate (5)
+                  +- * Project (4)
+                     +- * Filter (3)
+                        +- * ColumnarToRow (2)
+                           +- BatchScan lake.exp.works_unpartitioned (1)
+   +- == Initial Plan ==
+      HashAggregate (14)
+      +- Exchange (13)
+         +- HashAggregate (12)
+            +- Project (11)
+               +- Filter (10)
+                  +- BatchScan lake.exp.works_unpartitioned (1)
+
+
+(1) BatchScan lake.exp.works_unpartitioned
+Output [4]: [publication_year#24650, cited_by_count#24657, primary_field_id#24668, primary_domain_id#24669]
+lake.exp.works_unpartitioned (branch=null) [filters=publication_year IS NOT NULL, primary_domain_id IS NOT NULL, publication_year >= 2020, publication_year <= 2022, primary_domain_id = '3', groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [publication_year#24650, cited_by_count#24657, primary_field_id#24668, primary_domain_id#24669]
+
+(3) Filter [codegen id : 1]
+Input [4]: [publication_year#24650, cited_by_count#24657, primary_field_id#24668, primary_domain_id#24669]
+Condition : ((((isnotnull(publication_year#24650) AND isnotnull(primary_domain_id#24669)) AND (publication_year#24650 >= 2020)) AND (publication_year#24650 <= 2022)) AND (primary_domain_id#24669 = 3))
+
+(4) Project [codegen id : 1]
+Output [2]: [cited_by_count#24657, primary_field_id#24668]
+Input [4]: [publication_year#24650, cited_by_count#24657, primary_field_id#24668, primary_domain_id#24669]
+
+(5) HashAggregate [codegen id : 1]
+Input [2]: [cited_by_count#24657, primary_field_id#24668]
+Keys [1]: [primary_field_id#24668]
+Functions [2]: [partial_count(1), partial_sum(cited_by_count#24657)]
+Aggregate Attributes [2]: [count#24689L, sum#24690L]
+Results [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+
+(6) Exchange
+Input [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+Arguments: hashpartitioning(primary_field_id#24668, 200), ENSURE_REQUIREMENTS, [plan_id=15769]
+
+(7) ShuffleQueryStage
+Output [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+Arguments: coalesced
+
+(9) HashAggregate [codegen id : 2]
+Input [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+Keys [1]: [primary_field_id#24668]
+Functions [2]: [count(1), sum(cited_by_count#24657)]
+Aggregate Attributes [2]: [count(1)#24672L, sum(cited_by_count#24657)#24673L]
+Results [3]: [primary_field_id#24668, count(1)#24672L AS works#24645L, sum(cited_by_count#24657)#24673L AS citations#24646L]
+
+(10) Filter
+Input [4]: [publication_year#24650, cited_by_count#24657, primary_field_id#24668, primary_domain_id#24669]
+Condition : ((((isnotnull(publication_year#24650) AND isnotnull(primary_domain_id#24669)) AND (publication_year#24650 >= 2020)) AND (publication_year#24650 <= 2022)) AND (primary_domain_id#24669 = 3))
+
+(11) Project
+Output [2]: [cited_by_count#24657, primary_field_id#24668]
+Input [4]: [publication_year#24650, cited_by_count#24657, primary_field_id#24668, primary_domain_id#24669]
+
+(12) HashAggregate
+Input [2]: [cited_by_count#24657, primary_field_id#24668]
+Keys [1]: [primary_field_id#24668]
+Functions [2]: [partial_count(1), partial_sum(cited_by_count#24657)]
+Aggregate Attributes [2]: [count#24689L, sum#24690L]
+Results [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+
+(13) Exchange
+Input [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+Arguments: hashpartitioning(primary_field_id#24668, 200), ENSURE_REQUIREMENTS, [plan_id=15747]
+
+(14) HashAggregate
+Input [3]: [primary_field_id#24668, count#24691L, sum#24692L]
+Keys [1]: [primary_field_id#24668]
+Functions [2]: [count(1), sum(cited_by_count#24657)]
+Aggregate Attributes [2]: [count(1)#24672L, sum(cited_by_count#24657)#24673L]
+Results [3]: [primary_field_id#24668, count(1)#24672L AS works#24645L, sum(cited_by_count#24657)#24673L AS citations#24646L]
+
+(15) AdaptiveSparkPlan
+Output [3]: [primary_field_id#24668, works#24645L, citations#24646L]
+Arguments: isFinalPlan=true
+
+(16) OverwriteByExpression
+Input [3]: [primary_field_id#24668, works#24645L, citations#24646L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@34d27b38, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

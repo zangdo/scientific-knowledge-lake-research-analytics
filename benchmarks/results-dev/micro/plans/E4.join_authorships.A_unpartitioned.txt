@@ -1,0 +1,279 @@
+-- E4.join_authorships.A_unpartitioned  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- HashAggregate (13)
+   +- Exchange (12)
+      +- HashAggregate (11)
+         +- Project (10)
+            +- SortMergeJoin Inner (9)
+               :- Sort (4)
+               :  +- Exchange (3)
+               :     +- Filter (2)
+               :        +- BatchScan lake.exp.works_unpartitioned (1)
+               +- Sort (8)
+                  +- Exchange (7)
+                     +- Filter (6)
+                        +- BatchScan lake.exp.work_authorships_unpartitioned (5)
+
+
+(1) BatchScan lake.exp.works_unpartitioned
+Output [2]: [work_id#27085, primary_domain_id#27107]
+lake.exp.works_unpartitioned (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [2]: [work_id#27085, primary_domain_id#27107]
+Condition : isnotnull(work_id#27085)
+
+(3) Exchange
+Input [2]: [work_id#27085, primary_domain_id#27107]
+Arguments: hashpartitioning(work_id#27085, 200), ENSURE_REQUIREMENTS, [plan_id=16231]
+
+(4) Sort
+Input [2]: [work_id#27085, primary_domain_id#27107]
+Arguments: [work_id#27085 ASC NULLS FIRST], false, 0
+
+(5) BatchScan lake.exp.work_authorships_unpartitioned
+Output [1]: [work_id#27110]
+lake.exp.work_authorships_unpartitioned (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(6) Filter
+Input [1]: [work_id#27110]
+Condition : isnotnull(work_id#27110)
+
+(7) Exchange
+Input [1]: [work_id#27110]
+Arguments: hashpartitioning(work_id#27110, 200), ENSURE_REQUIREMENTS, [plan_id=16232]
+
+(8) Sort
+Input [1]: [work_id#27110]
+Arguments: [work_id#27110 ASC NULLS FIRST], false, 0
+
+(9) SortMergeJoin
+Left keys [1]: [work_id#27085]
+Right keys [1]: [work_id#27110]
+Join type: Inner
+Join condition: None
+
+(10) Project
+Output [1]: [primary_domain_id#27107]
+Input [3]: [work_id#27085, primary_domain_id#27107, work_id#27110]
+
+(11) HashAggregate
+Input [1]: [primary_domain_id#27107]
+Keys [1]: [primary_domain_id#27107]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#27133L]
+Results [2]: [primary_domain_id#27107, count#27134L]
+
+(12) Exchange
+Input [2]: [primary_domain_id#27107, count#27134L]
+Arguments: hashpartitioning(primary_domain_id#27107, 200), ENSURE_REQUIREMENTS, [plan_id=16239]
+
+(13) HashAggregate
+Input [2]: [primary_domain_id#27107, count#27134L]
+Keys [1]: [primary_domain_id#27107]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#27119L]
+Results [2]: [primary_domain_id#27107, count(1)#27119L AS authorships#27079L]
+
+(14) AdaptiveSparkPlan
+Output [2]: [primary_domain_id#27107, authorships#27079L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (34)
++- AdaptiveSparkPlan (33)
+   +- == Final Plan ==
+      * HashAggregate (21)
+      +- AQEShuffleRead (20)
+         +- ShuffleQueryStage (19), Statistics(sizeInBytes=152.0 B, rowCount=5)
+            +- Exchange (18)
+               +- * HashAggregate (17)
+                  +- * Project (16)
+                     +- * SortMergeJoin Inner (15)
+                        :- * Sort (7)
+                        :  +- AQEShuffleRead (6)
+                        :     +- ShuffleQueryStage (5), Statistics(sizeInBytes=2.1 MiB, rowCount=4.61E+4)
+                        :        +- Exchange (4)
+                        :           +- * Filter (3)
+                        :              +- * ColumnarToRow (2)
+                        :                 +- BatchScan lake.exp.works_unpartitioned (1)
+                        +- * Sort (14)
+                           +- AQEShuffleRead (13)
+                              +- ShuffleQueryStage (12), Statistics(sizeInBytes=4.4 MiB, rowCount=1.44E+5)
+                                 +- Exchange (11)
+                                    +- * Filter (10)
+                                       +- * ColumnarToRow (9)
+                                          +- BatchScan lake.exp.work_authorships_unpartitioned (8)
+   +- == Initial Plan ==
+      HashAggregate (32)
+      +- Exchange (31)
+         +- HashAggregate (30)
+            +- Project (29)
+               +- SortMergeJoin Inner (28)
+                  :- Sort (24)
+                  :  +- Exchange (23)
+                  :     +- Filter (22)
+                  :        +- BatchScan lake.exp.works_unpartitioned (1)
+                  +- Sort (27)
+                     +- Exchange (26)
+                        +- Filter (25)
+                           +- BatchScan lake.exp.work_authorships_unpartitioned (8)
+
+
+(1) BatchScan lake.exp.works_unpartitioned
+Output [2]: [work_id#27136, primary_domain_id#27158]
+lake.exp.works_unpartitioned (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [work_id#27136, primary_domain_id#27158]
+
+(3) Filter [codegen id : 1]
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Condition : isnotnull(work_id#27136)
+
+(4) Exchange
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Arguments: hashpartitioning(work_id#27136, 200), ENSURE_REQUIREMENTS, [plan_id=16322]
+
+(5) ShuffleQueryStage
+Output [2]: [work_id#27136, primary_domain_id#27158]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Arguments: coalesced
+
+(7) Sort [codegen id : 3]
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Arguments: [work_id#27136 ASC NULLS FIRST], false, 0
+
+(8) BatchScan lake.exp.work_authorships_unpartitioned
+Output [1]: [work_id#27161]
+lake.exp.work_authorships_unpartitioned (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(9) ColumnarToRow [codegen id : 2]
+Input [1]: [work_id#27161]
+
+(10) Filter [codegen id : 2]
+Input [1]: [work_id#27161]
+Condition : isnotnull(work_id#27161)
+
+(11) Exchange
+Input [1]: [work_id#27161]
+Arguments: hashpartitioning(work_id#27161, 200), ENSURE_REQUIREMENTS, [plan_id=16338]
+
+(12) ShuffleQueryStage
+Output [1]: [work_id#27161]
+Arguments: 1
+
+(13) AQEShuffleRead
+Input [1]: [work_id#27161]
+Arguments: coalesced
+
+(14) Sort [codegen id : 4]
+Input [1]: [work_id#27161]
+Arguments: [work_id#27161 ASC NULLS FIRST], false, 0
+
+(15) SortMergeJoin [codegen id : 5]
+Left keys [1]: [work_id#27136]
+Right keys [1]: [work_id#27161]
+Join type: Inner
+Join condition: None
+
+(16) Project [codegen id : 5]
+Output [1]: [primary_domain_id#27158]
+Input [3]: [work_id#27136, primary_domain_id#27158, work_id#27161]
+
+(17) HashAggregate [codegen id : 5]
+Input [1]: [primary_domain_id#27158]
+Keys [1]: [primary_domain_id#27158]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#27188L]
+Results [2]: [primary_domain_id#27158, count#27189L]
+
+(18) Exchange
+Input [2]: [primary_domain_id#27158, count#27189L]
+Arguments: hashpartitioning(primary_domain_id#27158, 200), ENSURE_REQUIREMENTS, [plan_id=16430]
+
+(19) ShuffleQueryStage
+Output [2]: [primary_domain_id#27158, count#27189L]
+Arguments: 2
+
+(20) AQEShuffleRead
+Input [2]: [primary_domain_id#27158, count#27189L]
+Arguments: coalesced
+
+(21) HashAggregate [codegen id : 6]
+Input [2]: [primary_domain_id#27158, count#27189L]
+Keys [1]: [primary_domain_id#27158]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#27170L]
+Results [2]: [primary_domain_id#27158, count(1)#27170L AS authorships#27135L]
+
+(22) Filter
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Condition : isnotnull(work_id#27136)
+
+(23) Exchange
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Arguments: hashpartitioning(work_id#27136, 200), ENSURE_REQUIREMENTS, [plan_id=16284]
+
+(24) Sort
+Input [2]: [work_id#27136, primary_domain_id#27158]
+Arguments: [work_id#27136 ASC NULLS FIRST], false, 0
+
+(25) Filter
+Input [1]: [work_id#27161]
+Condition : isnotnull(work_id#27161)
+
+(26) Exchange
+Input [1]: [work_id#27161]
+Arguments: hashpartitioning(work_id#27161, 200), ENSURE_REQUIREMENTS, [plan_id=16285]
+
+(27) Sort
+Input [1]: [work_id#27161]
+Arguments: [work_id#27161 ASC NULLS FIRST], false, 0
+
+(28) SortMergeJoin
+Left keys [1]: [work_id#27136]
+Right keys [1]: [work_id#27161]
+Join type: Inner
+Join condition: None
+
+(29) Project
+Output [1]: [primary_domain_id#27158]
+Input [3]: [work_id#27136, primary_domain_id#27158, work_id#27161]
+
+(30) HashAggregate
+Input [1]: [primary_domain_id#27158]
+Keys [1]: [primary_domain_id#27158]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#27188L]
+Results [2]: [primary_domain_id#27158, count#27189L]
+
+(31) Exchange
+Input [2]: [primary_domain_id#27158, count#27189L]
+Arguments: hashpartitioning(primary_domain_id#27158, 200), ENSURE_REQUIREMENTS, [plan_id=16292]
+
+(32) HashAggregate
+Input [2]: [primary_domain_id#27158, count#27189L]
+Keys [1]: [primary_domain_id#27158]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#27170L]
+Results [2]: [primary_domain_id#27158, count(1)#27170L AS authorships#27135L]
+
+(33) AdaptiveSparkPlan
+Output [2]: [primary_domain_id#27158, authorships#27135L]
+Arguments: isFinalPlan=true
+
+(34) OverwriteByExpression
+Input [2]: [primary_domain_id#27158, authorships#27135L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@129b09d4, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

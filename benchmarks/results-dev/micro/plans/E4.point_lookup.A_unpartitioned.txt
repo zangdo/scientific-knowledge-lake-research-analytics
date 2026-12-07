@@ -1,0 +1,46 @@
+-- E4.point_lookup.A_unpartitioned  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+* Filter (3)
++- * ColumnarToRow (2)
+   +- BatchScan lake.exp.works_unpartitioned (1)
+
+
+(1) BatchScan lake.exp.works_unpartitioned
+Output [3]: [work_id#25872, publication_year#25875, cited_by_count#25882]
+lake.exp.works_unpartitioned (branch=null) [filters=work_id IS NOT NULL, work_id = 'W108870359', groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#25872, publication_year#25875, cited_by_count#25882]
+
+(3) Filter [codegen id : 1]
+Input [3]: [work_id#25872, publication_year#25875, cited_by_count#25882]
+Condition : (isnotnull(work_id#25872) AND (work_id#25872 = W108870359))
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (4)
++- * Filter (3)
+   +- * ColumnarToRow (2)
+      +- BatchScan lake.exp.works_unpartitioned (1)
+
+
+(1) BatchScan lake.exp.works_unpartitioned
+Output [3]: [work_id#25905, publication_year#25908, cited_by_count#25915]
+lake.exp.works_unpartitioned (branch=null) [filters=work_id IS NOT NULL, work_id = 'W108870359', groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#25905, publication_year#25908, cited_by_count#25915]
+
+(3) Filter [codegen id : 1]
+Input [3]: [work_id#25905, publication_year#25908, cited_by_count#25915]
+Condition : (isnotnull(work_id#25905) AND (work_id#25905 = W108870359))
+
+(4) OverwriteByExpression
+Input [3]: [work_id#25905, publication_year#25908, cited_by_count#25915]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@5e4f0dd0, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

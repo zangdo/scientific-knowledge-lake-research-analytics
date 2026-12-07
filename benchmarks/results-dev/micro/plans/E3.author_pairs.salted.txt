@@ -1,0 +1,316 @@
+-- E3.author_pairs.salted  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+* HashAggregate (27)
++- Exchange (26)
+   +- * HashAggregate (25)
+      +- * Project (24)
+         +- * SortMergeJoin Inner (23)
+            :- * Sort (15)
+            :  +- Exchange (14)
+            :     +- * Filter (13)
+            :        +- * Project (12)
+            :           +- * BroadcastHashJoin LeftOuter BuildRight (11)
+            :              :- * ColumnarToRow (2)
+            :              :  +- BatchScan lake.silver.work_authorships (1)
+            :              +- BroadcastExchange (10)
+            :                 +- * Project (9)
+            :                    +- * Filter (8)
+            :                       +- * HashAggregate (7)
+            :                          +- Exchange (6)
+            :                             +- * HashAggregate (5)
+            :                                +- * ColumnarToRow (4)
+            :                                   +- BatchScan lake.silver.work_authorships (3)
+            +- * Sort (22)
+               +- Exchange (21)
+                  +- * Generate (20)
+                     +- * BroadcastHashJoin LeftOuter BuildRight (19)
+                        :- * ColumnarToRow (17)
+                        :  +- BatchScan lake.silver.work_authorships (16)
+                        +- ReusedExchange (18)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#21875, author_seq#21876, country_code#21882]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 3]
+Input [3]: [work_id#21875, author_seq#21876, country_code#21882]
+
+(3) BatchScan lake.silver.work_authorships
+Output [1]: [work_id#21866]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(4) ColumnarToRow [codegen id : 1]
+Input [1]: [work_id#21866]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [work_id#21866]
+Keys [1]: [work_id#21866]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#21941L]
+Results [2]: [work_id#21866, count#21942L]
+
+(6) Exchange
+Input [2]: [work_id#21866, count#21942L]
+Arguments: hashpartitioning(work_id#21866, 200), ENSURE_REQUIREMENTS, [plan_id=13971]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [work_id#21866, count#21942L]
+Keys [1]: [work_id#21866]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#21893L]
+Results [2]: [work_id#21866, count(1)#21893L AS count(1)#21900L]
+
+(8) Filter [codegen id : 2]
+Input [2]: [work_id#21866, count(1)#21900L]
+Condition : (count(1)#21900L >= 100)
+
+(9) Project [codegen id : 2]
+Output [1]: [work_id#21866]
+Input [2]: [work_id#21866, count(1)#21900L]
+
+(10) BroadcastExchange
+Input [1]: [work_id#21866]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=13977]
+
+(11) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [work_id#21875]
+Right keys [1]: [work_id#21866]
+Join type: LeftOuter
+Join condition: None
+
+(12) Project [codegen id : 3]
+Output [4]: [work_id#21875, author_seq#21876, country_code#21882, CASE WHEN isnull(work_id#21866) THEN 0 ELSE cast(FLOOR((rand(42) * 16.0)) as int) END AS salt#21860]
+Input [4]: [work_id#21875, author_seq#21876, country_code#21882, work_id#21866]
+
+(13) Filter [codegen id : 3]
+Input [4]: [work_id#21875, author_seq#21876, country_code#21882, salt#21860]
+Condition : isnotnull(salt#21860)
+
+(14) Exchange
+Input [4]: [work_id#21875, author_seq#21876, country_code#21882, salt#21860]
+Arguments: hashpartitioning(work_id#21875, salt#21860, 200), ENSURE_REQUIREMENTS, [plan_id=13983]
+
+(15) Sort [codegen id : 4]
+Input [4]: [work_id#21875, author_seq#21876, country_code#21882, salt#21860]
+Arguments: [work_id#21875 ASC NULLS FIRST, salt#21860 ASC NULLS FIRST], false, 0
+
+(16) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#21884, author_seq#21885, country_code#21891]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(17) ColumnarToRow [codegen id : 7]
+Input [3]: [work_id#21884, author_seq#21885, country_code#21891]
+
+(18) ReusedExchange [Reuses operator id: 10]
+Output [1]: [work_id#21922]
+
+(19) BroadcastHashJoin [codegen id : 7]
+Left keys [1]: [work_id#21884]
+Right keys [1]: [work_id#21922]
+Join type: LeftOuter
+Join condition: None
+
+(20) Generate [codegen id : 7]
+Input [4]: [work_id#21884, author_seq#21885, country_code#21891, work_id#21922]
+Arguments: explode(CASE WHEN isnull(work_id#21922) THEN [0] ELSE org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b END), [work_id#21884, author_seq#21885, country_code#21891], false, [salt#21912]
+
+(21) Exchange
+Input [4]: [work_id#21884, author_seq#21885, country_code#21891, salt#21912]
+Arguments: hashpartitioning(work_id#21884, salt#21912, 200), ENSURE_REQUIREMENTS, [plan_id=14075]
+
+(22) Sort [codegen id : 8]
+Input [4]: [work_id#21884, author_seq#21885, country_code#21891, salt#21912]
+Arguments: [work_id#21884 ASC NULLS FIRST, salt#21912 ASC NULLS FIRST], false, 0
+
+(23) SortMergeJoin [codegen id : 9]
+Left keys [2]: [work_id#21875, salt#21860]
+Right keys [2]: [work_id#21884, salt#21912]
+Join type: Inner
+Join condition: (author_seq#21876 < author_seq#21885)
+
+(24) Project [codegen id : 9]
+Output [2]: [country_code#21882, country_code#21891]
+Input [8]: [work_id#21875, author_seq#21876, country_code#21882, salt#21860, work_id#21884, author_seq#21885, country_code#21891, salt#21912]
+
+(25) HashAggregate [codegen id : 9]
+Input [2]: [country_code#21882, country_code#21891]
+Keys [2]: [country_code#21882, country_code#21891]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#21939L]
+Results [3]: [country_code#21882, country_code#21891, count#21940L]
+
+(26) Exchange
+Input [3]: [country_code#21882, country_code#21891, count#21940L]
+Arguments: hashpartitioning(country_code#21882, country_code#21891, 200), ENSURE_REQUIREMENTS, [plan_id=14095]
+
+(27) HashAggregate [codegen id : 10]
+Input [3]: [country_code#21882, country_code#21891, count#21940L]
+Keys [2]: [country_code#21882, country_code#21891]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#21894L]
+Results [3]: [country_code#21882 AS country_a#21857, country_code#21891 AS country_b#21858, count(1)#21894L AS pairs#21859L]
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (28)
++- * HashAggregate (27)
+   +- Exchange (26)
+      +- * HashAggregate (25)
+         +- * Project (24)
+            +- * SortMergeJoin Inner (23)
+               :- * Sort (15)
+               :  +- Exchange (14)
+               :     +- * Filter (13)
+               :        +- * Project (12)
+               :           +- * BroadcastHashJoin LeftOuter BuildRight (11)
+               :              :- * ColumnarToRow (2)
+               :              :  +- BatchScan lake.silver.work_authorships (1)
+               :              +- BroadcastExchange (10)
+               :                 +- * Project (9)
+               :                    +- * Filter (8)
+               :                       +- * HashAggregate (7)
+               :                          +- Exchange (6)
+               :                             +- * HashAggregate (5)
+               :                                +- * ColumnarToRow (4)
+               :                                   +- BatchScan lake.silver.work_authorships (3)
+               +- * Sort (22)
+                  +- Exchange (21)
+                     +- * Generate (20)
+                        +- * BroadcastHashJoin LeftOuter BuildRight (19)
+                           :- * ColumnarToRow (17)
+                           :  +- BatchScan lake.silver.work_authorships (16)
+                           +- ReusedExchange (18)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#21956, author_seq#21957, country_code#21963]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 3]
+Input [3]: [work_id#21956, author_seq#21957, country_code#21963]
+
+(3) BatchScan lake.silver.work_authorships
+Output [1]: [work_id#21947]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(4) ColumnarToRow [codegen id : 1]
+Input [1]: [work_id#21947]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [work_id#21947]
+Keys [1]: [work_id#21947]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#22037L]
+Results [2]: [work_id#21947, count#22038L]
+
+(6) Exchange
+Input [2]: [work_id#21947, count#22038L]
+Arguments: hashpartitioning(work_id#21947, 200), ENSURE_REQUIREMENTS, [plan_id=14272]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [work_id#21947, count#22038L]
+Keys [1]: [work_id#21947]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#21974L]
+Results [2]: [work_id#21947, count(1)#21974L AS count(1)#21981L]
+
+(8) Filter [codegen id : 2]
+Input [2]: [work_id#21947, count(1)#21981L]
+Condition : (count(1)#21981L >= 100)
+
+(9) Project [codegen id : 2]
+Output [1]: [work_id#21947]
+Input [2]: [work_id#21947, count(1)#21981L]
+
+(10) BroadcastExchange
+Input [1]: [work_id#21947]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=14278]
+
+(11) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [work_id#21956]
+Right keys [1]: [work_id#21947]
+Join type: LeftOuter
+Join condition: None
+
+(12) Project [codegen id : 3]
+Output [4]: [work_id#21956, author_seq#21957, country_code#21963, CASE WHEN isnull(work_id#21947) THEN 0 ELSE cast(FLOOR((rand(42) * 16.0)) as int) END AS salt#21946]
+Input [4]: [work_id#21956, author_seq#21957, country_code#21963, work_id#21947]
+
+(13) Filter [codegen id : 3]
+Input [4]: [work_id#21956, author_seq#21957, country_code#21963, salt#21946]
+Condition : isnotnull(salt#21946)
+
+(14) Exchange
+Input [4]: [work_id#21956, author_seq#21957, country_code#21963, salt#21946]
+Arguments: hashpartitioning(work_id#21956, salt#21946, 200), ENSURE_REQUIREMENTS, [plan_id=14284]
+
+(15) Sort [codegen id : 4]
+Input [4]: [work_id#21956, author_seq#21957, country_code#21963, salt#21946]
+Arguments: [work_id#21956 ASC NULLS FIRST, salt#21946 ASC NULLS FIRST], false, 0
+
+(16) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#21965, author_seq#21966, country_code#21972]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(17) ColumnarToRow [codegen id : 7]
+Input [3]: [work_id#21965, author_seq#21966, country_code#21972]
+
+(18) ReusedExchange [Reuses operator id: 10]
+Output [1]: [work_id#22018]
+
+(19) BroadcastHashJoin [codegen id : 7]
+Left keys [1]: [work_id#21965]
+Right keys [1]: [work_id#22018]
+Join type: LeftOuter
+Join condition: None
+
+(20) Generate [codegen id : 7]
+Input [4]: [work_id#21965, author_seq#21966, country_code#21972, work_id#22018]
+Arguments: explode(CASE WHEN isnull(work_id#22018) THEN [0] ELSE org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b END), [work_id#21965, author_seq#21966, country_code#21972], false, [salt#21993]
+
+(21) Exchange
+Input [4]: [work_id#21965, author_seq#21966, country_code#21972, salt#21993]
+Arguments: hashpartitioning(work_id#21965, salt#21993, 200), ENSURE_REQUIREMENTS, [plan_id=14377]
+
+(22) Sort [codegen id : 8]
+Input [4]: [work_id#21965, author_seq#21966, country_code#21972, salt#21993]
+Arguments: [work_id#21965 ASC NULLS FIRST, salt#21993 ASC NULLS FIRST], false, 0
+
+(23) SortMergeJoin [codegen id : 9]
+Left keys [2]: [work_id#21956, salt#21946]
+Right keys [2]: [work_id#21965, salt#21993]
+Join type: Inner
+Join condition: (author_seq#21957 < author_seq#21966)
+
+(24) Project [codegen id : 9]
+Output [2]: [country_code#21963, country_code#21972]
+Input [8]: [work_id#21956, author_seq#21957, country_code#21963, salt#21946, work_id#21965, author_seq#21966, country_code#21972, salt#21993]
+
+(25) HashAggregate [codegen id : 9]
+Input [2]: [country_code#21963, country_code#21972]
+Keys [2]: [country_code#21963, country_code#21972]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#22035L]
+Results [3]: [country_code#21963, country_code#21972, count#22036L]
+
+(26) Exchange
+Input [3]: [country_code#21963, country_code#21972, count#22036L]
+Arguments: hashpartitioning(country_code#21963, country_code#21972, 200), ENSURE_REQUIREMENTS, [plan_id=14397]
+
+(27) HashAggregate [codegen id : 10]
+Input [3]: [country_code#21963, country_code#21972, count#22036L]
+Keys [2]: [country_code#21963, country_code#21972]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#21975L]
+Results [3]: [country_code#21963 AS country_a#21943, country_code#21972 AS country_b#21944, count(1)#21975L AS pairs#21945L]
+
+(28) OverwriteByExpression
+Input [3]: [country_a#21943, country_b#21944, pairs#21945L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@6a8df488, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

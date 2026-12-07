@@ -1,0 +1,46 @@
+-- E4.point_lookup.B_year  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+* Filter (3)
++- * ColumnarToRow (2)
+   +- BatchScan lake.silver.works (1)
+
+
+(1) BatchScan lake.silver.works
+Output [3]: [work_id#30917, publication_year#30920, cited_by_count#30927]
+lake.silver.works (branch=null) [filters=work_id = 'W108870359', groupedBy=publication_year]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#30917, publication_year#30920, cited_by_count#30927]
+
+(3) Filter [codegen id : 1]
+Input [3]: [work_id#30917, publication_year#30920, cited_by_count#30927]
+Condition : (work_id#30917 = W108870359)
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (4)
++- * Filter (3)
+   +- * ColumnarToRow (2)
+      +- BatchScan lake.silver.works (1)
+
+
+(1) BatchScan lake.silver.works
+Output [3]: [work_id#30950, publication_year#30953, cited_by_count#30960]
+lake.silver.works (branch=null) [filters=work_id = 'W108870359', groupedBy=publication_year]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#30950, publication_year#30953, cited_by_count#30960]
+
+(3) Filter [codegen id : 1]
+Input [3]: [work_id#30950, publication_year#30953, cited_by_count#30960]
+Condition : (work_id#30950 = W108870359)
+
+(4) OverwriteByExpression
+Input [3]: [work_id#30950, publication_year#30953, cited_by_count#30960]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@77f3cbad, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

@@ -1,0 +1,234 @@
+-- E1a.authorships_x_institutions.shj  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- HashAggregate (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Project (7)
+            +- ShuffledHashJoin Inner BuildRight (6)
+               :- Exchange (3)
+               :  +- Filter (2)
+               :     +- BatchScan lake.silver.work_authorships (1)
+               +- Exchange (5)
+                  +- BatchScan lake.silver.institutions (4)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [1]: [institution_id#4939]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [1]: [institution_id#4939]
+Condition : isnotnull(institution_id#4939)
+
+(3) Exchange
+Input [1]: [institution_id#4939]
+Arguments: hashpartitioning(institution_id#4939, 200), ENSURE_REQUIREMENTS, [plan_id=2145]
+
+(4) BatchScan lake.silver.institutions
+Output [3]: [institution_id#4942, country_code#4945, type#4946]
+lake.silver.institutions (branch=null) [filters=, groupedBy=]
+
+(5) Exchange
+Input [3]: [institution_id#4942, country_code#4945, type#4946]
+Arguments: hashpartitioning(institution_id#4942, 200), ENSURE_REQUIREMENTS, [plan_id=2146]
+
+(6) ShuffledHashJoin
+Left keys [1]: [institution_id#4939]
+Right keys [1]: [institution_id#4942]
+Join type: Inner
+Join condition: None
+
+(7) Project
+Output [2]: [country_code#4945, type#4946]
+Input [4]: [institution_id#4939, institution_id#4942, country_code#4945, type#4946]
+
+(8) HashAggregate
+Input [2]: [country_code#4945, type#4946]
+Keys [2]: [country_code#4945, type#4946]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#4969L]
+Results [3]: [country_code#4945, type#4946, count#4970L]
+
+(9) Exchange
+Input [3]: [country_code#4945, type#4946, count#4970L]
+Arguments: hashpartitioning(country_code#4945, type#4946, 200), ENSURE_REQUIREMENTS, [plan_id=2151]
+
+(10) HashAggregate
+Input [3]: [country_code#4945, type#4946, count#4970L]
+Keys [2]: [country_code#4945, type#4946]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#4954L]
+Results [3]: [country_code#4945, type#4946, count(1)#4954L AS authorships#4927L]
+
+(11) AdaptiveSparkPlan
+Output [3]: [country_code#4945, type#4946, authorships#4927L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (28)
++- AdaptiveSparkPlan (27)
+   +- == Final Plan ==
+      * HashAggregate (18)
+      +- AQEShuffleRead (17)
+         +- ShuffleQueryStage (16), Statistics(sizeInBytes=47.1 KiB, rowCount=911)
+            +- Exchange (15)
+               +- * HashAggregate (14)
+                  +- * Project (13)
+                     +- * ShuffledHashJoin Inner BuildRight (12)
+                        :- AQEShuffleRead (6)
+                        :  +- ShuffleQueryStage (5), Statistics(sizeInBytes=3.3 MiB, rowCount=1.10E+5)
+                        :     +- Exchange (4)
+                        :        +- * Filter (3)
+                        :           +- * ColumnarToRow (2)
+                        :              +- BatchScan lake.silver.work_authorships (1)
+                        +- AQEShuffleRead (11)
+                           +- ShuffleQueryStage (10), Statistics(sizeInBytes=9.3 MiB, rowCount=1.43E+5)
+                              +- Exchange (9)
+                                 +- * ColumnarToRow (8)
+                                    +- BatchScan lake.silver.institutions (7)
+   +- == Initial Plan ==
+      HashAggregate (26)
+      +- Exchange (25)
+         +- HashAggregate (24)
+            +- Project (23)
+               +- ShuffledHashJoin Inner BuildRight (22)
+                  :- Exchange (20)
+                  :  +- Filter (19)
+                  :     +- BatchScan lake.silver.work_authorships (1)
+                  +- Exchange (21)
+                     +- BatchScan lake.silver.institutions (7)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [1]: [institution_id#4978]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [1]: [institution_id#4978]
+
+(3) Filter [codegen id : 1]
+Input [1]: [institution_id#4978]
+Condition : isnotnull(institution_id#4978)
+
+(4) Exchange
+Input [1]: [institution_id#4978]
+Arguments: hashpartitioning(institution_id#4978, 200), ENSURE_REQUIREMENTS, [plan_id=2222]
+
+(5) ShuffleQueryStage
+Output [1]: [institution_id#4978]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [1]: [institution_id#4978]
+Arguments: coalesced
+
+(7) BatchScan lake.silver.institutions
+Output [3]: [institution_id#4981, country_code#4984, type#4985]
+lake.silver.institutions (branch=null) [filters=, groupedBy=]
+
+(8) ColumnarToRow [codegen id : 2]
+Input [3]: [institution_id#4981, country_code#4984, type#4985]
+
+(9) Exchange
+Input [3]: [institution_id#4981, country_code#4984, type#4985]
+Arguments: hashpartitioning(institution_id#4981, 200), ENSURE_REQUIREMENTS, [plan_id=2235]
+
+(10) ShuffleQueryStage
+Output [3]: [institution_id#4981, country_code#4984, type#4985]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [3]: [institution_id#4981, country_code#4984, type#4985]
+Arguments: coalesced
+
+(12) ShuffledHashJoin [codegen id : 3]
+Left keys [1]: [institution_id#4978]
+Right keys [1]: [institution_id#4981]
+Join type: Inner
+Join condition: None
+
+(13) Project [codegen id : 3]
+Output [2]: [country_code#4984, type#4985]
+Input [4]: [institution_id#4978, institution_id#4981, country_code#4984, type#4985]
+
+(14) HashAggregate [codegen id : 3]
+Input [2]: [country_code#4984, type#4985]
+Keys [2]: [country_code#4984, type#4985]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#5014L]
+Results [3]: [country_code#4984, type#4985, count#5015L]
+
+(15) Exchange
+Input [3]: [country_code#4984, type#4985, count#5015L]
+Arguments: hashpartitioning(country_code#4984, type#4985, 200), ENSURE_REQUIREMENTS, [plan_id=2300]
+
+(16) ShuffleQueryStage
+Output [3]: [country_code#4984, type#4985, count#5015L]
+Arguments: 2
+
+(17) AQEShuffleRead
+Input [3]: [country_code#4984, type#4985, count#5015L]
+Arguments: coalesced
+
+(18) HashAggregate [codegen id : 4]
+Input [3]: [country_code#4984, type#4985, count#5015L]
+Keys [2]: [country_code#4984, type#4985]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#4993L]
+Results [3]: [country_code#4984, type#4985, count(1)#4993L AS authorships#4971L]
+
+(19) Filter
+Input [1]: [institution_id#4978]
+Condition : isnotnull(institution_id#4978)
+
+(20) Exchange
+Input [1]: [institution_id#4978]
+Arguments: hashpartitioning(institution_id#4978, 200), ENSURE_REQUIREMENTS, [plan_id=2192]
+
+(21) Exchange
+Input [3]: [institution_id#4981, country_code#4984, type#4985]
+Arguments: hashpartitioning(institution_id#4981, 200), ENSURE_REQUIREMENTS, [plan_id=2193]
+
+(22) ShuffledHashJoin
+Left keys [1]: [institution_id#4978]
+Right keys [1]: [institution_id#4981]
+Join type: Inner
+Join condition: None
+
+(23) Project
+Output [2]: [country_code#4984, type#4985]
+Input [4]: [institution_id#4978, institution_id#4981, country_code#4984, type#4985]
+
+(24) HashAggregate
+Input [2]: [country_code#4984, type#4985]
+Keys [2]: [country_code#4984, type#4985]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#5014L]
+Results [3]: [country_code#4984, type#4985, count#5015L]
+
+(25) Exchange
+Input [3]: [country_code#4984, type#4985, count#5015L]
+Arguments: hashpartitioning(country_code#4984, type#4985, 200), ENSURE_REQUIREMENTS, [plan_id=2198]
+
+(26) HashAggregate
+Input [3]: [country_code#4984, type#4985, count#5015L]
+Keys [2]: [country_code#4984, type#4985]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#4993L]
+Results [3]: [country_code#4984, type#4985, count(1)#4993L AS authorships#4971L]
+
+(27) AdaptiveSparkPlan
+Output [3]: [country_code#4984, type#4985, authorships#4971L]
+Arguments: isFinalPlan=true
+
+(28) OverwriteByExpression
+Input [3]: [country_code#4984, type#4985, authorships#4971L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@17603bb, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

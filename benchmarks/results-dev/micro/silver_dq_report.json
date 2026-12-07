@@ -1,0 +1,351 @@
+{
+  "run_id": "silver-micro-20261207T095421Z-0e362c",
+  "tier": "micro",
+  "scope": "research",
+  "namespace": "lake.silver",
+  "bronze_root": "file:///data/bronze/openalex/2026-10-14",
+  "started_utc": "2026-12-07T09:54:32.826679+00:00",
+  "tables": {
+    "institutions": {
+      "rows": 143455,
+      "write_seconds": 17.89,
+      "data_files": 6,
+      "data_bytes": 5865218
+    },
+    "sources": {
+      "rows": 268629,
+      "write_seconds": 16.32,
+      "data_files": 6,
+      "data_bytes": 8092979
+    },
+    "topics": {
+      "rows": 4516,
+      "write_seconds": 1.19,
+      "data_files": 1,
+      "data_bytes": 112008
+    },
+    "works": {
+      "rows": 46098,
+      "write_seconds": 3.93,
+      "data_files": 11,
+      "data_bytes": 3308516
+    },
+    "work_authorships": {
+      "rows": 143952,
+      "write_seconds": 2.29,
+      "data_files": 11,
+      "data_bytes": 3181550
+    },
+    "work_institutions": {
+      "rows": 46670,
+      "write_seconds": 2.26,
+      "data_files": 11,
+      "data_bytes": 477178
+    },
+    "work_topics": {
+      "rows": 135075,
+      "write_seconds": 2.22,
+      "data_files": 11,
+      "data_bytes": 1010781
+    },
+    "work_citations": {
+      "rows": 382702,
+      "write_seconds": 1.92,
+      "data_files": 11,
+      "data_bytes": 2384805
+    },
+    "authors": {
+      "rows": 0,
+      "write_seconds": 2.97,
+      "data_files": 0,
+      "data_bytes": 0
+    }
+  },
+  "works_stage": {
+    "bronze_rows": 119487,
+    "by_reason": {
+      "type_excluded": 7712,
+      "year_out_of_range": 64550,
+      "ok": 46098,
+      "xpac": 1127
+    },
+    "duplicate_rows": 0,
+    "duplicate_rows_ok": 0,
+    "stage_seconds": 41.38
+  },
+  "authors_files": 3,
+  "elapsed_seconds": 102.24,
+  "silver_bytes_total": 24433035,
+  "checks": [
+    {
+      "table_name": "bronze.works",
+      "check_name": "rows_parsed",
+      "value": 119487,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"tier\": \"micro\"}"
+    },
+    {
+      "table_name": "bronze.works",
+      "check_name": "excluded_type_excluded",
+      "value": 7712,
+      "denominator": 119487,
+      "ratio": 0.064543,
+      "status": "info",
+      "details": null
+    },
+    {
+      "table_name": "bronze.works",
+      "check_name": "excluded_xpac",
+      "value": 1127,
+      "denominator": 119487,
+      "ratio": 0.009432,
+      "status": "info",
+      "details": null
+    },
+    {
+      "table_name": "bronze.works",
+      "check_name": "excluded_year_out_of_range",
+      "value": 64550,
+      "denominator": 119487,
+      "ratio": 0.540226,
+      "status": "info",
+      "details": null
+    },
+    {
+      "table_name": "bronze.works",
+      "check_name": "duplicate_versions",
+      "value": 0,
+      "denominator": 119487,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.institutions",
+      "check_name": "rows",
+      "value": 143455,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 6, \"data_bytes\": 5865218}"
+    },
+    {
+      "table_name": "silver.sources",
+      "check_name": "rows",
+      "value": 268629,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 6, \"data_bytes\": 8092979}"
+    },
+    {
+      "table_name": "silver.topics",
+      "check_name": "rows",
+      "value": 4516,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 1, \"data_bytes\": 112008}"
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "rows",
+      "value": 46098,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 11, \"data_bytes\": 3308516}"
+    },
+    {
+      "table_name": "silver.work_authorships",
+      "check_name": "rows",
+      "value": 143952,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 11, \"data_bytes\": 3181550}"
+    },
+    {
+      "table_name": "silver.work_institutions",
+      "check_name": "rows",
+      "value": 46670,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 11, \"data_bytes\": 477178}"
+    },
+    {
+      "table_name": "silver.work_topics",
+      "check_name": "rows",
+      "value": 135075,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 11, \"data_bytes\": 1010781}"
+    },
+    {
+      "table_name": "silver.work_citations",
+      "check_name": "rows",
+      "value": 382702,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 11, \"data_bytes\": 2384805}"
+    },
+    {
+      "table_name": "silver.authors",
+      "check_name": "rows",
+      "value": 0,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"data_files\": 0, \"data_bytes\": 0}"
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "pk_duplicates",
+      "value": 0,
+      "denominator": 46098,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "null_publication_date",
+      "value": 0,
+      "denominator": 46098,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "negative_cited_by_count",
+      "value": 0,
+      "denominator": 46098,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "null_primary_topic",
+      "value": 1073,
+      "denominator": 46098,
+      "ratio": 0.023276,
+      "status": "info",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "null_source",
+      "value": 529,
+      "denominator": 46098,
+      "ratio": 0.011476,
+      "status": "info",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "year_distribution",
+      "value": 46098,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "{\"2015\": 2935, \"2016\": 2556, \"2017\": 3821, \"2018\": 2741, \"2019\": 3140, \"2020\": 3038, \"2021\": 4394, \"2022\": 7288, \"2023\": 4855, \"2024\": 6918, \"2025\": 4412}"
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "skew_max_institutions_per_work",
+      "value": 26,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": "[{\"work_id\": \"W2995414299\", \"insts\": 26, \"authors\": 22, \"publication_year\": 2019}, {\"work_id\": \"W3185821921\", \"insts\": 25, \"authors\": 38, \"publication_year\": 2021}, {\"work_id\": \"W2928450081\", \"insts\": 21, \"authors\": 14, \"publication_year\": 2019}, {\"work_id\": \"W3165506500\", \"insts\": 20, \"authors\": 52, \"publication_year\": 2021}, {\"work_id\": \"W4402112410\", \"insts\": 17, \"authors\": 24, \"publication_year\": 2024}]"
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "skew_max_authors_per_work",
+      "value": 75,
+      "denominator": null,
+      "ratio": null,
+      "status": "info",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "orphan_source_id",
+      "value": 0,
+      "denominator": 45569,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.works",
+      "check_name": "orphan_primary_topic_id",
+      "value": 0,
+      "denominator": 45025,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.work_authorships",
+      "check_name": "orphan_institution_id",
+      "value": 2,
+      "denominator": 109881,
+      "ratio": 1.8e-05,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.work_topics",
+      "check_name": "orphan_topic_id",
+      "value": 0,
+      "denominator": 135075,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.work_authorships",
+      "check_name": "null_author_id",
+      "value": 8743,
+      "denominator": 143952,
+      "ratio": 0.060736,
+      "status": "ok",
+      "details": "{\"note\": \"unresolved authors in source (author.id null)\"}"
+    },
+    {
+      "table_name": "silver.authors",
+      "check_name": "author_coverage",
+      "value": 0,
+      "denominator": 115365,
+      "ratio": 0.0,
+      "status": "fail",
+      "details": "{\"authors_files_read\": 3}"
+    },
+    {
+      "table_name": "silver.work_institutions",
+      "check_name": "pk_duplicates",
+      "value": 0,
+      "denominator": 46670,
+      "ratio": 0.0,
+      "status": "ok",
+      "details": null
+    },
+    {
+      "table_name": "silver.work_citations",
+      "check_name": "cited_in_subset",
+      "value": 356,
+      "denominator": 382702,
+      "ratio": 0.00093,
+      "status": "info",
+      "details": null
+    }
+  ]
+}

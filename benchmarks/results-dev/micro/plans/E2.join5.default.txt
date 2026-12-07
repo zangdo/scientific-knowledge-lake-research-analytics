@@ -1,0 +1,429 @@
+-- E2.join5.default  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (24)
++- HashAggregate (23)
+   +- Exchange (22)
+      +- HashAggregate (21)
+         +- Project (20)
+            +- BroadcastHashJoin LeftOuter BuildRight (19)
+               :- Project (15)
+               :  +- BroadcastHashJoin Inner BuildRight (14)
+               :     :- Project (11)
+               :     :  +- BroadcastHashJoin Inner BuildRight (10)
+               :     :     :- Project (7)
+               :     :     :  +- BroadcastHashJoin Inner BuildRight (6)
+               :     :     :     :- Filter (2)
+               :     :     :     :  +- BatchScan lake.silver.work_authorships (1)
+               :     :     :     +- BroadcastExchange (5)
+               :     :     :        +- Filter (4)
+               :     :     :           +- BatchScan lake.silver.works (3)
+               :     :     +- BroadcastExchange (9)
+               :     :        +- BatchScan lake.silver.institutions (8)
+               :     +- BroadcastExchange (13)
+               :        +- BatchScan lake.silver.topics (12)
+               +- BroadcastExchange (18)
+                  +- Project (17)
+                     +- BatchScan lake.silver.authors (16)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#11278, author_id#11280, institution_id#11284]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [3]: [work_id#11278, author_id#11280, institution_id#11284]
+Condition : isnotnull(institution_id#11284)
+
+(3) BatchScan lake.silver.works
+Output [3]: [work_id#11287, cited_by_count#11297, primary_topic_id#11306]
+lake.silver.works (branch=null) [filters=primary_topic_id IS NOT NULL, groupedBy=]
+
+(4) Filter
+Input [3]: [work_id#11287, cited_by_count#11297, primary_topic_id#11306]
+Condition : isnotnull(primary_topic_id#11306)
+
+(5) BroadcastExchange
+Input [3]: [work_id#11287, cited_by_count#11297, primary_topic_id#11306]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5852]
+
+(6) BroadcastHashJoin
+Left keys [1]: [work_id#11278]
+Right keys [1]: [work_id#11287]
+Join type: Inner
+Join condition: None
+
+(7) Project
+Output [4]: [author_id#11280, institution_id#11284, cited_by_count#11297, primary_topic_id#11306]
+Input [6]: [work_id#11278, author_id#11280, institution_id#11284, work_id#11287, cited_by_count#11297, primary_topic_id#11306]
+
+(8) BatchScan lake.silver.institutions
+Output [2]: [institution_id#11312, country_code#11315]
+lake.silver.institutions (branch=null) [filters=, groupedBy=]
+
+(9) BroadcastExchange
+Input [2]: [institution_id#11312, country_code#11315]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5856]
+
+(10) BroadcastHashJoin
+Left keys [1]: [institution_id#11284]
+Right keys [1]: [institution_id#11312]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [4]: [author_id#11280, cited_by_count#11297, primary_topic_id#11306, country_code#11315]
+Input [6]: [author_id#11280, institution_id#11284, cited_by_count#11297, primary_topic_id#11306, institution_id#11312, country_code#11315]
+
+(12) BatchScan lake.silver.topics
+Output [2]: [topic_id#11324, field_name#11329]
+lake.silver.topics (branch=null) [filters=, groupedBy=]
+
+(13) BroadcastExchange
+Input [2]: [topic_id#11324, field_name#11329]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5860]
+
+(14) BroadcastHashJoin
+Left keys [1]: [primary_topic_id#11306]
+Right keys [1]: [topic_id#11324]
+Join type: Inner
+Join condition: None
+
+(15) Project
+Output [4]: [author_id#11280, cited_by_count#11297, country_code#11315, field_name#11329]
+Input [6]: [author_id#11280, cited_by_count#11297, primary_topic_id#11306, country_code#11315, topic_id#11324, field_name#11329]
+
+(16) BatchScan lake.silver.authors
+Output [2]: [author_id#11335, h_index#11340]
+lake.silver.authors (branch=null) [filters=, groupedBy=]
+
+(17) Project
+Output [2]: [author_id#11335, h_index#11340]
+Input [2]: [author_id#11335, h_index#11340]
+
+(18) BroadcastExchange
+Input [2]: [author_id#11335, h_index#11340]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5864]
+
+(19) BroadcastHashJoin
+Left keys [1]: [author_id#11280]
+Right keys [1]: [author_id#11335]
+Join type: LeftOuter
+Join condition: None
+
+(20) Project
+Output [4]: [cited_by_count#11297, country_code#11315, field_name#11329, h_index#11340]
+Input [6]: [author_id#11280, cited_by_count#11297, country_code#11315, field_name#11329, author_id#11335, h_index#11340]
+
+(21) HashAggregate
+Input [4]: [cited_by_count#11297, country_code#11315, field_name#11329, h_index#11340]
+Keys [2]: [country_code#11315, field_name#11329]
+Functions [3]: [partial_count(1), partial_sum(cited_by_count#11297), partial_avg(h_index#11340)]
+Aggregate Attributes [4]: [count#11386L, sum#11387L, sum#11388, count#11389L]
+Results [6]: [country_code#11315, field_name#11329, count#11390L, sum#11391L, sum#11392, count#11393L]
+
+(22) Exchange
+Input [6]: [country_code#11315, field_name#11329, count#11390L, sum#11391L, sum#11392, count#11393L]
+Arguments: hashpartitioning(country_code#11315, field_name#11329, 200), ENSURE_REQUIREMENTS, [plan_id=5869]
+
+(23) HashAggregate
+Input [6]: [country_code#11315, field_name#11329, count#11390L, sum#11391L, sum#11392, count#11393L]
+Keys [2]: [country_code#11315, field_name#11329]
+Functions [3]: [count(1), sum(cited_by_count#11297), avg(h_index#11340)]
+Aggregate Attributes [3]: [count(1)#11346L, sum(cited_by_count#11297)#11347L, avg(h_index#11340)#11348]
+Results [5]: [country_code#11315, field_name#11329, count(1)#11346L AS authorships#11270L, sum(cited_by_count#11297)#11347L AS citations#11271L, avg(h_index#11340)#11348 AS mean_h_index#11272]
+
+(24) AdaptiveSparkPlan
+Output [5]: [country_code#11315, field_name#11329, authorships#11270L, citations#11271L, mean_h_index#11272]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (51)
++- AdaptiveSparkPlan (50)
+   +- == Final Plan ==
+      * HashAggregate (29)
+      +- AQEShuffleRead (28)
+         +- ShuffleQueryStage (27), Statistics(sizeInBytes=301.8 KiB, rowCount=3.56E+3)
+            +- Exchange (26)
+               +- * HashAggregate (25)
+                  +- * Project (24)
+                     +- * Project (23)
+                        +- * Project (22)
+                           +- * BroadcastHashJoin Inner BuildRight (21)
+                              :- * Project (16)
+                              :  +- * BroadcastHashJoin Inner BuildRight (15)
+                              :     :- * Project (10)
+                              :     :  +- * BroadcastHashJoin Inner BuildRight (9)
+                              :     :     :- * Filter (3)
+                              :     :     :  +- * ColumnarToRow (2)
+                              :     :     :     +- BatchScan lake.silver.work_authorships (1)
+                              :     :     +- BroadcastQueryStage (8), Statistics(sizeInBytes=34.0 MiB, rowCount=4.50E+4)
+                              :     :        +- BroadcastExchange (7)
+                              :     :           +- * Filter (6)
+                              :     :              +- * ColumnarToRow (5)
+                              :     :                 +- BatchScan lake.silver.works (4)
+                              :     +- BroadcastQueryStage (14), Statistics(sizeInBytes=40.0 MiB, rowCount=1.43E+5)
+                              :        +- BroadcastExchange (13)
+                              :           +- * ColumnarToRow (12)
+                              :              +- BatchScan lake.silver.institutions (11)
+                              +- BroadcastQueryStage (20), Statistics(sizeInBytes=32.2 MiB, rowCount=4.52E+3)
+                                 +- BroadcastExchange (19)
+                                    +- * ColumnarToRow (18)
+                                       +- BatchScan lake.silver.topics (17)
+   +- == Initial Plan ==
+      HashAggregate (49)
+      +- Exchange (48)
+         +- HashAggregate (47)
+            +- Project (46)
+               +- BroadcastHashJoin LeftOuter BuildRight (45)
+                  :- Project (41)
+                  :  +- BroadcastHashJoin Inner BuildRight (40)
+                  :     :- Project (38)
+                  :     :  +- BroadcastHashJoin Inner BuildRight (37)
+                  :     :     :- Project (35)
+                  :     :     :  +- BroadcastHashJoin Inner BuildRight (34)
+                  :     :     :     :- Filter (31)
+                  :     :     :     :  +- BatchScan lake.silver.work_authorships (30)
+                  :     :     :     +- BroadcastExchange (33)
+                  :     :     :        +- Filter (32)
+                  :     :     :           +- BatchScan lake.silver.works (4)
+                  :     :     +- BroadcastExchange (36)
+                  :     :        +- BatchScan lake.silver.institutions (11)
+                  :     +- BroadcastExchange (39)
+                  :        +- BatchScan lake.silver.topics (17)
+                  +- BroadcastExchange (44)
+                     +- Project (43)
+                        +- BatchScan lake.silver.authors (42)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#11397, author_id#11399, institution_id#11403]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 5]
+Input [3]: [work_id#11397, author_id#11399, institution_id#11403]
+
+(3) Filter [codegen id : 5]
+Input [3]: [work_id#11397, author_id#11399, institution_id#11403]
+Condition : isnotnull(institution_id#11403)
+
+(4) BatchScan lake.silver.works
+Output [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+lake.silver.works (branch=null) [filters=primary_topic_id IS NOT NULL, groupedBy=]
+
+(5) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+
+(6) Filter [codegen id : 1]
+Input [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+Condition : isnotnull(primary_topic_id#11425)
+
+(7) BroadcastExchange
+Input [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6016]
+
+(8) BroadcastQueryStage
+Output [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+Arguments: 0
+
+(9) BroadcastHashJoin [codegen id : 5]
+Left keys [1]: [work_id#11397]
+Right keys [1]: [work_id#11406]
+Join type: Inner
+Join condition: None
+
+(10) Project [codegen id : 5]
+Output [4]: [author_id#11399, institution_id#11403, cited_by_count#11416, primary_topic_id#11425]
+Input [6]: [work_id#11397, author_id#11399, institution_id#11403, work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+
+(11) BatchScan lake.silver.institutions
+Output [2]: [institution_id#11431, country_code#11434]
+lake.silver.institutions (branch=null) [filters=, groupedBy=]
+
+(12) ColumnarToRow [codegen id : 2]
+Input [2]: [institution_id#11431, country_code#11434]
+
+(13) BroadcastExchange
+Input [2]: [institution_id#11431, country_code#11434]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6030]
+
+(14) BroadcastQueryStage
+Output [2]: [institution_id#11431, country_code#11434]
+Arguments: 1
+
+(15) BroadcastHashJoin [codegen id : 5]
+Left keys [1]: [institution_id#11403]
+Right keys [1]: [institution_id#11431]
+Join type: Inner
+Join condition: None
+
+(16) Project [codegen id : 5]
+Output [4]: [author_id#11399, cited_by_count#11416, primary_topic_id#11425, country_code#11434]
+Input [6]: [author_id#11399, institution_id#11403, cited_by_count#11416, primary_topic_id#11425, institution_id#11431, country_code#11434]
+
+(17) BatchScan lake.silver.topics
+Output [2]: [topic_id#11443, field_name#11448]
+lake.silver.topics (branch=null) [filters=, groupedBy=]
+
+(18) ColumnarToRow [codegen id : 3]
+Input [2]: [topic_id#11443, field_name#11448]
+
+(19) BroadcastExchange
+Input [2]: [topic_id#11443, field_name#11448]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6043]
+
+(20) BroadcastQueryStage
+Output [2]: [topic_id#11443, field_name#11448]
+Arguments: 2
+
+(21) BroadcastHashJoin [codegen id : 5]
+Left keys [1]: [primary_topic_id#11425]
+Right keys [1]: [topic_id#11443]
+Join type: Inner
+Join condition: None
+
+(22) Project [codegen id : 5]
+Output [4]: [author_id#11399, cited_by_count#11416, country_code#11434, field_name#11448]
+Input [6]: [author_id#11399, cited_by_count#11416, primary_topic_id#11425, country_code#11434, topic_id#11443, field_name#11448]
+
+(23) Project [codegen id : 5]
+Output [6]: [author_id#11399, cited_by_count#11416, country_code#11434, field_name#11448, cast(null as string) AS author_id#11454, cast(null as int) AS h_index#11459]
+Input [4]: [author_id#11399, cited_by_count#11416, country_code#11434, field_name#11448]
+
+(24) Project [codegen id : 5]
+Output [4]: [cited_by_count#11416, country_code#11434, field_name#11448, h_index#11459]
+Input [6]: [author_id#11399, cited_by_count#11416, country_code#11434, field_name#11448, author_id#11454, h_index#11459]
+
+(25) HashAggregate [codegen id : 5]
+Input [4]: [cited_by_count#11416, country_code#11434, field_name#11448, h_index#11459]
+Keys [2]: [country_code#11434, field_name#11448]
+Functions [3]: [partial_count(1), partial_sum(cited_by_count#11416), partial_avg(h_index#11459)]
+Aggregate Attributes [4]: [count#11515L, sum#11516L, sum#11517, count#11518L]
+Results [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+
+(26) Exchange
+Input [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+Arguments: hashpartitioning(country_code#11434, field_name#11448, 200), ENSURE_REQUIREMENTS, [plan_id=6319]
+
+(27) ShuffleQueryStage
+Output [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+Arguments: 4
+
+(28) AQEShuffleRead
+Input [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+Arguments: coalesced
+
+(29) HashAggregate [codegen id : 6]
+Input [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+Keys [2]: [country_code#11434, field_name#11448]
+Functions [3]: [count(1), sum(cited_by_count#11416), avg(h_index#11459)]
+Aggregate Attributes [3]: [count(1)#11465L, sum(cited_by_count#11416)#11466L, avg(h_index#11459)#11467]
+Results [5]: [country_code#11434, field_name#11448, count(1)#11465L AS authorships#11394L, sum(cited_by_count#11416)#11466L AS citations#11395L, avg(h_index#11459)#11467 AS mean_h_index#11396]
+
+(30) BatchScan lake.silver.work_authorships
+Output [3]: [work_id#11397, author_id#11399, institution_id#11403]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(31) Filter
+Input [3]: [work_id#11397, author_id#11399, institution_id#11403]
+Condition : isnotnull(institution_id#11403)
+
+(32) Filter
+Input [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+Condition : isnotnull(primary_topic_id#11425)
+
+(33) BroadcastExchange
+Input [3]: [work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5957]
+
+(34) BroadcastHashJoin
+Left keys [1]: [work_id#11397]
+Right keys [1]: [work_id#11406]
+Join type: Inner
+Join condition: None
+
+(35) Project
+Output [4]: [author_id#11399, institution_id#11403, cited_by_count#11416, primary_topic_id#11425]
+Input [6]: [work_id#11397, author_id#11399, institution_id#11403, work_id#11406, cited_by_count#11416, primary_topic_id#11425]
+
+(36) BroadcastExchange
+Input [2]: [institution_id#11431, country_code#11434]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5961]
+
+(37) BroadcastHashJoin
+Left keys [1]: [institution_id#11403]
+Right keys [1]: [institution_id#11431]
+Join type: Inner
+Join condition: None
+
+(38) Project
+Output [4]: [author_id#11399, cited_by_count#11416, primary_topic_id#11425, country_code#11434]
+Input [6]: [author_id#11399, institution_id#11403, cited_by_count#11416, primary_topic_id#11425, institution_id#11431, country_code#11434]
+
+(39) BroadcastExchange
+Input [2]: [topic_id#11443, field_name#11448]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5965]
+
+(40) BroadcastHashJoin
+Left keys [1]: [primary_topic_id#11425]
+Right keys [1]: [topic_id#11443]
+Join type: Inner
+Join condition: None
+
+(41) Project
+Output [4]: [author_id#11399, cited_by_count#11416, country_code#11434, field_name#11448]
+Input [6]: [author_id#11399, cited_by_count#11416, primary_topic_id#11425, country_code#11434, topic_id#11443, field_name#11448]
+
+(42) BatchScan lake.silver.authors
+Output [2]: [author_id#11454, h_index#11459]
+lake.silver.authors (branch=null) [filters=, groupedBy=]
+
+(43) Project
+Output [2]: [author_id#11454, h_index#11459]
+Input [2]: [author_id#11454, h_index#11459]
+
+(44) BroadcastExchange
+Input [2]: [author_id#11454, h_index#11459]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5969]
+
+(45) BroadcastHashJoin
+Left keys [1]: [author_id#11399]
+Right keys [1]: [author_id#11454]
+Join type: LeftOuter
+Join condition: None
+
+(46) Project
+Output [4]: [cited_by_count#11416, country_code#11434, field_name#11448, h_index#11459]
+Input [6]: [author_id#11399, cited_by_count#11416, country_code#11434, field_name#11448, author_id#11454, h_index#11459]
+
+(47) HashAggregate
+Input [4]: [cited_by_count#11416, country_code#11434, field_name#11448, h_index#11459]
+Keys [2]: [country_code#11434, field_name#11448]
+Functions [3]: [partial_count(1), partial_sum(cited_by_count#11416), partial_avg(h_index#11459)]
+Aggregate Attributes [4]: [count#11515L, sum#11516L, sum#11517, count#11518L]
+Results [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+
+(48) Exchange
+Input [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+Arguments: hashpartitioning(country_code#11434, field_name#11448, 200), ENSURE_REQUIREMENTS, [plan_id=5974]
+
+(49) HashAggregate
+Input [6]: [country_code#11434, field_name#11448, count#11519L, sum#11520L, sum#11521, count#11522L]
+Keys [2]: [country_code#11434, field_name#11448]
+Functions [3]: [count(1), sum(cited_by_count#11416), avg(h_index#11459)]
+Aggregate Attributes [3]: [count(1)#11465L, sum(cited_by_count#11416)#11466L, avg(h_index#11459)#11467]
+Results [5]: [country_code#11434, field_name#11448, count(1)#11465L AS authorships#11394L, sum(cited_by_count#11416)#11466L AS citations#11395L, avg(h_index#11459)#11467 AS mean_h_index#11396]
+
+(50) AdaptiveSparkPlan
+Output [5]: [country_code#11434, field_name#11448, authorships#11394L, citations#11395L, mean_h_index#11396]
+Arguments: isFinalPlan=true
+
+(51) OverwriteByExpression
+Input [5]: [country_code#11434, field_name#11448, authorships#11394L, citations#11395L, mean_h_index#11396]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@1e3e37b1, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

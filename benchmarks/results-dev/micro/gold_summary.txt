@@ -1,0 +1,15 @@
+      8.64s           297  CREATE OR REPLACE TABLE lake.gold.pub_by_year_field
+      2.11s            11  CREATE OR REPLACE TABLE lake.gold.citation_distribution
+      1.03s            74  CREATE OR REPLACE TABLE lake.gold.citation_histogram
+      2.85s         11361  CREATE OR REPLACE TABLE lake.gold.institution_output
+      1.96s           165  CREATE OR REPLACE TABLE lake.gold.country_output
+      1.41s          1235  CREATE OR REPLACE TABLE lake.gold.country_collaboration
+      0.79s         18082  CREATE OR REPLACE TABLE lake.gold.topic_year
+      1.24s             3  CREATE OR REPLACE TABLE lake.gold.emerging_topics
+      0.82s           313  CREATE OR REPLACE TABLE lake.gold.oa_by_year_domain
+      1.99s         13004  CREATE OR REPLACE TABLE lake.gold.top_sources
+      4.46s         23729  CREATE OR REPLACE TABLE lake.gold.institution_topic_impact
+      9.48s          5254  CREATE OR REPLACE TABLE lake.gold.author_impact
+      1.00s         26395  CREATE OR REPLACE TABLE lake.gold.institution_collab_edges
+      2.85s          8759  CREATE OR REPLACE TABLE lake.gold.institution_degree
+      1.18s            45  CREATE OR REPLACE TABLE lake.gold.citation_flow

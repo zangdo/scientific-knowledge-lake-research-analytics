@@ -1,0 +1,140 @@
+-- E3.inst_pairs.baseline  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+* HashAggregate (11)
++- Exchange (10)
+   +- * HashAggregate (9)
+      +- * Project (8)
+         +- * SortMergeJoin Inner (7)
+            :- * Sort (4)
+            :  +- Exchange (3)
+            :     +- * ColumnarToRow (2)
+            :        +- BatchScan lake.silver.work_institutions (1)
+            +- * Sort (6)
+               +- ReusedExchange (5)
+
+
+(1) BatchScan lake.silver.work_institutions
+Output [3]: [work_id#15636, institution_id#15637, country_code#15638]
+lake.silver.work_institutions (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#15636, institution_id#15637, country_code#15638]
+
+(3) Exchange
+Input [3]: [work_id#15636, institution_id#15637, country_code#15638]
+Arguments: hashpartitioning(work_id#15636, 200), ENSURE_REQUIREMENTS, [plan_id=9425]
+
+(4) Sort [codegen id : 2]
+Input [3]: [work_id#15636, institution_id#15637, country_code#15638]
+Arguments: [work_id#15636 ASC NULLS FIRST], false, 0
+
+(5) ReusedExchange [Reuses operator id: 3]
+Output [3]: [work_id#15640, institution_id#15641, country_code#15642]
+
+(6) Sort [codegen id : 4]
+Input [3]: [work_id#15640, institution_id#15641, country_code#15642]
+Arguments: [work_id#15640 ASC NULLS FIRST], false, 0
+
+(7) SortMergeJoin [codegen id : 5]
+Left keys [1]: [work_id#15636]
+Right keys [1]: [work_id#15640]
+Join type: Inner
+Join condition: (institution_id#15637 < institution_id#15641)
+
+(8) Project [codegen id : 5]
+Output [2]: [country_code#15638, country_code#15642]
+Input [6]: [work_id#15636, institution_id#15637, country_code#15638, work_id#15640, institution_id#15641, country_code#15642]
+
+(9) HashAggregate [codegen id : 5]
+Input [2]: [country_code#15638, country_code#15642]
+Keys [2]: [country_code#15638, country_code#15642]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15661L]
+Results [3]: [country_code#15638, country_code#15642, count#15662L]
+
+(10) Exchange
+Input [3]: [country_code#15638, country_code#15642, count#15662L]
+Arguments: hashpartitioning(country_code#15638, country_code#15642, 200), ENSURE_REQUIREMENTS, [plan_id=9465]
+
+(11) HashAggregate [codegen id : 6]
+Input [3]: [country_code#15638, country_code#15642, count#15662L]
+Keys [2]: [country_code#15638, country_code#15642]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#15644L]
+Results [3]: [country_code#15638 AS country_a#15628, country_code#15642 AS country_b#15629, count(1)#15644L AS pairs#15630L]
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (12)
++- * HashAggregate (11)
+   +- Exchange (10)
+      +- * HashAggregate (9)
+         +- * Project (8)
+            +- * SortMergeJoin Inner (7)
+               :- * Sort (4)
+               :  +- Exchange (3)
+               :     +- * ColumnarToRow (2)
+               :        +- BatchScan lake.silver.work_institutions (1)
+               +- * Sort (6)
+                  +- ReusedExchange (5)
+
+
+(1) BatchScan lake.silver.work_institutions
+Output [3]: [work_id#15666, institution_id#15667, country_code#15668]
+lake.silver.work_institutions (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [work_id#15666, institution_id#15667, country_code#15668]
+
+(3) Exchange
+Input [3]: [work_id#15666, institution_id#15667, country_code#15668]
+Arguments: hashpartitioning(work_id#15666, 200), ENSURE_REQUIREMENTS, [plan_id=9544]
+
+(4) Sort [codegen id : 2]
+Input [3]: [work_id#15666, institution_id#15667, country_code#15668]
+Arguments: [work_id#15666 ASC NULLS FIRST], false, 0
+
+(5) ReusedExchange [Reuses operator id: 3]
+Output [3]: [work_id#15670, institution_id#15671, country_code#15672]
+
+(6) Sort [codegen id : 4]
+Input [3]: [work_id#15670, institution_id#15671, country_code#15672]
+Arguments: [work_id#15670 ASC NULLS FIRST], false, 0
+
+(7) SortMergeJoin [codegen id : 5]
+Left keys [1]: [work_id#15666]
+Right keys [1]: [work_id#15670]
+Join type: Inner
+Join condition: (institution_id#15667 < institution_id#15671)
+
+(8) Project [codegen id : 5]
+Output [2]: [country_code#15668, country_code#15672]
+Input [6]: [work_id#15666, institution_id#15667, country_code#15668, work_id#15670, institution_id#15671, country_code#15672]
+
+(9) HashAggregate [codegen id : 5]
+Input [2]: [country_code#15668, country_code#15672]
+Keys [2]: [country_code#15668, country_code#15672]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15697L]
+Results [3]: [country_code#15668, country_code#15672, count#15698L]
+
+(10) Exchange
+Input [3]: [country_code#15668, country_code#15672, count#15698L]
+Arguments: hashpartitioning(country_code#15668, country_code#15672, 200), ENSURE_REQUIREMENTS, [plan_id=9585]
+
+(11) HashAggregate [codegen id : 6]
+Input [3]: [country_code#15668, country_code#15672, count#15698L]
+Keys [2]: [country_code#15668, country_code#15672]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#15674L]
+Results [3]: [country_code#15668 AS country_a#15663, country_code#15672 AS country_b#15664, count(1)#15674L AS pairs#15665L]
+
+(12) OverwriteByExpression
+Input [3]: [country_a#15663, country_b#15664, pairs#15665L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@35133b53, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

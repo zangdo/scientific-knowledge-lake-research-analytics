@@ -1,0 +1,242 @@
+{
+  "tier": "micro",
+  "shuffle_partitions": 200,
+  "workloads": {
+    "inst_pairs": {
+      "works": 30044,
+      "bridge_rows": 46670,
+      "pairs": 30070,
+      "max_k": 26,
+      "p50_k": 1,
+      "p99_k": 6,
+      "hot_works": 0,
+      "hot_pairs": 0,
+      "partition_pairs_min": 63,
+      "partition_pairs_p50": 138,
+      "partition_pairs_max": 421,
+      "expected_straggler_ratio": 3.05,
+      "hot_min": 50,
+      "top_works": [
+        {
+          "work_id": "W2995414299",
+          "k": 26,
+          "pairs": 325,
+          "publication_year": 2019,
+          "type": "article",
+          "title": "Bilateral hypoglossal nerve stimulation for treatment of obstructive sleep apnea"
+        },
+        {
+          "work_id": "W3185821921",
+          "k": 25,
+          "pairs": 300,
+          "publication_year": 2021,
+          "type": "article",
+          "title": "Wolf 503 b: Characterization of a Sub-Neptune Orbiting a Metal-poor K Dwarf"
+        },
+        {
+          "work_id": "W2928450081",
+          "k": 21,
+          "pairs": 210,
+          "publication_year": 2019,
+          "type": "article",
+          "title": "Hospital epidemiologists\u2019 and infection preventionists\u2019 opinions regarding hospi"
+        },
+        {
+          "work_id": "W3165506500",
+          "k": 20,
+          "pairs": 190,
+          "publication_year": 2021,
+          "type": "article",
+          "title": "Alignment determination of the Hayabusa2 laser altimeter (LIDAR)"
+        },
+        {
+          "work_id": "W4327736359",
+          "k": 17,
+          "pairs": 136,
+          "publication_year": 2023,
+          "type": "article",
+          "title": "Association of smoking and ALK tyrosine-kinase inhibitors on overall survival in"
+        },
+        {
+          "work_id": "W4402112410",
+          "k": 17,
+          "pairs": 136,
+          "publication_year": 2024,
+          "type": "article",
+          "title": "Long-Term Outcome of Eltrombopag With First-Line Immunosuppressive Therapy for N"
+        },
+        {
+          "work_id": "W2201082982",
+          "k": 15,
+          "pairs": 105,
+          "publication_year": 2015,
+          "type": "conference-paper",
+          "title": "A domain ontology for the Non-Coding RNA field"
+        },
+        {
+          "work_id": "W2782087032",
+          "k": 15,
+          "pairs": 105,
+          "publication_year": 2018,
+          "type": "article",
+          "title": "One consensual depression diagnosis tool to serve many countries: a challenge! A"
+        },
+        {
+          "work_id": "W4399386650",
+          "k": 14,
+          "pairs": 91,
+          "publication_year": 2023,
+          "type": "conference-paper",
+          "title": "Multimodal approaches to meaning-making in family dinners"
+        },
+        {
+          "work_id": "W4398173222",
+          "k": 14,
+          "pairs": 91,
+          "publication_year": 2024,
+          "type": "article",
+          "title": "Early impacts of marginal land\u2010use transition toMiscanthuson soil quality and so"
+        }
+      ]
+    },
+    "author_pairs": {
+      "works": 44199,
+      "bridge_rows": 143952,
+      "pairs": 367146,
+      "max_k": 88,
+      "p50_k": 3,
+      "p99_k": 14,
+      "hot_works": 0,
+      "hot_pairs": 0,
+      "partition_pairs_min": 1049,
+      "partition_pairs_p50": 1674,
+      "partition_pairs_max": 5798,
+      "expected_straggler_ratio": 3.46,
+      "hot_min": 100,
+      "top_works": [
+        {
+          "work_id": "W4295036539",
+          "k": 88,
+          "pairs": 3828,
+          "publication_year": 2022,
+          "type": "conference-paper",
+          "title": "Combating harmful Internet use with peer assessment and differential evolution"
+        },
+        {
+          "work_id": "W3165506500",
+          "k": 86,
+          "pairs": 3655,
+          "publication_year": 2021,
+          "type": "article",
+          "title": "Alignment determination of the Hayabusa2 laser altimeter (LIDAR)"
+        },
+        {
+          "work_id": "W2479862618",
+          "k": 75,
+          "pairs": 2775,
+          "publication_year": 2016,
+          "type": "article",
+          "title": "Boceprevir or telaprevir in hepatitis C virus chronic infection: The Italian rea"
+        },
+        {
+          "work_id": "W2882987425",
+          "k": 72,
+          "pairs": 2556,
+          "publication_year": 2018,
+          "type": "article",
+          "title": "The effects of motor adaptation on ankle isokinetic assessments in older drivers"
+        },
+        {
+          "work_id": "W3097138268",
+          "k": 69,
+          "pairs": 2346,
+          "publication_year": 2020,
+          "type": "article",
+          "title": "Acute non-hematological toxicity of intensive chemotherapy of acute lymphoblasti"
+        },
+        {
+          "work_id": "W1738104356",
+          "k": 64,
+          "pairs": 2016,
+          "publication_year": 2015,
+          "type": "article",
+          "title": "Intravenous Clopidogrel (MDCO-157) Compared with Oral Clopidogrel: The Randomize"
+        },
+        {
+          "work_id": "W4407996614",
+          "k": 63,
+          "pairs": 1953,
+          "publication_year": 2025,
+          "type": "conference-paper",
+          "title": "Next Generation Liquefaction Laboratory Database for Susceptibility and Cyclic S"
+        },
+        {
+          "work_id": "W4386634271",
+          "k": 60,
+          "pairs": 1770,
+          "publication_year": 2023,
+          "type": "article",
+          "title": "Intravenous immunoglobulins improve skin fibrosis in experimental models of syst"
+        },
+        {
+          "work_id": "W3012988441",
+          "k": 58,
+          "pairs": 1653,
+          "publication_year": 2020,
+          "type": "article",
+          "title": "Aldehyde Dehydrogenase 2 Protects Against Post-Cardiac Arrest Myocardial Dysfunc"
+        },
+        {
+          "work_id": "W2995414299",
+          "k": 57,
+          "pairs": 1596,
+          "publication_year": 2019,
+          "type": "article",
+          "title": "Bilateral hypoglossal nerve stimulation for treatment of obstructive sleep apnea"
+        }
+      ]
+    }
+  },
+  "top_countries": [
+    {
+      "country_code": "CN",
+      "works": 9483
+    },
+    {
+      "country_code": "US",
+      "works": 5355
+    },
+    {
+      "country_code": "IN",
+      "works": 3519
+    },
+    {
+      "country_code": "JP",
+      "works": 1748
+    },
+    {
+      "country_code": "BR",
+      "works": 1722
+    },
+    {
+      "country_code": "ID",
+      "works": 1704
+    },
+    {
+      "country_code": "FR",
+      "works": 1682
+    },
+    {
+      "country_code": "DE",
+      "works": 1489
+    },
+    {
+      "country_code": "IT",
+      "works": 1334
+    },
+    {
+      "country_code": "RU",
+      "works": 1317
+    }
+  ]
+}

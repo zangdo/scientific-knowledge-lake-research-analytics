@@ -1,0 +1,204 @@
+-- E1a.authorships_x_institutions.bhj  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- HashAggregate (9)
+   +- Exchange (8)
+      +- HashAggregate (7)
+         +- Project (6)
+            +- BroadcastHashJoin Inner BuildRight (5)
+               :- Filter (2)
+               :  +- BatchScan lake.silver.work_authorships (1)
+               +- BroadcastExchange (4)
+                  +- BatchScan lake.silver.institutions (3)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [1]: [institution_id#6185]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [1]: [institution_id#6185]
+Condition : isnotnull(institution_id#6185)
+
+(3) BatchScan lake.silver.institutions
+Output [3]: [institution_id#6188, country_code#6191, type#6192]
+lake.silver.institutions (branch=null) [filters=, groupedBy=]
+
+(4) BroadcastExchange
+Input [3]: [institution_id#6188, country_code#6191, type#6192]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2953]
+
+(5) BroadcastHashJoin
+Left keys [1]: [institution_id#6185]
+Right keys [1]: [institution_id#6188]
+Join type: Inner
+Join condition: None
+
+(6) Project
+Output [2]: [country_code#6191, type#6192]
+Input [4]: [institution_id#6185, institution_id#6188, country_code#6191, type#6192]
+
+(7) HashAggregate
+Input [2]: [country_code#6191, type#6192]
+Keys [2]: [country_code#6191, type#6192]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#6215L]
+Results [3]: [country_code#6191, type#6192, count#6216L]
+
+(8) Exchange
+Input [3]: [country_code#6191, type#6192, count#6216L]
+Arguments: hashpartitioning(country_code#6191, type#6192, 200), ENSURE_REQUIREMENTS, [plan_id=2958]
+
+(9) HashAggregate
+Input [3]: [country_code#6191, type#6192, count#6216L]
+Keys [2]: [country_code#6191, type#6192]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#6200L]
+Results [3]: [country_code#6191, type#6192, count(1)#6200L AS authorships#6173L]
+
+(10) AdaptiveSparkPlan
+Output [3]: [country_code#6191, type#6192, authorships#6173L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (23)
++- AdaptiveSparkPlan (22)
+   +- == Final Plan ==
+      * HashAggregate (14)
+      +- AQEShuffleRead (13)
+         +- ShuffleQueryStage (12), Statistics(sizeInBytes=66.8 KiB, rowCount=1.29E+3)
+            +- Exchange (11)
+               +- * HashAggregate (10)
+                  +- * Project (9)
+                     +- * BroadcastHashJoin Inner BuildRight (8)
+                        :- * Filter (3)
+                        :  +- * ColumnarToRow (2)
+                        :     +- BatchScan lake.silver.work_authorships (1)
+                        +- BroadcastQueryStage (7), Statistics(sizeInBytes=40.0 MiB, rowCount=1.43E+5)
+                           +- BroadcastExchange (6)
+                              +- * ColumnarToRow (5)
+                                 +- BatchScan lake.silver.institutions (4)
+   +- == Initial Plan ==
+      HashAggregate (21)
+      +- Exchange (20)
+         +- HashAggregate (19)
+            +- Project (18)
+               +- BroadcastHashJoin Inner BuildRight (17)
+                  :- Filter (15)
+                  :  +- BatchScan lake.silver.work_authorships (1)
+                  +- BroadcastExchange (16)
+                     +- BatchScan lake.silver.institutions (4)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [1]: [institution_id#6224]
+lake.silver.work_authorships (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 2]
+Input [1]: [institution_id#6224]
+
+(3) Filter [codegen id : 2]
+Input [1]: [institution_id#6224]
+Condition : isnotnull(institution_id#6224)
+
+(4) BatchScan lake.silver.institutions
+Output [3]: [institution_id#6227, country_code#6230, type#6231]
+lake.silver.institutions (branch=null) [filters=, groupedBy=]
+
+(5) ColumnarToRow [codegen id : 1]
+Input [3]: [institution_id#6227, country_code#6230, type#6231]
+
+(6) BroadcastExchange
+Input [3]: [institution_id#6227, country_code#6230, type#6231]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3023]
+
+(7) BroadcastQueryStage
+Output [3]: [institution_id#6227, country_code#6230, type#6231]
+Arguments: 0
+
+(8) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [institution_id#6224]
+Right keys [1]: [institution_id#6227]
+Join type: Inner
+Join condition: None
+
+(9) Project [codegen id : 2]
+Output [2]: [country_code#6230, type#6231]
+Input [4]: [institution_id#6224, institution_id#6227, country_code#6230, type#6231]
+
+(10) HashAggregate [codegen id : 2]
+Input [2]: [country_code#6230, type#6231]
+Keys [2]: [country_code#6230, type#6231]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#6260L]
+Results [3]: [country_code#6230, type#6231, count#6261L]
+
+(11) Exchange
+Input [3]: [country_code#6230, type#6231, count#6261L]
+Arguments: hashpartitioning(country_code#6230, type#6231, 200), ENSURE_REQUIREMENTS, [plan_id=3079]
+
+(12) ShuffleQueryStage
+Output [3]: [country_code#6230, type#6231, count#6261L]
+Arguments: 1
+
+(13) AQEShuffleRead
+Input [3]: [country_code#6230, type#6231, count#6261L]
+Arguments: coalesced
+
+(14) HashAggregate [codegen id : 3]
+Input [3]: [country_code#6230, type#6231, count#6261L]
+Keys [2]: [country_code#6230, type#6231]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#6239L]
+Results [3]: [country_code#6230, type#6231, count(1)#6239L AS authorships#6217L]
+
+(15) Filter
+Input [1]: [institution_id#6224]
+Condition : isnotnull(institution_id#6224)
+
+(16) BroadcastExchange
+Input [3]: [institution_id#6227, country_code#6230, type#6231]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2998]
+
+(17) BroadcastHashJoin
+Left keys [1]: [institution_id#6224]
+Right keys [1]: [institution_id#6227]
+Join type: Inner
+Join condition: None
+
+(18) Project
+Output [2]: [country_code#6230, type#6231]
+Input [4]: [institution_id#6224, institution_id#6227, country_code#6230, type#6231]
+
+(19) HashAggregate
+Input [2]: [country_code#6230, type#6231]
+Keys [2]: [country_code#6230, type#6231]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#6260L]
+Results [3]: [country_code#6230, type#6231, count#6261L]
+
+(20) Exchange
+Input [3]: [country_code#6230, type#6231, count#6261L]
+Arguments: hashpartitioning(country_code#6230, type#6231, 200), ENSURE_REQUIREMENTS, [plan_id=3003]
+
+(21) HashAggregate
+Input [3]: [country_code#6230, type#6231, count#6261L]
+Keys [2]: [country_code#6230, type#6231]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#6239L]
+Results [3]: [country_code#6230, type#6231, count(1)#6239L AS authorships#6217L]
+
+(22) AdaptiveSparkPlan
+Output [3]: [country_code#6230, type#6231, authorships#6217L]
+Arguments: isFinalPlan=true
+
+(23) OverwriteByExpression
+Input [3]: [country_code#6230, type#6231, authorships#6217L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@2abe1333, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

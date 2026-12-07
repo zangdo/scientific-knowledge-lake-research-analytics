@@ -1,0 +1,249 @@
+-- E1b.citations_x_works.smj  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- SortMergeJoin Inner (7)
+               :- Sort (3)
+               :  +- Exchange (2)
+               :     +- BatchScan lake.silver.work_citations (1)
+               +- Sort (6)
+                  +- Exchange (5)
+                     +- BatchScan lake.silver.works (4)
+
+
+(1) BatchScan lake.silver.work_citations
+Output [2]: [cited_work_id#7426, citing_year#7427]
+lake.silver.work_citations (branch=null) [filters=, groupedBy=]
+
+(2) Exchange
+Input [2]: [cited_work_id#7426, citing_year#7427]
+Arguments: hashpartitioning(cited_work_id#7426, 200), ENSURE_REQUIREMENTS, [plan_id=3634]
+
+(3) Sort
+Input [2]: [cited_work_id#7426, citing_year#7427]
+Arguments: [cited_work_id#7426 ASC NULLS FIRST], false, 0
+
+(4) BatchScan lake.silver.works
+Output [2]: [work_id#7428, primary_domain_id#7450]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(5) Exchange
+Input [2]: [work_id#7428, primary_domain_id#7450]
+Arguments: hashpartitioning(work_id#7428, 200), ENSURE_REQUIREMENTS, [plan_id=3635]
+
+(6) Sort
+Input [2]: [work_id#7428, primary_domain_id#7450]
+Arguments: [work_id#7428 ASC NULLS FIRST], false, 0
+
+(7) SortMergeJoin
+Left keys [1]: [cited_work_id#7426]
+Right keys [1]: [work_id#7428]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [2]: [citing_year#7427, primary_domain_id#7450]
+Input [4]: [cited_work_id#7426, citing_year#7427, work_id#7428, primary_domain_id#7450]
+
+(9) HashAggregate
+Input [2]: [citing_year#7427, primary_domain_id#7450]
+Keys [2]: [primary_domain_id#7450, citing_year#7427]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#7468L]
+Results [3]: [primary_domain_id#7450, citing_year#7427, count#7469L]
+
+(10) Exchange
+Input [3]: [primary_domain_id#7450, citing_year#7427, count#7469L]
+Arguments: hashpartitioning(primary_domain_id#7450, citing_year#7427, 200), ENSURE_REQUIREMENTS, [plan_id=3642]
+
+(11) HashAggregate
+Input [3]: [primary_domain_id#7450, citing_year#7427, count#7469L]
+Keys [2]: [primary_domain_id#7450, citing_year#7427]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#7453L]
+Results [3]: [primary_domain_id#7450, citing_year#7427, count(1)#7453L AS citations#7419L]
+
+(12) AdaptiveSparkPlan
+Output [3]: [primary_domain_id#7450, citing_year#7427, citations#7419L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (30)
++- AdaptiveSparkPlan (29)
+   +- == Final Plan ==
+      * HashAggregate (19)
+      +- AQEShuffleRead (18)
+         +- ShuffleQueryStage (17), Statistics(sizeInBytes=4.4 KiB, rowCount=113)
+            +- Exchange (16)
+               +- * HashAggregate (15)
+                  +- * Project (14)
+                     +- * SortMergeJoin Inner (13)
+                        :- * Sort (6)
+                        :  +- AQEShuffleRead (5)
+                        :     +- ShuffleQueryStage (4), Statistics(sizeInBytes=14.6 MiB, rowCount=3.83E+5)
+                        :        +- Exchange (3)
+                        :           +- * ColumnarToRow (2)
+                        :              +- BatchScan lake.silver.work_citations (1)
+                        +- * Sort (12)
+                           +- AQEShuffleRead (11)
+                              +- ShuffleQueryStage (10), Statistics(sizeInBytes=2.1 MiB, rowCount=4.61E+4)
+                                 +- Exchange (9)
+                                    +- * ColumnarToRow (8)
+                                       +- BatchScan lake.silver.works (7)
+   +- == Initial Plan ==
+      HashAggregate (28)
+      +- Exchange (27)
+         +- HashAggregate (26)
+            +- Project (25)
+               +- SortMergeJoin Inner (24)
+                  :- Sort (21)
+                  :  +- Exchange (20)
+                  :     +- BatchScan lake.silver.work_citations (1)
+                  +- Sort (23)
+                     +- Exchange (22)
+                        +- BatchScan lake.silver.works (7)
+
+
+(1) BatchScan lake.silver.work_citations
+Output [2]: [cited_work_id#7472, citing_year#7473]
+lake.silver.work_citations (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [cited_work_id#7472, citing_year#7473]
+
+(3) Exchange
+Input [2]: [cited_work_id#7472, citing_year#7473]
+Arguments: hashpartitioning(cited_work_id#7472, 200), ENSURE_REQUIREMENTS, [plan_id=3707]
+
+(4) ShuffleQueryStage
+Output [2]: [cited_work_id#7472, citing_year#7473]
+Arguments: 0
+
+(5) AQEShuffleRead
+Input [2]: [cited_work_id#7472, citing_year#7473]
+Arguments: coalesced
+
+(6) Sort [codegen id : 3]
+Input [2]: [cited_work_id#7472, citing_year#7473]
+Arguments: [cited_work_id#7472 ASC NULLS FIRST], false, 0
+
+(7) BatchScan lake.silver.works
+Output [2]: [work_id#7474, primary_domain_id#7496]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(8) ColumnarToRow [codegen id : 2]
+Input [2]: [work_id#7474, primary_domain_id#7496]
+
+(9) Exchange
+Input [2]: [work_id#7474, primary_domain_id#7496]
+Arguments: hashpartitioning(work_id#7474, 200), ENSURE_REQUIREMENTS, [plan_id=3719]
+
+(10) ShuffleQueryStage
+Output [2]: [work_id#7474, primary_domain_id#7496]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [2]: [work_id#7474, primary_domain_id#7496]
+Arguments: coalesced
+
+(12) Sort [codegen id : 4]
+Input [2]: [work_id#7474, primary_domain_id#7496]
+Arguments: [work_id#7474 ASC NULLS FIRST], false, 0
+
+(13) SortMergeJoin [codegen id : 5]
+Left keys [1]: [cited_work_id#7472]
+Right keys [1]: [work_id#7474]
+Join type: Inner
+Join condition: None
+
+(14) Project [codegen id : 5]
+Output [2]: [citing_year#7473, primary_domain_id#7496]
+Input [4]: [cited_work_id#7472, citing_year#7473, work_id#7474, primary_domain_id#7496]
+
+(15) HashAggregate [codegen id : 5]
+Input [2]: [citing_year#7473, primary_domain_id#7496]
+Keys [2]: [primary_domain_id#7496, citing_year#7473]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#7520L]
+Results [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+
+(16) Exchange
+Input [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+Arguments: hashpartitioning(primary_domain_id#7496, citing_year#7473, 200), ENSURE_REQUIREMENTS, [plan_id=3809]
+
+(17) ShuffleQueryStage
+Output [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+Arguments: 2
+
+(18) AQEShuffleRead
+Input [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+Arguments: coalesced
+
+(19) HashAggregate [codegen id : 6]
+Input [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+Keys [2]: [primary_domain_id#7496, citing_year#7473]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#7499L]
+Results [3]: [primary_domain_id#7496, citing_year#7473, count(1)#7499L AS citations#7470L]
+
+(20) Exchange
+Input [2]: [cited_work_id#7472, citing_year#7473]
+Arguments: hashpartitioning(cited_work_id#7472, 200), ENSURE_REQUIREMENTS, [plan_id=3675]
+
+(21) Sort
+Input [2]: [cited_work_id#7472, citing_year#7473]
+Arguments: [cited_work_id#7472 ASC NULLS FIRST], false, 0
+
+(22) Exchange
+Input [2]: [work_id#7474, primary_domain_id#7496]
+Arguments: hashpartitioning(work_id#7474, 200), ENSURE_REQUIREMENTS, [plan_id=3676]
+
+(23) Sort
+Input [2]: [work_id#7474, primary_domain_id#7496]
+Arguments: [work_id#7474 ASC NULLS FIRST], false, 0
+
+(24) SortMergeJoin
+Left keys [1]: [cited_work_id#7472]
+Right keys [1]: [work_id#7474]
+Join type: Inner
+Join condition: None
+
+(25) Project
+Output [2]: [citing_year#7473, primary_domain_id#7496]
+Input [4]: [cited_work_id#7472, citing_year#7473, work_id#7474, primary_domain_id#7496]
+
+(26) HashAggregate
+Input [2]: [citing_year#7473, primary_domain_id#7496]
+Keys [2]: [primary_domain_id#7496, citing_year#7473]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#7520L]
+Results [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+
+(27) Exchange
+Input [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+Arguments: hashpartitioning(primary_domain_id#7496, citing_year#7473, 200), ENSURE_REQUIREMENTS, [plan_id=3683]
+
+(28) HashAggregate
+Input [3]: [primary_domain_id#7496, citing_year#7473, count#7521L]
+Keys [2]: [primary_domain_id#7496, citing_year#7473]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#7499L]
+Results [3]: [primary_domain_id#7496, citing_year#7473, count(1)#7499L AS citations#7470L]
+
+(29) AdaptiveSparkPlan
+Output [3]: [primary_domain_id#7496, citing_year#7473, citations#7470L]
+Arguments: isFinalPlan=true
+
+(30) OverwriteByExpression
+Input [3]: [primary_domain_id#7496, citing_year#7473, citations#7470L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@63814fae, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+

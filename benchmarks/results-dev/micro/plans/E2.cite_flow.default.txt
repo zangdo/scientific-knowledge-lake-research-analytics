@@ -1,0 +1,254 @@
+-- E2.cite_flow.default  batch=micro-20261207T094937Z-98e9
+
+== EXPLAIN FORMATTED (before execution) ==
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- HashAggregate (12)
+   +- Exchange (11)
+      +- HashAggregate (10)
+         +- Project (9)
+            +- BroadcastHashJoin Inner BuildRight (8)
+               :- Project (5)
+               :  +- BroadcastHashJoin Inner BuildRight (4)
+               :     :- BatchScan lake.silver.work_citations (1)
+               :     +- BroadcastExchange (3)
+               :        +- BatchScan lake.silver.works (2)
+               +- BroadcastExchange (7)
+                  +- BatchScan lake.silver.works (6)
+
+
+(1) BatchScan lake.silver.work_citations
+Output [2]: [citing_work_id#14185, cited_work_id#14186]
+lake.silver.work_citations (branch=null) [filters=, groupedBy=]
+
+(2) BatchScan lake.silver.works
+Output [2]: [work_id#14188, primary_domain_id#14210]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(3) BroadcastExchange
+Input [2]: [work_id#14188, primary_domain_id#14210]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8561]
+
+(4) BroadcastHashJoin
+Left keys [1]: [citing_work_id#14185]
+Right keys [1]: [work_id#14188]
+Join type: Inner
+Join condition: None
+
+(5) Project
+Output [2]: [cited_work_id#14186, primary_domain_id#14210]
+Input [4]: [citing_work_id#14185, cited_work_id#14186, work_id#14188, primary_domain_id#14210]
+
+(6) BatchScan lake.silver.works
+Output [2]: [work_id#14213, primary_domain_id#14235]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(7) BroadcastExchange
+Input [2]: [work_id#14213, primary_domain_id#14235]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8565]
+
+(8) BroadcastHashJoin
+Left keys [1]: [cited_work_id#14186]
+Right keys [1]: [work_id#14213]
+Join type: Inner
+Join condition: None
+
+(9) Project
+Output [2]: [primary_domain_id#14210, primary_domain_id#14235]
+Input [4]: [cited_work_id#14186, primary_domain_id#14210, work_id#14213, primary_domain_id#14235]
+
+(10) HashAggregate
+Input [2]: [primary_domain_id#14210, primary_domain_id#14235]
+Keys [2]: [primary_domain_id#14210, primary_domain_id#14235]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#14260L]
+Results [3]: [primary_domain_id#14210, primary_domain_id#14235, count#14261L]
+
+(11) Exchange
+Input [3]: [primary_domain_id#14210, primary_domain_id#14235, count#14261L]
+Arguments: hashpartitioning(primary_domain_id#14210, primary_domain_id#14235, 200), ENSURE_REQUIREMENTS, [plan_id=8570]
+
+(12) HashAggregate
+Input [3]: [primary_domain_id#14210, primary_domain_id#14235, count#14261L]
+Keys [2]: [primary_domain_id#14210, primary_domain_id#14235]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#14238L]
+Results [3]: [primary_domain_id#14210 AS citing_domain#14177, primary_domain_id#14235 AS cited_domain#14178, count(1)#14238L AS citations#14179L]
+
+(13) AdaptiveSparkPlan
+Output [3]: [citing_domain#14177, cited_domain#14178, citations#14179L]
+Arguments: isFinalPlan=false
+
+
+
+== Final physical plan from the Spark UI (after execution, AQE applied) ==
+== Physical Plan ==
+OverwriteByExpression (29)
++- AdaptiveSparkPlan (28)
+   +- == Final Plan ==
+      * HashAggregate (17)
+      +- AQEShuffleRead (16)
+         +- ShuffleQueryStage (15), Statistics(sizeInBytes=1224.0 B, rowCount=26)
+            +- Exchange (14)
+               +- * HashAggregate (13)
+                  +- * Project (12)
+                     +- * BroadcastHashJoin Inner BuildRight (11)
+                        :- * Project (8)
+                        :  +- * BroadcastHashJoin Inner BuildRight (7)
+                        :     :- * ColumnarToRow (2)
+                        :     :  +- BatchScan lake.silver.work_citations (1)
+                        :     +- BroadcastQueryStage (6), Statistics(sizeInBytes=34.0 MiB, rowCount=4.61E+4)
+                        :        +- BroadcastExchange (5)
+                        :           +- * ColumnarToRow (4)
+                        :              +- BatchScan lake.silver.works (3)
+                        +- BroadcastQueryStage (10), Statistics(sizeInBytes=34.0 MiB, rowCount=4.61E+4)
+                           +- ReusedExchange (9)
+   +- == Initial Plan ==
+      HashAggregate (27)
+      +- Exchange (26)
+         +- HashAggregate (25)
+            +- Project (24)
+               +- BroadcastHashJoin Inner BuildRight (23)
+                  :- Project (20)
+                  :  +- BroadcastHashJoin Inner BuildRight (19)
+                  :     :- BatchScan lake.silver.work_citations (1)
+                  :     +- BroadcastExchange (18)
+                  :        +- BatchScan lake.silver.works (3)
+                  +- BroadcastExchange (22)
+                     +- BatchScan lake.silver.works (21)
+
+
+(1) BatchScan lake.silver.work_citations
+Output [2]: [citing_work_id#14265, cited_work_id#14266]
+lake.silver.work_citations (branch=null) [filters=, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 3]
+Input [2]: [citing_work_id#14265, cited_work_id#14266]
+
+(3) BatchScan lake.silver.works
+Output [2]: [work_id#14268, primary_domain_id#14290]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(4) ColumnarToRow [codegen id : 1]
+Input [2]: [work_id#14268, primary_domain_id#14290]
+
+(5) BroadcastExchange
+Input [2]: [work_id#14268, primary_domain_id#14290]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8647]
+
+(6) BroadcastQueryStage
+Output [2]: [work_id#14268, primary_domain_id#14290]
+Arguments: 0
+
+(7) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [citing_work_id#14265]
+Right keys [1]: [work_id#14268]
+Join type: Inner
+Join condition: None
+
+(8) Project [codegen id : 3]
+Output [2]: [cited_work_id#14266, primary_domain_id#14290]
+Input [4]: [citing_work_id#14265, cited_work_id#14266, work_id#14268, primary_domain_id#14290]
+
+(9) ReusedExchange [Reuses operator id: 5]
+Output [2]: [work_id#14293, primary_domain_id#14315]
+
+(10) BroadcastQueryStage
+Output [2]: [work_id#14293, primary_domain_id#14315]
+Arguments: 2
+
+(11) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [cited_work_id#14266]
+Right keys [1]: [work_id#14293]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 3]
+Output [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Input [4]: [cited_work_id#14266, primary_domain_id#14290, work_id#14293, primary_domain_id#14315]
+
+(13) HashAggregate [codegen id : 3]
+Input [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Keys [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#14346L]
+Results [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+
+(14) Exchange
+Input [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+Arguments: hashpartitioning(primary_domain_id#14290, primary_domain_id#14315, 200), ENSURE_REQUIREMENTS, [plan_id=8727]
+
+(15) ShuffleQueryStage
+Output [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+Arguments: 3
+
+(16) AQEShuffleRead
+Input [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+Arguments: coalesced
+
+(17) HashAggregate [codegen id : 4]
+Input [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+Keys [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#14318L]
+Results [3]: [primary_domain_id#14290 AS citing_domain#14262, primary_domain_id#14315 AS cited_domain#14263, count(1)#14318L AS citations#14264L]
+
+(18) BroadcastExchange
+Input [2]: [work_id#14268, primary_domain_id#14290]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8614]
+
+(19) BroadcastHashJoin
+Left keys [1]: [citing_work_id#14265]
+Right keys [1]: [work_id#14268]
+Join type: Inner
+Join condition: None
+
+(20) Project
+Output [2]: [cited_work_id#14266, primary_domain_id#14290]
+Input [4]: [citing_work_id#14265, cited_work_id#14266, work_id#14268, primary_domain_id#14290]
+
+(21) BatchScan lake.silver.works
+Output [2]: [work_id#14293, primary_domain_id#14315]
+lake.silver.works (branch=null) [filters=, groupedBy=]
+
+(22) BroadcastExchange
+Input [2]: [work_id#14293, primary_domain_id#14315]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8618]
+
+(23) BroadcastHashJoin
+Left keys [1]: [cited_work_id#14266]
+Right keys [1]: [work_id#14293]
+Join type: Inner
+Join condition: None
+
+(24) Project
+Output [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Input [4]: [cited_work_id#14266, primary_domain_id#14290, work_id#14293, primary_domain_id#14315]
+
+(25) HashAggregate
+Input [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Keys [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#14346L]
+Results [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+
+(26) Exchange
+Input [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+Arguments: hashpartitioning(primary_domain_id#14290, primary_domain_id#14315, 200), ENSURE_REQUIREMENTS, [plan_id=8623]
+
+(27) HashAggregate
+Input [3]: [primary_domain_id#14290, primary_domain_id#14315, count#14347L]
+Keys [2]: [primary_domain_id#14290, primary_domain_id#14315]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#14318L]
+Results [3]: [primary_domain_id#14290 AS citing_domain#14262, primary_domain_id#14315 AS cited_domain#14263, count(1)#14318L AS citations#14264L]
+
+(28) AdaptiveSparkPlan
+Output [3]: [citing_domain#14262, cited_domain#14263, citations#14264L]
+Arguments: isFinalPlan=true
+
+(29) OverwriteByExpression
+Input [3]: [citing_domain#14262, cited_domain#14263, citations#14264L]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4648/0x000079afc12b7c78@43f910e4, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@20056570
+
+
