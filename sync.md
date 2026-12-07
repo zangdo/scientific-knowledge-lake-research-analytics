@@ -43,7 +43,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` | *(điền)* | *(điền)* | *(điền)* | *(điền)* | *(điền)* |
 | `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (10 vCPU / 10 GB / 120 GB) | `08:00:27:21:43:45` | `192.168.1.40` (mạng nhà Máy 2, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
-| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | `192.168.4.108` (qua `198.18.0.22` Cloudflare Tunnel) | Key `duality` & `id_ed25519`; `bigdata` sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4` |
+| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (6 vCPU / 20 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | `192.168.4.108` (qua `198.18.0.22` Cloudflare Tunnel) | Key `duality` & `id_ed25519`; `bigdata` sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4` |
 
 ---
 
@@ -53,7 +53,7 @@
 - **Host:** Win 11 Pro, i7-12850HX (16C/24T), 32 GB RAM, `D:` trống 472 GB. Truy cập từ xa qua Cloudflare Zero Trust (`bulubulu-balabala`, `198.18.0.22`).
 - **Bước 2:** cài `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.3`, `VirtualBox 7.2.22`; đã có `git 2.56.1`. Clone repo vào `D:\Project4`.
 - **Bước 3–4 (Headless CLI):** dùng `noble-server-cloudimg-amd64.ova` (563 MB) + `seed.iso` (`cidata`, user `bigdata`, SSH keys, DHCP) + `120 GB` VDI, chạy `setup-node.sh` → Docker `29.10.1`, Swap `0B`, `/` `116 GB`, `/data/minio/disk{1,2}` & `/data/spark-local` OK, UFW tắt.
-- **Lưu ý sự cố đã xử lý:** do host bật WSL2 (`HypervisorPresent=True`), VM ban đầu dùng `12 vCPU` + `LsiLogic` bị soft-lockup; đã chuyển ổ đĩa sang `SATA (IntelAhci)`, `4 vCPU / 16 GB RAM`, `--paravirtprovider hyperv` → boot nhanh và SSH ổn định (xem Mục 4, lỗi #11). Đã đổi hostname thành `k3s-node-3` để không trùng với `k3s-node-2` của Máy 2. VM hiện đang **bật** tại `192.168.4.108`.
+- **Lưu ý sự cố đã xử lý:** do host bật WSL2 (`HypervisorPresent=True`), VM ban đầu dùng `12 vCPU` (và thử `10 vCPU`) bị deadlock dưới VirtualBox NEM; đã chuyển ổ đĩa sang `SATA (IntelAhci)`, `--paravirtprovider hyperv`, và chốt mức ổn định tối đa dưới NEM là **`6 vCPU / 20 GB RAM`** → boot nhanh và SSH ổn định (xem Mục 4, lỗi #11). Đã đổi hostname thành `k3s-node-3`. VM hiện đang **bật** tại `192.168.4.108` (nếu sau này muốn nâng lên 10–12 vCPU thì tắt Hyper-V/WSL2 trên host `DESKTOP-MHFC8K5` bằng `bcdedit /set hypervisorlaunchtype off` + reboot).
 
 ### 2026-12-06 — Máy 2 (Thành viên B) — Ngày 1 phần Data: khảo sát S3, manifest, ER + DDL
 - **Đã làm** (chi tiết trong [`docs/DATA_MODEL.md`](./docs/DATA_MODEL.md)):
@@ -160,7 +160,7 @@ EOF
 - [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
 - [ ] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
-- [x] Chọn Master: **chốt `k3s-node-2` (10 vCPU / 10 GB RAM)** làm K3s Master (Control Plane); `k3s-node-1` (16 GB) & `k3s-node-3` (16 GB) làm Workers gánh chính Spark Executors nặng. Khi tập hợp LAN, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` → `kubectl get nodes` đủ 3 node `Ready`.
+- [x] Chọn Master: **chốt `k3s-node-3` (`DESKTOP-MHFC8K5` — 6 vCPU / 20 GB RAM, chạy 24/7)** làm K3s Master (Control Plane); `k3s-node-1` (8 vCPU / 16 GB) & `k3s-node-2` (10 vCPU / 10 GB) làm Workers. Khi tập hợp LAN, chạy Mục 5 của `NODE_SETUP_AND_SYNC.md` → `kubectl get nodes` đủ 3 node `Ready`.
 - [ ] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
 - [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
 - [ ] (A) Ngày 2: Downloader theo `manifests/` (xem ghi chú cho A ở nhật ký 2026-12-06), tải Tier 0 (micro) + dimensions + authors.

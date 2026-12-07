@@ -145,7 +145,7 @@ ls -ld /data/minio/disk1 /data/minio/disk2 /data/spark-local  # Cả 3 thư mụ
 
 > **CHỈ CHẠY PHẦN NÀY** khi cả 3 máy đã tập hợp trên cùng 1 mạng LAN (ưu tiên cắm dây Ethernet) và đã chọn được máy mạnh nhất làm Master.
 
-### 5.1. Trên máy được chọn làm Master (**đã chốt: `k3s-node-2` — 10 vCPU / 10 GB RAM**)
+### 5.1. Trên máy được chọn làm Master (**đã chốt: `k3s-node-3` — 6 vCPU / 20 GB RAM**, hoặc lên 10–12 vCPU nếu tắt Hyper-V trên host)
 ```bash
 curl -sfL https://get.k3s.io | sh -s - server \
   --write-kubeconfig-mode 644 \
@@ -182,4 +182,4 @@ Kết quả kỳ vọng: cả 3 node (`k3s-node-1`, `k3s-node-2`, `k3s-node-3`) 
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | `k3s-node-1` | Máy 1 (hiện tại) | Win 11 Home / i5-12450H (8C/12T) / 24 GB | C: 108 GB, D: 243 GB | **8 vCPU / 16 GB / 120 GB** (`D:\VMs\k3s-node-1`, Bridged) | **DONE** (`git 2.56.1`, `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.2`, `VBox 7.2.22`, `gh 2.106.1`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `118 GB`, `/data/*` OK) | `Ready for K3s Join` |
 | `k3s-node-2` | Máy 2 | Win 11 Home / i9-12900H (14C/20T) / 16 GB | C: 33 GB, D: 282 GB | **10 vCPU / 10 GB / 120 GB** (`D:\VMs\k3s-node-2`, Bridged) | **DONE** (`git 2.51.2`, `uv 0.13.13`, `kubectl 1.36.1`, `helm 4.3.2`, `VBox 7.2.22`, `gh 2.103.3`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `118 GB`, `/data/*` OK, snapshot `clean-node-ready`) | `Ready for K3s Join` |
-| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | Win 11 Pro / i7-12850HX (16C/24T) / 32 GB | C: 320 GB, D: 472 GB | **4 vCPU / 16 GB / 120 GB** (`D:\VMs\k3s-node-2` on D:, Bridged, SATA+HyperV paravirt) | **DONE** (`git 2.56.1`, `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.3`, `VBox 7.2.22`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `116 GB`, `/data/*` OK) | `Ready for K3s Join` |
+| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | Win 11 Pro / i7-12850HX (16C/24T) / 32 GB | C: 320 GB, D: 472 GB | **6 vCPU / 20 GB / 120 GB** (`D:\VMs\k3s-node-2` on D:, Bridged, SATA+HyperV paravirt) | **DONE** (`git 2.56.1`, `uv 0.13.13`, `kubectl 1.37.3`, `helm 4.3.3`, `VBox 7.2.22`) | **DONE** (Docker `29.10.1`, Swap `0B`, `/` `116 GB`, `/data/*` OK) | `Ready for K3s Join (Master)` |
