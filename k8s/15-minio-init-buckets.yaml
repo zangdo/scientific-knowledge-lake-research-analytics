@@ -9,21 +9,36 @@ spec:
     spec:
       restartPolicy: OnFailure
       containers:
-        - name: mc
-          image: minio/mc:RELEASE.2025-02-21T16-00-46Z
+        - name: init-buckets
+          image: openalex-spark:3.5.6
+          imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:
                 name: lake-s3-secret
           command:
-            - /bin/sh
+            - python3
             - -c
             - |
-              until mc alias set lake http://minio.lake.svc.cluster.local:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD"; do
-                echo "Waiting for MinIO..."
-                sleep 3
-              done
-              mc mb --ignore-existing lake/bronze
-              mc mb --ignore-existing lake/warehouse
-              mc mb --ignore-existing lake/spark-logs
-              echo "init" | mc pipe lake/spark-logs/events/.keep
-              mc ls lake
+              import os, time, boto3
+              endpoint = "http://minio.lake.svc.cluster.local:9000"
+              s3 = boto3.client(
+                  "s3",
+                  endpoint_url=endpoint,
+                  aws_access_key_id=os.environ["MINIO_ROOT_USER"],
+                  aws_secret_access_key=os.environ["MINIO_ROOT_PASSWORD"],
+                  region_name="us-east-1",
+              )
+              for _ in range(30):
+                  try:
+                      s3.list_buckets()
+                      break
+                  except Exception as e:
+                      print("Waiting for MinIO:", e)
+                      time.sleep(3)
+              existing = {b["Name"] for b in s3.list_buckets().get("Buckets", [])}
+              for b in ("bronze", "warehouse", "spark-logs"):
+                  if b not in existing:
+                      s3.create_bucket(Bucket=b)
+                      print("Created bucket:", b)
+              s3.put_object(Bucket="spark-logs", Key="events/.keep", Body=b"init\n")
+              print("Buckets ready:", [b["Name"] for b in s3.list_buckets().get("Buckets", [])])
