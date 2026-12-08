@@ -49,6 +49,14 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-08 — Máy 1 (Thành viên A) — Downloader Bronze, Spark Image & Bộ Manifest `k8s/`
+- **Đã làm:**
+  - `src/openalex_lake/downloader.py` + `openalex-download` CLI (`pyproject.toml` extra `[download]`): đọc `manifests/manifest_<tier>.json` + `manifest_dimensions.json`, tải song song 8 luồng từ OpenAlex S3 lên MinIO (`s3a://bronze/openalex/2026-10-14/...`), kiểm tra `content_length`, tự động project `authors` Parquet chỉ lấy 9 cột (~4.23 GB thay vì 74 GB).
+  - `docker/spark/Dockerfile` + `docker/spark/spark-defaults.conf`: image `openalex-spark:3.5.6` đóng gói sẵn 4 JAR (`iceberg-spark-runtime-3.5_2.12:1.9.2`, `iceberg-aws-bundle:1.9.2`, `hadoop-aws:3.3.4`, `aws-java-sdk-bundle:1.12.262`), cài sẵn `openalex-lake`, catalog REST tên **`lake`**, eventLog về `s3a://spark-logs/events`, executor đồng nhất `3 cores / 4g heap + 1g overhead`.
+  - Bộ `k8s/` (`k8s/README.md`): Namespace/RBAC (`00`), MinIO 1-node (`10-minio-1node.yaml`) & 3-node (`10-minio-3node.yaml`), bucket init (`15`), Postgres + Iceberg REST `lake` (`20`), Spark History Server (`30`), Trino catalog **`lake`** (`40`), Superset (`50`), cùng helper `scripts/spark-submit-k8s.sh`.
+  - Test: `uv run --extra download pytest -m "not spark" -q` → **19 passed** (gồm `tests/test_downloader.py`), `openalex-download --tier micro --dry-run` OK.
+- **Chưa làm (bước tiếp theo của A):** build image `openalex-spark:3.5.6` trên `k3s-node-3`, apply `k8s/` mode 1-node, tải `micro` vào MinIO và chạy thử `jobs/{silver,gold,bench}.py` trên K3s.
+
 ### 2026-12-08 — `k3s-node-1` (Máy 1 / Thành viên A) — Chuẩn hóa đồng nhất `4 vCPU` trên cụm
 - Hạ `k3s-node-1` từ `8 vCPU` → **`4 vCPU / 16 GB RAM`** để đồng đều CPU với `k3s-node-3` (`4 vCPU`) và tránh lệch số liệu Scale-out (E2).
 - Khi chạy Spark trên K3s sẽ cố định mỗi Executor pod dùng chung kích thước (`3 cores / 4g heap + 1g overhead = 5 GB`) để chạy vừa khít cả trên `k3s-node-2` (10 GB RAM).
@@ -187,14 +195,14 @@ EOF
 ## 6. Việc Tiếp Theo
 
 - [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
-- [ ] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
+- [x] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
 - [x] Chọn Master & cài K3s Server: **đã cài xong `k3s-node-3` (`v1.37.3+k3s1`, `control-plane Ready`, `4 vCPU / 16 GB RAM`)**. Khi tập hợp LAN, hạ `k3s-node-2` về `4 vCPU`, join `k3s-node-1` (`4 vCPU / 16 GB`) & `k3s-node-2` (`4 vCPU / 10 GB`) vào Master → `kubectl get nodes` đủ 3 node `Ready`.
-- [ ] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
+- [x] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
 - [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
-- [ ] (A) Ngày 2: Downloader theo `manifests/` (xem ghi chú cho A ở nhật ký 2026-12-06), tải Tier 0 (micro) + dimensions + authors.
+- [x] (A) Ngày 2: Viết Downloader `openalex-download` + `docker/spark/Dockerfile` + bộ `k8s/`.
 - [x] (B) Ngày 2: PySpark ETL Bronze → Silver theo `docs/DATA_MODEL.md` Mục 4.3 + kiểm tra chất lượng (Mục 4.4), chạy thử trên micro.
 - [x] (B) Ngày 3–4: Gold + 5 nhóm truy vấn phân tích (Spark SQL + Trino), harness benchmark E1–E4 + `skew-profile` (chạy thử micro trong 1 VM).
-- [ ] (A) Spark image + catalog `lake` (Iceberg REST) + MinIO + Trino catalog `lake`, rồi chạy `jobs/silver.py --tier micro` trên cluster (xem `docs/ETL_ANALYTICS_BENCHMARKS.md` Mục 2.2).
+- [ ] (A) Build `openalex-spark:3.5.6`, dựng `k8s/` trên `k3s-node-3`, tải `micro` vào MinIO và chạy thử `jobs/{silver,gold,bench}.py` trên K3s.
 - [ ] (B) Ngày 5–6: chạy chính thức E1–E4 trên cluster (Small/Medium/Large), hỗ trợ A chạy E5. Ngày 7: phân tích + báo cáo.
 - [ ] (Máy 2) Khi gom về LAN: tắt VM node-2, đổi NIC1 từ NAT về Bridged (Ethernet), kiểm tra IP ở Mục 2.
