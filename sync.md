@@ -41,7 +41,7 @@
 
 | Node | Máy | VM (VirtualBox) | MAC Adapter 1 | IP LAN gần nhất | SSH / sudo | Snapshot | Repo trong VM |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` (**4 vCPU** / 16 GB / 120 GB) | *(chỉnh Bridged Ethernet khi ghép LAN)* | `192.168.1.132` (Wi-Fi nhà Máy 1, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` | *(đang tắt)* | — |
+| `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` (**4 vCPU / 10 GB** / 120 GB) | *(chỉnh Bridged Ethernet khi ghép LAN)* | `192.168.1.132` (Wi-Fi nhà Máy 1, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` | *(đang tắt)* | — |
 | `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (**4 vCPU** / 10 GB / 120 GB) | `08:00:27:21:43:45` | `192.168.1.40` (mạng nhà Máy 2, 2026-12-05). **Tạm thời (2026-12-07):** NIC1 = NAT, SSH `ssh -p 2222 bigdata@127.0.0.1` từ chính Máy 2 (xem Mục 4, lỗi #12) | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
 | `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | `192.168.4.108` (qua `198.18.0.22` Cloudflare Tunnel) | Key `duality` & `id_ed25519`; `bigdata` sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4` |
 
@@ -209,7 +209,7 @@ EOF
 - [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
 - [x] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
 - [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2.
-- [x] Chọn Master & cài K3s Server: **đã cài xong `k3s-node-3` (`v1.37.3+k3s1`, `control-plane Ready`, `4 vCPU / 16 GB RAM`)**. `k3s-node-2` đã hạ về `4 vCPU` (2026-12-08). Khi tập hợp LAN, join `k3s-node-1` (`4 vCPU / 16 GB`) & `k3s-node-2` (`4 vCPU / 10 GB`) vào Master → `kubectl get nodes` đủ 3 node `Ready`.
+- [x] Chọn Master & cài K3s Server: **đã cài xong `k3s-node-3` (`v1.37.3+k3s1`, `control-plane Ready`, `4 vCPU / 16 GB RAM`)**. `k3s-node-2` đã hạ về `4 vCPU` (2026-12-08). Khi tập hợp LAN, join `k3s-node-1` (`4 vCPU / 10 GB`) & `k3s-node-2` (`4 vCPU / 10 GB`) vào Master → `kubectl get nodes` đủ 3 node `Ready`.
 - [x] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
 - [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
 - [x] (A) Ngày 2: Viết Downloader `openalex-download` + `docker/spark/Dockerfile` + bộ `k8s/`.
