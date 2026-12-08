@@ -15,10 +15,12 @@ RUN curl -fsSL "${MAVEN_CENTRAL}/org/apache/iceberg/iceberg-spark-runtime-3.5_2.
     curl -fsSL "${MAVEN_CENTRAL}/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar" \
       -o /opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar
 
-# Install Python 3.11 via uv (base apache/spark:3.5.6-python3 ships Python 3.8, while openalex-lake requires >=3.11)
+# Install Python 3.11 into /opt/python via uv (world-readable so non-root `spark` user can execute it)
+ENV UV_PYTHON_INSTALL_DIR="/opt/python"
 RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh && \
     uv python install 3.11 && \
-    uv venv --python 3.11 /opt/venv
+    uv venv --python 3.11 /opt/venv && \
+    chmod -R a+rX /opt/python
 
 ENV PATH="/opt/venv/bin:${PATH}" \
     PYSPARK_PYTHON="/opt/venv/bin/python" \

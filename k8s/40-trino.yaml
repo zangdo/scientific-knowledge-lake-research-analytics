@@ -21,7 +21,7 @@ data:
     http-server.http.port=8080
     discovery.uri=http://trino.lake.svc.cluster.local:8080
     query.max-memory=4GB
-    query.max-memory-per-node=2GB
+    query.max-memory-per-node=1GB
   lake.properties: |
     connector.name=iceberg
     iceberg.catalog.type=rest
