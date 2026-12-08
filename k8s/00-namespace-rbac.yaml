@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lake
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lake-s3-secret
+  namespace: lake
+type: Opaque
+stringData:
+  # Lab/dev credentials for MinIO & Postgres (replace if exposing externally)
+  MINIO_ROOT_USER: minioadmin
+  MINIO_ROOT_PASSWORD: minioadmin123
+  AWS_ACCESS_KEY_ID: minioadmin
+  AWS_SECRET_ACCESS_KEY: minioadmin123
+  AWS_REGION: us-east-1
+  POSTGRES_USER: lake
+  POSTGRES_PASSWORD: lakepassword
+  POSTGRES_DB: iceberg_catalog
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: spark
+  namespace: lake
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: spark-lake-edit
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+subjects:
+  - kind: ServiceAccount
+    name: spark
+    namespace: lake

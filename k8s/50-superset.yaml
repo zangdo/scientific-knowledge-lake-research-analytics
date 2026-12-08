@@ -1,0 +1,90 @@
+# Apache Superset BI Dashboard connected to Trino (`trino://admin@trino.lake.svc.cluster.local:8080/lake`)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: superset-pvc
+  namespace: lake
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: superset
+  namespace: lake
+spec:
+  type: NodePort
+  ports:
+    - port: 8088
+      targetPort: 8088
+      nodePort: 30888
+  selector:
+    app: superset
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: superset
+  namespace: lake
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: superset
+  template:
+    metadata:
+      labels:
+        app: superset
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s-node-3
+      initContainers:
+        - name: superset-init
+          image: apache/superset:4.1.1
+          env:
+            - name: SUPERSET_SECRET_KEY
+              value: "openalex-lake-dev-secret-change-me"
+          command:
+            - /bin/sh
+            - -c
+            - |
+              pip install --no-cache-dir trino sqlalchemy-trino
+              superset db upgrade
+              superset fab create-admin \
+                --username admin --firstname Admin --lastname Lake \
+                --email admin@lake.local --password admin || true
+              superset init
+          volumeMounts:
+            - name: superset-home
+              mountPath: /app/superset_home
+      containers:
+        - name: superset
+          image: apache/superset:4.1.1
+          env:
+            - name: SUPERSET_SECRET_KEY
+              value: "openalex-lake-dev-secret-change-me"
+          command:
+            - /bin/sh
+            - -c
+            - |
+              pip install --no-cache-dir trino sqlalchemy-trino
+              /usr/bin/run-server.sh
+          ports:
+            - containerPort: 8088
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1536Mi"
+          volumeMounts:
+            - name: superset-home
+              mountPath: /app/superset_home
+      volumes:
+        - name: superset-home
+          persistentVolumeClaim:
+            claimName: superset-pvc

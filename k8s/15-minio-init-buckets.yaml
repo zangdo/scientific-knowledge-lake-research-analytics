@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minio-init-buckets
+  namespace: lake
+spec:
+  backoffLimit: 5
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: mc
+          image: minio/mc:RELEASE.2025-02-21T16-00-46Z
+          envFrom:
+            - secretRef:
+                name: lake-s3-secret
+          command:
+            - /bin/sh
+            - -c
+            - |
+              until mc alias set lake http://minio.lake.svc.cluster.local:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD"; do
+                echo "Waiting for MinIO..."
+                sleep 3
+              done
+              mc mb --ignore-existing lake/bronze
+              mc mb --ignore-existing lake/warehouse
+              mc mb --ignore-existing lake/spark-logs
+              echo "init" | mc pipe lake/spark-logs/events/.keep
+              mc ls lake

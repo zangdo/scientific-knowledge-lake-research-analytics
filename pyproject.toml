@@ -11,9 +11,12 @@ dependencies = []
 parquet = ["pyarrow>=17"]
 # Local Spark runs (ETL / Gold / benchmarks). On K3s the Spark image provides PySpark instead.
 spark = ["pyspark==3.5.6"]
+# Bronze downloader to MinIO/S3 (+ projected authors Parquet).
+download = ["boto3>=1.34", "pyarrow>=17"]
 
 [project.scripts]
 openalex-manifest = "openalex_lake.manifest:main"
+openalex-download = "openalex_lake.downloader:main"
 openalex-silver = "openalex_lake.etl.silver:main"
 openalex-gold = "openalex_lake.etl.gold:main"
 openalex-bench = "openalex_lake.bench.runner:main"

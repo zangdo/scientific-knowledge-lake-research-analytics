@@ -1,0 +1,62 @@
+# Spark History Server reading event logs from MinIO (s3a://spark-logs/events)
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-history
+  namespace: lake
+spec:
+  type: NodePort
+  ports:
+    - port: 18080
+      targetPort: 18080
+      nodePort: 31808
+  selector:
+    app: spark-history
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-history
+  namespace: lake
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-history
+  template:
+    metadata:
+      labels:
+        app: spark-history
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s-node-3
+      containers:
+        - name: spark-history
+          image: openalex-spark:3.5.6
+          imagePullPolicy: IfNotPresent
+          command:
+            - /opt/spark/bin/spark-class
+            - org.apache.spark.deploy.history.HistoryServer
+          envFrom:
+            - secretRef:
+                name: lake-s3-secret
+          env:
+            - name: SPARK_HISTORY_OPTS
+              value: >-
+                -Dspark.history.fs.logDirectory=s3a://spark-logs/events
+                -Dspark.hadoop.fs.s3a.endpoint=http://minio.lake.svc.cluster.local:9000
+                -Dspark.hadoop.fs.s3a.path.style.access=true
+                -Dspark.hadoop.fs.s3a.connection.ssl.enabled=false
+                -Dspark.hadoop.fs.s3a.aws.credentials.provider=org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider
+                -Dspark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
+                -Dspark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
+                -Dspark.history.ui.port=18080
+          ports:
+            - containerPort: 18080
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1024Mi"

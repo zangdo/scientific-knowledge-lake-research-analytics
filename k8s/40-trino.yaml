@@ -1,0 +1,180 @@
+# Trino MPP SQL Serving Layer (Catalog `lake` -> Iceberg REST + MinIO)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trino-coordinator-config
+  namespace: lake
+data:
+  node.properties: |
+    node.environment=lake
+    node.data-dir=/data/trino
+  jvm.config: |
+    -server
+    -Xmx2G
+    -XX:InitialRAMPercentage=70
+    -XX:MaxRAMPercentage=80
+    -XX:+UseG1GC
+    -XX:G1HeapRegionSize=32M
+  config.properties: |
+    coordinator=true
+    node-scheduler.include-coordinator=true
+    http-server.http.port=8080
+    discovery.uri=http://trino.lake.svc.cluster.local:8080
+    query.max-memory=4GB
+    query.max-memory-per-node=2GB
+  lake.properties: |
+    connector.name=iceberg
+    iceberg.catalog.type=rest
+    iceberg.rest-catalog.uri=http://iceberg-rest.lake.svc.cluster.local:8181
+    iceberg.rest-catalog.warehouse=s3://warehouse/
+    fs.native-s3.enabled=true
+    s3.endpoint=http://minio.lake.svc.cluster.local:9000
+    s3.path-style-access=true
+    s3.region=us-east-1
+    s3.aws-access-key=minioadmin
+    s3.aws-secret-key=minioadmin123
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trino-worker-config
+  namespace: lake
+data:
+  node.properties: |
+    node.environment=lake
+    node.data-dir=/data/trino
+  jvm.config: |
+    -server
+    -Xmx2G
+    -XX:InitialRAMPercentage=70
+    -XX:MaxRAMPercentage=80
+    -XX:+UseG1GC
+    -XX:G1HeapRegionSize=32M
+  config.properties: |
+    coordinator=false
+    http-server.http.port=8080
+    discovery.uri=http://trino.lake.svc.cluster.local:8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trino
+  namespace: lake
+spec:
+  type: NodePort
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30880
+  selector:
+    app: trino-coordinator
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trino-coordinator
+  namespace: lake
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trino-coordinator
+  template:
+    metadata:
+      labels:
+        app: trino-coordinator
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s-node-3
+      containers:
+        - name: trino
+          image: trinodb/trino:470
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "1024Mi"
+            limits:
+              cpu: "1500m"
+              memory: "2560Mi"
+          volumeMounts:
+            - name: cfg
+              mountPath: /etc/trino/node.properties
+              subPath: node.properties
+            - name: cfg
+              mountPath: /etc/trino/jvm.config
+              subPath: jvm.config
+            - name: cfg
+              mountPath: /etc/trino/config.properties
+              subPath: config.properties
+            - name: cfg
+              mountPath: /etc/trino/catalog/lake.properties
+              subPath: lake.properties
+      volumes:
+        - name: cfg
+          configMap:
+            name: trino-coordinator-config
+---
+# Scale replicas to 2 when k3s-node-1 and k3s-node-2 join the cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trino-worker
+  namespace: lake
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: trino-worker
+  template:
+    metadata:
+      labels:
+        app: trino-worker
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values: ["k3s-node-3"]
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: trino-worker
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: trino
+          image: trinodb/trino:470
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "1024Mi"
+            limits:
+              cpu: "1500m"
+              memory: "2560Mi"
+          volumeMounts:
+            - name: wcfg
+              mountPath: /etc/trino/node.properties
+              subPath: node.properties
+            - name: wcfg
+              mountPath: /etc/trino/jvm.config
+              subPath: jvm.config
+            - name: wcfg
+              mountPath: /etc/trino/config.properties
+              subPath: config.properties
+            - name: catcfg
+              mountPath: /etc/trino/catalog/lake.properties
+              subPath: lake.properties
+      volumes:
+        - name: wcfg
+          configMap:
+            name: trino-worker-config
+        - name: catcfg
+          configMap:
+            name: trino-coordinator-config
