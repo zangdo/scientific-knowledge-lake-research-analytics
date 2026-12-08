@@ -49,6 +49,12 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-08 — `k3s-node-3` (Thành viên A) — Dựng thành công Stack K8s (1-node test) & Trino `lake`
+- Đã sửa `docker/spark/Dockerfile` (cài Python 3.11 vào `/opt/python` quyền `a+rX` qua `uv`), `k8s/10-minio-*.yaml` (dùng `alpine/minio:RELEASE.2025-10-15T17-29-55Z`), `k8s/15-minio-init-buckets.yaml` (dùng `boto3` trong `openalex-spark:3.5.6`), và `k8s/40-trino.yaml` (`query.max-memory-per-node=1GB`).
+- Build & import xong `openalex-spark:3.5.6` vào K3s `containerd`.
+- **Trạng thái trên `k3s-node-3` (`192.168.4.108`):** toàn bộ 5/5 pod (`minio-0`, `postgres`, `iceberg-rest`, `spark-history`, `trino-coordinator`) đều **`1/1 Running`**, `minio-init-buckets` **`Complete`** (3 bucket: `bronze`, `warehouse`, `spark-logs`), Trino `SHOW CATALOGS` đã thấy **`lake`**.
+- **Bước tiếp theo:** tải dữ liệu `micro` vào MinIO và chạy thử `jobs/{silver,gold}.py` trên K3s, hoặc ghép `k3s-node-1` & `k3s-node-2` vào cụm.
+
 ### 2026-12-08 — `k3s-node-2` (Máy 2) — Hạ về `4 vCPU` (RAM giữ 10 GB)
 - Theo đề nghị của Máy 1 (nhật ký 2026-12-08 bên dưới): `VBoxManage modifyvm k3s-node-2 --cpus 4` (lúc VM đang tắt). Giờ cả 3 node đều **4 vCPU**.
 - Đã boot lại và kiểm tra: `nproc` = 4, RAM 9.7 GiB, `systemctl is-system-running` = `running`, swap tắt, Docker `29.10.1` thấy `ncpu=4`. Dữ liệu dev (`/data/bronze`, `/data/lake/warehouse`) còn nguyên.
