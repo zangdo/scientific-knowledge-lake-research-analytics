@@ -28,7 +28,7 @@
 ### 2.1. Local trong VM Linux (dev / kiểm thử)
 Cần Java 17 + `uv`. Catalog `lake` kiểu Hadoop trên ổ local, Bronze là bản sao local:
 ```bash
-export LAKE_WAREHOUSE=file:///data/lake/warehouse SPARK_MASTER='local[6]' SPARK_DRIVER_MEMORY=6g
+export LAKE_WAREHOUSE=file:///data/lake/warehouse SPARK_MASTER='local[4]' SPARK_DRIVER_MEMORY=6g   # VM 4 vCPU / 10 GB
 uv run --extra spark openalex-silver --tier micro --bronze-root file:///data/bronze/openalex/2026-10-14
 uv run --extra spark openalex-gold
 uv run --extra spark openalex-bench prepare --tier micro
@@ -163,7 +163,7 @@ Mỗi lần chạy append 1 dòng / kiểm tra (`ok` / `warn` / `fail` / `info`)
 
 ---
 
-## 6. Kết Quả Chạy Thử Tier Micro (2026-12-07, `local[6]`, 1 VM node-2)
+## 6. Kết Quả Chạy Thử Tier Micro (2026-12-07, `local[6]`, 1 VM node-2 khi còn 6 vCPU)
 
 > Mục đích là kiểm tra toàn bộ pipeline trên dữ liệu thật. **Không dùng số thời gian ở đây cho báo cáo** (1 JVM, không có mạng giữa các node, không có MinIO). Authors chỉ đọc 3/517 file nên coverage thấp là đúng như dự kiến.
 
