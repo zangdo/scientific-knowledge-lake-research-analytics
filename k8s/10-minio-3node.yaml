@@ -59,7 +59,7 @@ spec:
               topologyKey: kubernetes.io/hostname
       containers:
         - name: minio
-          image: elestio/minio:RELEASE.2025-10-15T17-29-55Z
+          image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
           args:
             - server
             - http://minio-{0...2}.minio-headless.lake.svc.cluster.local:9000/data/disk{1...2}
