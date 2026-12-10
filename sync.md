@@ -49,6 +49,12 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-10 — `k3s-node-2` (Máy 2) — Đã join cụm K3s (agent `v1.37.3+k3s1`)
+- Chạy lệnh join do Máy 1 gửi (`K3S_URL=https://192.168.1.242:6443`, token lấy từ Master, **không ghi vào repo**), `--node-name k3s-node-2`.
+- Trước khi join đã kiểm tra: ping Master 4 ms, `https://192.168.1.242:6443/ping` → `pong`, `sha256(/cacerts)` trùng phần hash `K10…` của token, kênh `stable` của `get.k3s.io` = `v1.37.3+k3s1` (cùng bản Master), `ufw` tắt, swap tắt, NTP đã đồng bộ.
+- Kết quả: `k3s-agent` `active` + `enabled` (tự chạy khi bật VM), log `Successfully registered node "k3s-node-2"`, flannel lên (`flannel.1` `10.42.2.0/32`, `cni0` `10.42.2.1/24`), pod `svclb` (`lb-tcp-80`, `lb-tcp-443`) `Running`, không có lỗi sau khi đăng ký.
+- **Còn chờ:** Máy 2 thêm tay SSH key `k3s-cluster-admin` của Máy 1 để Máy 1 chép image `openalex-spark:3.5.6` sang. Máy 1 kiểm tra `kubectl get nodes -o wide` thấy `k3s-node-2` `Ready`.
+
 ### 2026-12-10 — `k3s-node-3` (Máy 3) — Đã lên LAN `Giai Tich 4`: **`192.168.1.242`**, Master phục vụ đúng IP LAN
 - Host `DESKTOP-MHFC8K5` bắt Wi-Fi `Giai Tich 4` (`192.168.1.239/24`, gateway `192.168.1.1`); NIC1 của VM `k3s-node-2` vẫn là **Bridged** qua `Intel(R) Wi-Fi 6E AX211 160MHz`.
 - VM đang chạy từ 2026-12-08 nên giữ IP cũ `192.168.4.108` và không có địa chỉ trong `192.168.1.0/24`. Không cần reboot: `VBoxManage controlvm k3s-node-2 setlinkstate1 off`, đợi 4 s, `setlinkstate1 on` → DHCP cấp **`192.168.1.242`** (MAC `08-00-27-49-0b-fc`). Sau link flap, `Get-NetNeighbor` thấy đúng MAC VirtualBox.
@@ -248,4 +254,4 @@ EOF
 - [ ] (A) Build `openalex-spark:3.5.6`, dựng `k8s/` trên `k3s-node-3`, tải `micro` vào MinIO và chạy thử `jobs/{silver,gold,bench}.py` trên K3s.
 - [ ] (B) Ngày 5–6: chạy chính thức E1–E4 trên cluster (Small/Medium/Large), hỗ trợ A chạy E5. Ngày 7: phân tích + báo cáo.
 - [x] (Máy 2) Khi gom về LAN: tắt VM node-2, đổi NIC1 từ NAT về Bridged, kiểm tra IP ở Mục 2. *(2026-12-10: Bridged qua Wi-Fi `Giai Tich 4`, IP `192.168.1.241`.)*
-- [ ] (Máy 1) Join `k3s-node-2` (`192.168.1.241`) và `k3s-node-1` vào Master `k3s-node-3` (`https://192.168.1.242:6443`) → `kubectl get nodes` đủ 3 node `Ready`.
+- [ ] (Máy 1) Join `k3s-node-2` (`192.168.1.241`) và `k3s-node-1` vào Master `k3s-node-3` (`https://192.168.1.242:6443`) → `kubectl get nodes` đủ 3 node `Ready`. *(`k3s-node-2` đã join 2026-12-10; còn `k3s-node-1`.)*
