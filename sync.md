@@ -41,13 +41,23 @@
 
 | Node | Máy | VM (VirtualBox) | MAC Adapter 1 | IP LAN gần nhất | SSH / sudo | Snapshot | Repo trong VM |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` (**4 vCPU / 10 GB** / 120 GB) | *(chỉnh Bridged Ethernet khi ghép LAN)* | `192.168.1.132` (Wi-Fi nhà Máy 1, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` | *(đang tắt)* | — |
+| `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` (**4 vCPU / 10 GB** / 120 GB) | `08:00:27:c2:5a:38` | **`192.168.1.244`** (Wi-Fi `Giai Tich 4`, 2026-12-10; host `192.168.1.224`). Bridged qua `Intel(R) Wi-Fi 6 AX201 160MHz` | Key `ed25519` từ Windows host; `bigdata` sudo `NOPASSWD` (`/etc/sudoers.d/bigdata`) | `clean-node-ready` | — |
 | `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (**4 vCPU** / 10 GB / 120 GB) | `08:00:27:21:43:45` | **`192.168.1.241`** (Wi-Fi `Giai Tich 4`, 2026-12-10). NIC1 = **Bridged** qua card Wi-Fi `Killer(R) Wi-Fi 6 AX1650i` của Máy 2 (host Windows `192.168.1.240`), đã xóa rule NAT `2222` → `ssh bigdata@192.168.1.241` | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
 | `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | **`192.168.1.242`** (Wi-Fi `Giai Tich 4`, 2026-12-10; host `192.168.1.239`). IP cũ `192.168.4.108` chỉ còn trong SAN của chứng chỉ và qua `198.18.0.22` Cloudflare Tunnel | `bigdata` / `bigdata` (cloud-init `ssh_pwauth`), sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4`; VM: `~/scientific-knowledge-lake-research-analytics` |
 
 ---
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-10 — Toàn cụm 3 node — K3s 3-node Ready + MinIO 3-node + Trino 2-worker + `micro` Bronze xong
+- **Join cluster:** `k3s-node-1` (`192.168.1.244`) và `k3s-node-2` (`192.168.1.241`) đã join vào Master `k3s-node-3` (`192.168.1.242`), `kubectl get nodes` cả 3 node đều `Ready` (`v1.37.3+k3s1`).
+- **Đồng bộ image:** đã export/import `openalex-spark:3.5.6`, `alpine/minio:RELEASE.2025-10-15T17-29-55Z`, và `trinodb/trino:470` qua LAN vào containerd của cả 2 worker (`k3s-node-1`, `k3s-node-2`).
+- **Dịch vụ trong namespace `lake`:**
+  - Nâng cấp MinIO từ 1-node lên **3-node distributed** (`k8s/10-minio-3node.yaml`, xóa metadata 1-node cũ trên `/data/minio/disk{1,2}` để format sạch 6 drives erasure-coded) + chạy `15-minio-init-buckets.yaml` tạo xong 3 buckets (`bronze`, `spark-logs`, `warehouse`).
+  - Scale `trino-worker` lên **2 replicas** (`k3s-node-1`, `k3s-node-2`). Toàn bộ 10 pod trong `lake` đều `Running` (hoặc `Completed` cho init job).
+  - Lưu `~/.kube/config` trên Windows Máy 1 trỏ `192.168.1.242:6443` (`kubectl` chạy trực tiếp từ Windows).
+- **Tải Bronze `micro`:** chạy `uv run --extra download openalex-download --tier micro --workers 4 --s3-endpoint http://192.168.1.244:30900` → **`746/746` files, `transferred=3.74 GB`, `errors=0`** (đã có đủ toàn bộ dimension tables + `authors` 9 cột + `micro` `works` trong MinIO; các tier `small`/`medium`/`large` sau này sẽ tự skip dimension).
+- **Tiếp theo:** chạy smoke test `jobs/silver.py` & `jobs/gold.py` trên tier `micro`, sau đó tăng dần lên `small` → `medium` → `large` và chạy benchmark E1–E5 + Superset.
 
 ### 2026-12-10 — `k3s-node-2` (Máy 2) — `NotReady` do ổ USB rớt kết nối, đã khôi phục
 - Khoảng 11:01 (giờ VN), Máy 1 báo `k3s-node-2` `NotReady`. Nguyên nhân: ổ `D:` của Máy 2 (SSD gắn ngoài USB, exFAT, chứa VM) rớt kết nối lúc 11:01:33–35 → VM lỗi ghi đĩa → `/` thành chỉ đọc (Mục 4, lỗi #15).
@@ -201,6 +211,7 @@ Khi cả 3 máy đã kết nối vào Wi-Fi **`Giai Tich 4`**:
 | 13 | Đổi số vCPU báo lỗi khi VM đang chạy / đang "saved" | `modifyvm` cần VM tắt hẳn | Bật VM, tắt bằng ACPI (`controlvm <vm> acpipowerbutton`), rồi `modifyvm <vm> --cpus N`. Snapshot `clean-node-ready` vẫn lưu cấu hình cũ (10 vCPU): nếu restore thì chạy lại `--cpus 4`. |
 | 14 | VM đang chạy vẫn giữ IP LAN cũ (`192.168.4.108`) sau khi host đổi sang Wi-Fi `Giai Tich 4`; không SSH được, ARP không thấy MAC `08-00-27-*` | DHCP chỉ chạy lại khi carrier đổi; VM boot trước khi host chuyển mạng nên lease cũ còn hiệu lực | Không cần reboot: `VBoxManage controlvm <vm> setlinkstate1 off` → đợi 4 s → `setlinkstate1 on`, đợi ~15 s rồi quét lại dải `192.168.1.*`. VM nhận IP mới (`192.168.1.242`). Nếu vẫn không lên, reboot VM bằng ACPI. |
 | 15 | Node `NotReady`; SSH báo `kex_exchange_identification: Connection reset` dù ping vẫn thông; console VM đầy `ata1.00: failed command: WRITE FPDMA QUEUED`, `I/O error, dev sda`, `EXT4-fs (sda2): Remounting filesystem read-only` | File đĩa ảo nằm trên **ổ SSD gắn ngoài USB định dạng exFAT** (Máy 2: `D:` = Kingston XS1000). Ổ USB rớt kết nối 1–2 giây (Event Log `Microsoft-Windows-Partition/Diagnostic` 1006; `System` `disk` 51) → VirtualBox mất handle tới `.vdi` → mọi lệnh ghi lỗi → Linux chuyển `/` sang chỉ đọc. Log `VBox.log` cũng không ghi thêm được. | Tắt VM (`acpipowerbutton` sẽ không xong vì `/` đang `ro` → `controlvm <vm> poweroff`), bật lại headless: `/` trở về `rw`, ext4 `clean`, `k3s-agent` tự join lại. **Phòng tránh:** cắm ổ thẳng vào cổng USB trên laptop (không qua hub), không động vào dây và không cắm/rút sạc khi VM đang chạy, tắt *USB selective suspend* trong Power Options. Tốt nhất là đặt VM trên ổ trong NVMe (NTFS) hoặc đổi ổ ngoài sang NTFS. |
+| 16 | Upload file >5 MB từ Windows lên MinIO NodePort `192.168.1.242:30900` bị `SlowDownWrite` / `ConnectionClosedError`, trong khi `192.168.1.244:30900` (`k3s-node-1` cùng máy) upload 20 MB trong 7.8s | Đẩy qua NodePort của node khác qua Wi-Fi + `workers=8` gây nghẽn/timeout VXLAN & tranh chấp I/O lúc `ctr import` | Khi chạy `openalex-download` từ Máy 1, trỏ `--s3-endpoint http://192.168.1.244:30900 --workers 4`. Nếu nâng cấp từ MinIO 1-node lên 3-node bị `unexpected drive ordering on pool`, xóa sạch `/data/minio/disk{1,2}/*` (kể cả `.minio.sys`) trên cả 3 node trước khi apply `10-minio-3node.yaml`. |
 
 ---
 
