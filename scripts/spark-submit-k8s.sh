@@ -30,7 +30,7 @@ kubectl -n lake run "spark-submit-$(date +%s)" \
   --rm -i --restart=Never \
   --image="$IMAGE" \
   --image-pull-policy=IfNotPresent \
-  --serviceaccount=spark \
+  --overrides='{"spec":{"serviceAccountName":"spark"}}' \
   --env="AWS_ACCESS_KEY_ID=minioadmin" \
   --env="AWS_SECRET_ACCESS_KEY=minioadmin123" \
   --env="AWS_REGION=us-east-1" \
@@ -43,6 +43,7 @@ kubectl -n lake run "spark-submit-$(date +%s)" \
     --conf "spark.kubernetes.container.image=$IMAGE" \
     --conf "spark.kubernetes.container.image.pullPolicy=IfNotPresent" \
     --conf "spark.executor.instances=$EXECUTORS" \
+    --conf "spark.kubernetes.driver.nodeSelector.kubernetes.io/hostname=k3s-node-3" \
     --conf "spark.kubernetes.driverEnv.AWS_ACCESS_KEY_ID=minioadmin" \
     --conf "spark.kubernetes.driverEnv.AWS_SECRET_ACCESS_KEY=minioadmin123" \
     --conf "spark.kubernetes.driverEnv.LAKE_BRONZE_ROOT=s3a://bronze/openalex/2026-10-14" \
@@ -50,6 +51,7 @@ kubectl -n lake run "spark-submit-$(date +%s)" \
     --conf "spark.executorEnv.AWS_SECRET_ACCESS_KEY=minioadmin123" \
     --conf "spark.hadoop.fs.s3a.access.key=minioadmin" \
     --conf "spark.hadoop.fs.s3a.secret.key=minioadmin123" \
+    --conf "spark.local.dir=/tmp/spark-scratch" \
     --conf "spark.sql.catalog.lake.s3.access-key-id=minioadmin" \
     --conf "spark.sql.catalog.lake.s3.secret-access-key=minioadmin123" \
     "local:///opt/app/$JOB_SCRIPT" "$@"
