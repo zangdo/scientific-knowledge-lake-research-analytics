@@ -49,6 +49,18 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-10 — Hướng dẫn ghép mạng `Giai Tich 4` (`192.168.1.x`) cho `k3s-node-2` & `k3s-node-3`
+Khi cả 3 máy đã kết nối vào Wi-Fi **`Giai Tich 4`**:
+- **Trên Máy 2 (`k3s-node-2`):**
+  1. Đóng **Docker Desktop** & các app nặng trên Windows (chỉ giữ 10 GB cho VM, còn 6 GB cho Windows).
+  2. Nếu VM `k3s-node-2` đang chạy chế độ NAT → tắt êm (`VBoxManage controlvm k3s-node-2 acpipowerbutton`).
+  3. Mở VirtualBox → **Settings → Network → Adapter 1** → đổi từ **NAT** sang **Bridged Adapter**, chọn đúng card Wi-Fi đang bắt `Giai Tich 4` *(hoặc chạy: `VBoxManage modifyvm k3s-node-2 --nic1 bridged --bridgeadapter1 "<Tên card Wi-Fi>"` và xóa rule port-forward NAT nếu có)*.
+  4. Bật VM không cửa sổ cho nhẹ RAM: `VBoxManage startvm k3s-node-2 --type headless`.
+  5. Lấy IP LAN mới (từ `VBoxManage guestproperty` hoặc quét ARP trên Windows bằng Mục 5.2 với dải `192.168.1.*`), kiểm tra `ssh bigdata@<IP_NODE_2>` thông và báo lại để Máy 1 điều khiển join vào Master `k3s-node-3`.
+- **Trên Máy 3 (`k3s-node-3` / `DESKTOP-MHFC8K5`):**
+  1. Trong VirtualBox (tên VM là `k3s-node-2`, hostname bên trong là `k3s-node-3`), đảm bảo **Adapter 1 = Bridged Adapter** trỏ đúng `Intel(R) Wi-Fi 6E AX211 160MHz` đang bắt `Giai Tich 4`.
+  2. Bật VM (`VBoxManage startvm k3s-node-2 --type headless`). Do đã có sẵn SSH key `duality` & `id_ed25519`, Máy 1 sẽ tự quét MAC `08-00-27-49-0b-fc` để vào cập nhật IP mới cho K3s Master.
+
 ### 2026-12-08 — `k3s-node-3` (Thành viên A) — Dựng thành công Stack K8s (1-node test) & Trino `lake`
 - Đã sửa `docker/spark/Dockerfile` (cài Python 3.11 vào `/opt/python` quyền `a+rX` qua `uv`), `k8s/10-minio-*.yaml` (dùng `alpine/minio:RELEASE.2025-10-15T17-29-55Z`), `k8s/15-minio-init-buckets.yaml` (dùng `boto3` trong `openalex-spark:3.5.6`), và `k8s/40-trino.yaml` (`query.max-memory-per-node=1GB`).
 - Build & import xong `openalex-spark:3.5.6` vào K3s `containerd`.
