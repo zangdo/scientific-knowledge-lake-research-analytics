@@ -49,6 +49,12 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-10 — `k3s-node-2` (Máy 2) — `NotReady` do ổ USB rớt kết nối, đã khôi phục
+- Khoảng 11:01 (giờ VN), Máy 1 báo `k3s-node-2` `NotReady`. Nguyên nhân: ổ `D:` của Máy 2 (SSD gắn ngoài USB, exFAT, chứa VM) rớt kết nối lúc 11:01:33–35 → VM lỗi ghi đĩa → `/` thành chỉ đọc (Mục 4, lỗi #15).
+- Đã `poweroff` + bật lại headless. Kiểm tra: `/` `rw`, ext4 `clean`, không còn I/O error, IP vẫn `192.168.1.241`, `k3s-agent` `active` và tự đăng ký lại node, flannel `10.42.2.0/24` lên, pod `lake/minio-0` + `svclb` `Running` trên node-2.
+- SSH key `k3s-cluster-admin` của Máy 1 đã có trong `~/.ssh/authorized_keys` của `bigdata` → Máy 1 chép image sang được.
+- **Lưu ý cho cả nhóm:** `minio-0` đang nằm trên node-2, tức dữ liệu MinIO của node này nằm trên ổ USB của Máy 2. Nếu ổ rớt lần nữa khi đang chạy benchmark, node-2 sẽ `NotReady` và job hỏng → khi đó cần chạy lại.
+
 ### 2026-12-10 — `k3s-node-2` (Máy 2) — Đã join cụm K3s (agent `v1.37.3+k3s1`)
 - Chạy lệnh join do Máy 1 gửi (`K3S_URL=https://192.168.1.242:6443`, token lấy từ Master, **không ghi vào repo**), `--node-name k3s-node-2`.
 - Trước khi join đã kiểm tra: ping Master 4 ms, `https://192.168.1.242:6443/ping` → `pong`, `sha256(/cacerts)` trùng phần hash `K10…` của token, kênh `stable` của `get.k3s.io` = `v1.37.3+k3s1` (cùng bản Master), `ufw` tắt, swap tắt, NTP đã đồng bộ.
@@ -194,6 +200,7 @@ Khi cả 3 máy đã kết nối vào Wi-Fi **`Giai Tich 4`**:
 | 12 | Mang laptop sang mạng khác (vd. Wi-Fi trường `Hust.Student`, /16, cách ly client): VM Bridged không có IP / không SSH được | Card Bridged trỏ vào Ethernet đã rút dây; bridge qua Wi-Fi trên mạng công cộng thường bị chặn | Khi **chỉ cần làm việc trên 1 máy**: đổi NIC1 sang NAT + chuyển cổng SSH: `VBoxManage controlvm <vm> nic1 nat`, `VBoxManage controlvm <vm> natpf1 "ssh,tcp,127.0.0.1,2222,,22"`, `setlinkstate1 off` rồi `on` → `ssh -p 2222 bigdata@127.0.0.1`. **Trước khi join K3s** đổi lại Bridged: tắt VM, `VBoxManage modifyvm <vm> --natpf1 delete ssh --nic1 bridged --bridgeadapter1 "<card đang nối mạng chung>"`. Wi-Fi riêng của nhóm như `Giai Tich 4` cho bridge qua card **Wi-Fi** bình thường (đã thử với `k3s-node-2`, 2026-12-10). |
 | 13 | Đổi số vCPU báo lỗi khi VM đang chạy / đang "saved" | `modifyvm` cần VM tắt hẳn | Bật VM, tắt bằng ACPI (`controlvm <vm> acpipowerbutton`), rồi `modifyvm <vm> --cpus N`. Snapshot `clean-node-ready` vẫn lưu cấu hình cũ (10 vCPU): nếu restore thì chạy lại `--cpus 4`. |
 | 14 | VM đang chạy vẫn giữ IP LAN cũ (`192.168.4.108`) sau khi host đổi sang Wi-Fi `Giai Tich 4`; không SSH được, ARP không thấy MAC `08-00-27-*` | DHCP chỉ chạy lại khi carrier đổi; VM boot trước khi host chuyển mạng nên lease cũ còn hiệu lực | Không cần reboot: `VBoxManage controlvm <vm> setlinkstate1 off` → đợi 4 s → `setlinkstate1 on`, đợi ~15 s rồi quét lại dải `192.168.1.*`. VM nhận IP mới (`192.168.1.242`). Nếu vẫn không lên, reboot VM bằng ACPI. |
+| 15 | Node `NotReady`; SSH báo `kex_exchange_identification: Connection reset` dù ping vẫn thông; console VM đầy `ata1.00: failed command: WRITE FPDMA QUEUED`, `I/O error, dev sda`, `EXT4-fs (sda2): Remounting filesystem read-only` | File đĩa ảo nằm trên **ổ SSD gắn ngoài USB định dạng exFAT** (Máy 2: `D:` = Kingston XS1000). Ổ USB rớt kết nối 1–2 giây (Event Log `Microsoft-Windows-Partition/Diagnostic` 1006; `System` `disk` 51) → VirtualBox mất handle tới `.vdi` → mọi lệnh ghi lỗi → Linux chuyển `/` sang chỉ đọc. Log `VBox.log` cũng không ghi thêm được. | Tắt VM (`acpipowerbutton` sẽ không xong vì `/` đang `ro` → `controlvm <vm> poweroff`), bật lại headless: `/` trở về `rw`, ext4 `clean`, `k3s-agent` tự join lại. **Phòng tránh:** cắm ổ thẳng vào cổng USB trên laptop (không qua hub), không động vào dây và không cắm/rút sạc khi VM đang chạy, tắt *USB selective suspend* trong Power Options. Tốt nhất là đặt VM trên ổ trong NVMe (NTFS) hoặc đổi ổ ngoài sang NTFS. |
 
 ---
 
