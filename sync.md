@@ -43,11 +43,19 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` (**4 vCPU / 10 GB** / 120 GB) | *(chỉnh Bridged Ethernet khi ghép LAN)* | `192.168.1.132` (Wi-Fi nhà Máy 1, 2026-12-05) | Key `ed25519` từ Windows host; `bigdata` | *(đang tắt)* | — |
 | `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (**4 vCPU** / 10 GB / 120 GB) | `08:00:27:21:43:45` | **`192.168.1.241`** (Wi-Fi `Giai Tich 4`, 2026-12-10). NIC1 = **Bridged** qua card Wi-Fi `Killer(R) Wi-Fi 6 AX1650i` của Máy 2 (host Windows `192.168.1.240`), đã xóa rule NAT `2222` → `ssh bigdata@192.168.1.241` | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
-| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | `192.168.4.108` (qua `198.18.0.22` Cloudflare Tunnel) | Key `duality` & `id_ed25519`; `bigdata` sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4` |
+| `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`) | `08:00:27:49:0b:fc` | **`192.168.1.242`** (Wi-Fi `Giai Tich 4`, 2026-12-10; host `192.168.1.239`). IP cũ `192.168.4.108` chỉ còn trong SAN của chứng chỉ và qua `198.18.0.22` Cloudflare Tunnel | `bigdata` / `bigdata` (cloud-init `ssh_pwauth`), sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4`; VM: `~/scientific-knowledge-lake-research-analytics` |
 
 ---
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-10 — `k3s-node-3` (Máy 3) — Đã lên LAN `Giai Tich 4`: **`192.168.1.242`**, Master phục vụ đúng IP LAN
+- Host `DESKTOP-MHFC8K5` bắt Wi-Fi `Giai Tich 4` (`192.168.1.239/24`, gateway `192.168.1.1`); NIC1 của VM `k3s-node-2` vẫn là **Bridged** qua `Intel(R) Wi-Fi 6E AX211 160MHz`.
+- VM đang chạy từ 2026-12-08 nên giữ IP cũ `192.168.4.108` và không có địa chỉ trong `192.168.1.0/24`. Không cần reboot: `VBoxManage controlvm k3s-node-2 setlinkstate1 off`, đợi 4 s, `setlinkstate1 on` → DHCP cấp **`192.168.1.242`** (MAC `08-00-27-49-0b-fc`). Sau link flap, `Get-NetNeighbor` thấy đúng MAC VirtualBox.
+- Ghi `/etc/rancher/k3s/config.yaml` chỉ còn `tls-san: [198.18.0.22]`, bỏ `node-ip` cứng để K3s tự chọn IP theo default route; restart `k3s`. Kết quả: `k3s-node-3 Ready`, `INTERNAL-IP 192.168.1.242`, chứng chỉ API có SAN `192.168.1.242` và IPv6 toàn cục, giữ SAN cũ `192.168.4.108` + `198.18.0.22` từ unit.
+- Kiểm tra từ Windows host: `https://192.168.1.242:6443/version` bắt tay TLS OK (401 khi không có credential), NodePort `30900` (MinIO), `30901`, `30818` (Iceberg REST), `30880` (Trino), `31808` (Spark History) đều mở; `30888` (Superset) chưa deploy. Toàn bộ pod `lake` (MinIO, Postgres, Iceberg REST, Spark History, Trino) vẫn `Running` sau restart.
+- NTP đã đồng bộ (`NTPSynchronized=yes`), DNS/Internet trong VM OK.
+- **Tiếp theo:** join `k3s-node-2` (`192.168.1.241`) và `k3s-node-1` vào Master `https://192.168.1.242:6443`.
 
 ### 2026-12-10 — `k3s-node-2` (Máy 2) — Đã lên LAN `Giai Tich 4`: **`192.168.1.241`**, sẵn sàng join
 - Làm theo hướng dẫn ngay bên dưới. Windows của Máy 2 bắt `Giai Tich 4` (`192.168.1.240/24`), Docker Desktop không chạy.
@@ -179,6 +187,7 @@ Khi cả 3 máy đã kết nối vào Wi-Fi **`Giai Tich 4`**:
 | 11 | VM trên host bật WSL2/Hyper-V (`HypervisorPresent=True`) bị `cpu_stopper_thread` / `soft lockup` khi boot | VirtualBox chạy chế độ NEM với quá nhiều vCPU (`12`) + controller `LsiLogic` | Chuyển disk controller sang `SATA (IntelAhci)`, giảm xuống `4 vCPU` và bật `--paravirtprovider hyperv`. |
 | 12 | Mang laptop sang mạng khác (vd. Wi-Fi trường `Hust.Student`, /16, cách ly client): VM Bridged không có IP / không SSH được | Card Bridged trỏ vào Ethernet đã rút dây; bridge qua Wi-Fi trên mạng công cộng thường bị chặn | Khi **chỉ cần làm việc trên 1 máy**: đổi NIC1 sang NAT + chuyển cổng SSH: `VBoxManage controlvm <vm> nic1 nat`, `VBoxManage controlvm <vm> natpf1 "ssh,tcp,127.0.0.1,2222,,22"`, `setlinkstate1 off` rồi `on` → `ssh -p 2222 bigdata@127.0.0.1`. **Trước khi join K3s** đổi lại Bridged: tắt VM, `VBoxManage modifyvm <vm> --natpf1 delete ssh --nic1 bridged --bridgeadapter1 "<card đang nối mạng chung>"`. Wi-Fi riêng của nhóm như `Giai Tich 4` cho bridge qua card **Wi-Fi** bình thường (đã thử với `k3s-node-2`, 2026-12-10). |
 | 13 | Đổi số vCPU báo lỗi khi VM đang chạy / đang "saved" | `modifyvm` cần VM tắt hẳn | Bật VM, tắt bằng ACPI (`controlvm <vm> acpipowerbutton`), rồi `modifyvm <vm> --cpus N`. Snapshot `clean-node-ready` vẫn lưu cấu hình cũ (10 vCPU): nếu restore thì chạy lại `--cpus 4`. |
+| 14 | VM đang chạy vẫn giữ IP LAN cũ (`192.168.4.108`) sau khi host đổi sang Wi-Fi `Giai Tich 4`; không SSH được, ARP không thấy MAC `08-00-27-*` | DHCP chỉ chạy lại khi carrier đổi; VM boot trước khi host chuyển mạng nên lease cũ còn hiệu lực | Không cần reboot: `VBoxManage controlvm <vm> setlinkstate1 off` → đợi 4 s → `setlinkstate1 on`, đợi ~15 s rồi quét lại dải `192.168.1.*`. VM nhận IP mới (`192.168.1.242`). Nếu vẫn không lên, reboot VM bằng ACPI. |
 
 ---
 
@@ -229,7 +238,7 @@ EOF
 
 - [x] `k3s-node-3`: làm Bước 1 → 4 theo `NODE_SETUP_AND_SYNC.md`, ghi nhật ký vào Mục 3, điền Mục 2.
 - [x] Máy 1 bổ sung thông tin truy cập `k3s-node-1` vào Mục 2.
-- [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2. *(Wi-Fi `Giai Tich 4`: `k3s-node-2` đã lên `192.168.1.241` ngày 2026-12-10; còn `k3s-node-1`, `k3s-node-3`.)*
+- [ ] Tập hợp 3 máy trên cùng LAN (ưu tiên dây Ethernet) → cập nhật IP mới ở Mục 2. *(Wi-Fi `Giai Tich 4` ngày 2026-12-10: `k3s-node-2` = `192.168.1.241`, `k3s-node-3` = `192.168.1.242`; còn `k3s-node-1`.)*
 - [x] Chọn Master & cài K3s Server: **đã cài xong `k3s-node-3` (`v1.37.3+k3s1`, `control-plane Ready`, `4 vCPU / 16 GB RAM`)**. `k3s-node-2` đã hạ về `4 vCPU` (2026-12-08). Khi tập hợp LAN, join `k3s-node-1` (`4 vCPU / 10 GB`) & `k3s-node-2` (`4 vCPU / 10 GB`) vào Master → `kubectl get nodes` đủ 3 node `Ready`.
 - [x] Sau khi có cluster: tạo thư mục `k8s/` (MinIO, Iceberg REST, Spark, Trino, Superset) theo README.
 - [x] (B) Ngày 1: khảo sát S3, 4 manifest + dimensions, ER + DDL Iceberg, khung project `uv`.
@@ -239,4 +248,4 @@ EOF
 - [ ] (A) Build `openalex-spark:3.5.6`, dựng `k8s/` trên `k3s-node-3`, tải `micro` vào MinIO và chạy thử `jobs/{silver,gold,bench}.py` trên K3s.
 - [ ] (B) Ngày 5–6: chạy chính thức E1–E4 trên cluster (Small/Medium/Large), hỗ trợ A chạy E5. Ngày 7: phân tích + báo cáo.
 - [x] (Máy 2) Khi gom về LAN: tắt VM node-2, đổi NIC1 từ NAT về Bridged, kiểm tra IP ở Mục 2. *(2026-12-10: Bridged qua Wi-Fi `Giai Tich 4`, IP `192.168.1.241`.)*
-- [ ] (Máy 1) Join `k3s-node-2` (`192.168.1.241`) và `k3s-node-1` vào Master `k3s-node-3` → `kubectl get nodes` đủ 3 node `Ready`.
+- [ ] (Máy 1) Join `k3s-node-2` (`192.168.1.241`) và `k3s-node-1` vào Master `k3s-node-3` (`https://192.168.1.242:6443`) → `kubectl get nodes` đủ 3 node `Ready`.
