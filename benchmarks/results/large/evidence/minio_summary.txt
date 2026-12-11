@@ -1,0 +1,6 @@
+﻿MinIO Endpoint: http://192.168.1.244:30900 (Console: :30901)
+Buckets: bronze, spark-logs, warehouse
+
+bronze: 779 objects, 22.16 GB (23795299018 bytes)
+spark-logs: 10 objects, 0.18 GB (197578179 bytes)
+warehouse: 1282 objects, 3.00 GB (3216415214 bytes)

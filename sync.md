@@ -49,6 +49,12 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-11 — Máy 1 — Export kết quả `large` + bằng chứng cụm & viết `docs/REPORT_WRITING_GUIDE.md`
+- **Export số liệu & bằng chứng cụm:** đã xuất toàn bộ `benchmarks/results/large/bench_runs.csv` (141 runs E1–E5), `silver_dq_report.csv`, 10 file bằng chứng cụm/MinIO/Trino/Spark History/Superset/E5 trong `benchmarks/results/large/evidence/`, và 12 bảng Gold nhẹ trong `benchmarks/results/large/gold/` lên GitHub.
+- **3 bảng Gold lớn (`>= 60 MB`):** đã đóng gói vào `benchmarks/results/large/gold_large_tables.zip` (`128.3 MB`, đã thêm vào `.gitignore` cùng 3 file gốc `author_impact.csv`, `institution_collab_edges.csv`, `institution_topic_impact.csv`) để gửi riêng qua Google Drive/email. Bên máy viết báo cáo chỉ cần giải nén vào `benchmarks/results/large/gold/`.
+- **Hướng dẫn viết báo cáo:** đã tạo [`docs/REPORT_WRITING_GUIDE.md`](./docs/REPORT_WRITING_GUIDE.md) với đầy đủ bản đồ file, bảng số liệu chuẩn đã kiểm chứng cho E1–E5, luận điểm kỹ thuật theo rubric Project 4, danh sách biểu đồ và cấu trúc slide 15–20 phút.
+- **Trạng thái VM:** đã tắt an toàn `k3s-node-1` (`poweroff`).
+
 ### 2026-12-11 — Toàn cụm 3 node — Hoàn thành `large` Bronze/Silver/Gold + E1–E5 + Trino + Superset
 - **Bronze `large`:** `openalex-download --tier large --workers 2 --s3-endpoint http://192.168.1.244:30900` hoàn tất đủ **779/779 files (`errors=0`)** trên MinIO 3-node. *(Sự cố `unexpected drive ordering on pool` sau khi Máy 3 reboot → xem Mục 4, lỗi #19; đã đặt lại đúng thứ tự pod `minio-0` → `node-2`, `minio-1` → `node-3`, `minio-2` → `node-1` theo `format.json`, giữ nguyên 100% dữ liệu).*
 - **Tối ưu cấu hình Spark (`docker/spark/spark-defaults.conf`, `scripts/spark-submit-k8s.sh`):**

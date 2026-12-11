@@ -14,6 +14,10 @@ __pycache__/
 data/
 raw/
 vms/
+benchmarks/results/large/gold_large_tables.zip
+benchmarks/results/large/gold/author_impact.csv
+benchmarks/results/large/gold/institution_collab_edges.csv
+benchmarks/results/large/gold/institution_topic_impact.csv
 
 # Local Spark / pipeline run artifacts
 spark-warehouse/

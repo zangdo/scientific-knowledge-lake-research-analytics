@@ -1,0 +1,4 @@
+﻿"node_id","http_uri","node_version","coordinator","state"
+"trino-coordinator-76446ff9c9-qh5g6","http://10.42.0.74:8080","470","true","active"
+"trino-worker-8d867644d-9xfg8","http://10.42.2.36:8080","470","false","active"
+"trino-worker-8d867644d-n7tvq","http://10.42.1.30:8080","470","false","active"

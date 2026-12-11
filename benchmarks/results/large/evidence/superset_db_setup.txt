@@ -1,0 +1,5 @@
+﻿/usr/local/lib/python3.10/site-packages/flask_limiter/extension.py:333: UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+  warnings.warn(
+2026-12-11 01:36:43,410:INFO:superset.utils.screenshots:No PIL installation found
+2026-12-11 01:36:44,515:INFO:superset.utils.pdf:No PIL installation found
+2026-12-11 01:36:45,926:INFO:superset.utils.database:Creating database reference for Trino Lake

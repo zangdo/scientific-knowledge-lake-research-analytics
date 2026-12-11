@@ -1,0 +1,136 @@
+﻿[ {
+  "id" : "spark-cf5fa9bc9040499aac76c1aa112bcd99",
+  "name" : "openalex-bench-large",
+  "attempts" : [ {
+    "startTime" : "2026-12-11T00:50:53.717GMT",
+    "endTime" : "2026-12-11T01:05:37.656GMT",
+    "lastUpdated" : "2026-12-11T01:05:46.756GMT",
+    "duration" : 883939,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796950253717,
+    "endTimeEpoch" : 1796951137656,
+    "lastUpdatedEpoch" : 1796951146756
+  } ]
+}, {
+  "id" : "spark-a03ccd24e2334884a32ac2ced92dd667",
+  "name" : "openalex-bench-large",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T21:42:58.760GMT",
+    "endTime" : "2026-12-11T00:47:15.062GMT",
+    "lastUpdated" : "2026-12-11T00:48:00.184GMT",
+    "duration" : 11056302,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796938978760,
+    "endTimeEpoch" : 1796950035062,
+    "lastUpdatedEpoch" : 1796950080184
+  } ]
+}, {
+  "id" : "spark-f9ba1e11fbaa43099277da10f79a5fb7",
+  "name" : "openalex-bench-prepare-large",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T19:25:45.145GMT",
+    "endTime" : "2026-12-10T19:55:43.146GMT",
+    "lastUpdated" : "2026-12-10T19:55:54.813GMT",
+    "duration" : 1798001,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796930745145,
+    "endTimeEpoch" : 1796932543146,
+    "lastUpdatedEpoch" : 1796932554813
+  } ]
+}, {
+  "id" : "spark-b9946657beed48cda1fbd84add175445",
+  "name" : "openalex-gold",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T18:28:46.966GMT",
+    "endTime" : "2026-12-10T19:21:19.594GMT",
+    "lastUpdated" : "2026-12-10T19:21:37.700GMT",
+    "duration" : 3152628,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796927326966,
+    "endTimeEpoch" : 1796930479594,
+    "lastUpdatedEpoch" : 1796930497700
+  } ]
+}, {
+  "id" : "spark-db0c0fb706794b48aa98d9163ba6757c",
+  "name" : "openalex-silver-large",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T15:31:55.124GMT",
+    "endTime" : "2026-12-10T18:21:04.475GMT",
+    "lastUpdated" : "2026-12-10T18:21:31.008GMT",
+    "duration" : 10149351,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796916715124,
+    "endTimeEpoch" : 1796926864475,
+    "lastUpdatedEpoch" : 1796926891008
+  } ]
+}, {
+  "id" : "spark-69e16ff3a2e842e399f0500f7c0dda72",
+  "name" : "openalex-silver-large",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T11:12:19.092GMT",
+    "endTime" : "2026-12-10T15:30:32.835GMT",
+    "lastUpdated" : "2026-12-10T15:30:41.919GMT",
+    "duration" : 15493743,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796901139092,
+    "endTimeEpoch" : 1796916632835,
+    "lastUpdatedEpoch" : 1796916641919
+  } ]
+}, {
+  "id" : "spark-1cde3fc02336465b9ebc3517f7d88a74",
+  "name" : "openalex-gold",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T07:16:36.342GMT",
+    "endTime" : "2026-12-10T07:27:53.471GMT",
+    "lastUpdated" : "2026-12-10T07:28:08.945GMT",
+    "duration" : 677129,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796886996342,
+    "endTimeEpoch" : 1796887673471,
+    "lastUpdatedEpoch" : 1796887688945
+  } ]
+}, {
+  "id" : "spark-b775dc00ea604b8189675ea62097ea5e",
+  "name" : "openalex-silver-micro",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T06:53:15.747GMT",
+    "endTime" : "2026-12-10T07:14:33.644GMT",
+    "lastUpdated" : "2026-12-10T07:14:46.865GMT",
+    "duration" : 1277897,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796885595747,
+    "endTimeEpoch" : 1796886873644,
+    "lastUpdatedEpoch" : 1796886886865
+  } ]
+}, {
+  "id" : "spark-e2f60338bb634d0f9613f75d8749a327",
+  "name" : "openalex-silver-micro",
+  "attempts" : [ {
+    "startTime" : "2026-12-10T05:57:26.995GMT",
+    "endTime" : "2026-12-10T06:36:05.184GMT",
+    "lastUpdated" : "2026-12-10T06:36:14.188GMT",
+    "duration" : 2318189,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "3.5.6",
+    "startTimeEpoch" : 1796882246995,
+    "endTimeEpoch" : 1796884565184,
+    "lastUpdatedEpoch" : 1796884574188
+  } ]
+} ]

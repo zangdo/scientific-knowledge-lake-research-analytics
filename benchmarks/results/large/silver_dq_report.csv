@@ -1,0 +1,574 @@
+﻿"run_id","run_ts","tier","table_name","check_name","value","denominator","ratio","status","details"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","year_distribution","46098","","","info","{""2015"": 2935, ""2016"": 2556, ""2017"": 3821, ""2018"": 2741, ""2019"": 3140, ""2020"": 3038, ""2021"": 4394, ""2022"": 7288, ""2023"": 4855, ""2024"": 6918, ""2025"": 4412}"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","negative_cited_by_count","0","46098","0.0","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","null_source","529","46098","0.011476","info",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.work_authorships","orphan_institution_id","2","109881","1.8E-5","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.work_citations","cited_in_subset","356","382702","9.3E-4","info",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","skew_max_institutions_per_work","26","","","info","[{""work_id"": ""W2995414299"", ""insts"": 26, ""authors"": 22, ""publication_year"": 2019}, {""work_id"": ""W3185821921"", ""insts"": 25, ""authors"": 38, ""publication_year"": 2021}, {""work_id"": ""W2928450081"", ""insts"": 21, ""authors"": 14, ""publication_year"": 2019}, {""work_id"": ""W3165506500"", ""insts"": 20, ""authors"": 52, ""publication_year"": 2021}, {""work_id"": ""W4402112410"", ""insts"": 17, ""authors"": 24, ""publication_year"": 2024}]"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","null_primary_topic","1073","46098","0.023276","info",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.work_authorships","null_author_id","8743","143952","0.060736","ok","{""note"": ""unresolved authors in source (author.id null)""}"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","*","run_report","1011","","","info","{
+  ""run_id"": ""silver-micro-20261210T065312Z-041a2b"",
+  ""tier"": ""micro"",
+  ""scope"": ""research"",
+  ""namespace"": ""lake.silver"",
+  ""bronze_root"": ""s3a://bronze/openalex/2026-10-14"",
+  ""started_utc"": ""2026-12-10T06:54:35.835361+00:00"",
+  ""tables"": {
+    ""authors"": {
+      ""rows"": 115348,
+      ""write_seconds"": 875.35,
+      ""data_files"": 6,
+      ""data_bytes"": 3355345
+    }
+  },
+  ""works_stage"": null,
+  ""authors_files"": 517,
+  ""elapsed_seconds"": 1011.01,
+  ""silver_bytes_total"": 3355345,
+  ""checks"": [
+    {
+      ""table_name"": ""silver.authors"",
+      ""check_name"": ""rows"",
+      ""value"": 115348,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 6, \""data_bytes\"": 3355345}""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""pk_duplicates"",
+      ""value"": 0,
+      ""denominator"": 46098,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""null_publication_date"",
+      ""value"": 0,
+      ""denominator"": 46098,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""negative_cited_by_count"",
+      ""value"": 0,
+      ""denominator"": 46098,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""null_primary_topic"",
+      ""value"": 1073,
+      ""denominator"": 46098,
+      ""ratio"": 0.023276,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""null_source"",
+      ""value"": 529,
+      ""denominator"": 46098,
+      ""ratio"": 0.011476,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""year_distribution"",
+      ""value"": 46098,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""2015\"": 2935, \""2016\"": 2556, \""2017\"": 3821, \""2018\"": 2741, \""2019\"": 3140, \""2020\"": 3038, \""2021\"": 4394, \""2022\"": 7288, \""2023\"": 4855, \""2024\"": 6918, \""2025\"": 4412}""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""skew_max_institutions_per_work"",
+      ""value"": 26,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""[{\""work_id\"": \""W2995414299\"", \""insts\"": 26, \""authors\"": 22, \""publication_year\"": 2019}, {\""work_id\"": \""W3185821921\"", \""insts\"": 25, \""authors\"": 38, \""publication_year\"": 2021}, {\""work_id\"": \""W2928450081\"", \""insts\"": 21, \""authors\"": 14, \""publication_year\"": 2019}, {\""work_id\"": \""W3165506500\"", \""insts\"": 20, \""authors\"": 52, \""publication_year\"": 2021}, {\""work_id\"": \""W4402112410\"", \""insts\"": 17, \""authors\"": 24, \""publication_year\"": 2024}]""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""skew_max_authors_per_work"",
+      ""value"": 75,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""orphan_source_id"",
+      ""value"": 0,
+      ""denominator"": 45569,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""orphan_primary_topic_id"",
+      ""value"": 0,
+      ""denominator"": 45025,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_authorships"",
+      ""check_name"": ""orphan_institution_id"",
+      ""value"": 2,
+      ""denominator"": 109881,
+      ""ratio"": 1.8e-05,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_topics"",
+      ""check_name"": ""orphan_topic_id"",
+      ""value"": 0,
+      ""denominator"": 135075,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_authorships"",
+      ""check_name"": ""null_author_id"",
+      ""value"": 8743,
+      ""denominator"": 143952,
+      ""ratio"": 0.060736,
+      ""status"": ""ok"",
+      ""details"": ""{\""note\"": \""unresolved authors in source (author.id null)\""}""
+    },
+    {
+      ""table_name"": ""silver.authors"",
+      ""check_name"": ""author_coverage"",
+      ""value"": 115348,
+      ""denominator"": 115365,
+      ""ratio"": 0.999853,
+      ""status"": ""ok"",
+      ""details"": ""{\""authors_files_read\"": 517}""
+    },
+    {
+      ""table_name"": ""silver.work_institutions"",
+      ""check_name"": ""pk_duplicates"",
+      ""value"": 0,
+      ""denominator"": 46670,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_citations"",
+      ""check_name"": ""cited_in_subset"",
+      ""value"": 356,
+      ""denominator"": 382702,
+      ""ratio"": 0.00093,
+      ""status"": ""info"",
+      ""details"": null
+    }
+  ]
+}"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","skew_max_authors_per_work","75","","","info",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.authors","rows","115348","","","info","{""data_files"": 6, ""data_bytes"": 3355345}"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.authors","author_coverage","115348","115365","0.999853","ok","{""authors_files_read"": 517}"
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.work_topics","orphan_topic_id","0","135075","0.0","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","orphan_source_id","0","45569","0.0","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","orphan_primary_topic_id","0","45025","0.0","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.work_institutions","pk_duplicates","0","46670","0.0","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","pk_duplicates","0","46098","0.0","ok",""
+"silver-micro-20261210T065312Z-041a2b","2026-12-10 07:14:23.520643 UTC","micro","silver.works","null_publication_date","0","46098","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_citations","rows","52240847","","","info","{""data_files"": 11, ""data_bytes"": 312460816}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","null_publication_date","0","3971813","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","pk_duplicates","0","3971813","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","rows","3971813","","","info","{""data_files"": 11, ""data_bytes"": 289025703}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","null_source","224065","3971813","0.056414","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_authorships","null_author_id","817755","14990926","0.05455","ok","{""note"": ""unresolved authors in source (author.id null)""}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_authorships","orphan_institution_id","609","12036290","5.1E-5","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_authorships","rows","14990926","","","info","{""data_files"": 11, ""data_bytes"": 271484891}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","year_distribution","3971813","","","info","{""2015"": 237610, ""2016"": 262987, ""2017"": 267733, ""2018"": 287065, ""2019"": 326231, ""2020"": 338258, ""2021"": 360813, ""2022"": 382764, ""2023"": 419238, ""2024"": 507305, ""2025"": 581809}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.authors","author_coverage","6569764","6571136","0.999791","ok","{""authors_files_read"": 517}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_topics","orphan_topic_id","0","11701998","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.institutions","rows","143455","","","info","{""data_files"": 6, ""data_bytes"": 5865218}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","skew_max_institutions_per_work","178","","","info","[{""work_id"": ""W4387345179"", ""insts"": 178, ""authors"": 216, ""publication_year"": 2023}, {""work_id"": ""W2570509739"", ""insts"": 130, ""authors"": 133, ""publication_year"": 2017}, {""work_id"": ""W3194527506"", ""insts"": 106, ""authors"": 79, ""publication_year"": 2021}, {""work_id"": ""W4205881748"", ""insts"": 81, ""authors"": 94, ""publication_year"": 2022}, {""work_id"": ""W4378516543"", ""insts"": 80, ""authors"": 72, ""publication_year"": 2023}]"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","skew_max_authors_per_work","459","","","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","bronze.works","excluded_type_excluded","943030","10171653","0.092712","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","orphan_source_id","0","3747748","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","bronze.works","excluded_xpac","173626","10171653","0.01707","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","orphan_primary_topic_id","0","3900666","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","bronze.works","excluded_year_out_of_range","5083184","10171653","0.49974","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","bronze.works","rows_parsed","10171653","","","info","{""tier"": ""large""}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","bronze.works","duplicate_versions","0","10171653","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","negative_cited_by_count","0","3971813","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.sources","rows","268629","","","info","{""data_files"": 6, ""data_bytes"": 8092979}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.works","null_primary_topic","71147","3971813","0.017913","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.topics","rows","4516","","","info","{""data_files"": 1, ""data_bytes"": 112008}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.authors","rows","6569764","","","info","{""data_files"": 100, ""data_bytes"": 179526418}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_institutions","pk_duplicates","0","5203798","0.0","ok",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_citations","cited_in_subset","842726","52240847","0.016132","info",""
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","*","run_report","9164","","","info","{
+  ""run_id"": ""silver-large-20261210T153149Z-3c2eef"",
+  ""tier"": ""large"",
+  ""scope"": ""research"",
+  ""namespace"": ""lake.silver"",
+  ""bronze_root"": ""s3a://bronze/openalex/2026-10-14"",
+  ""started_utc"": ""2026-12-10T15:34:15.640716+00:00"",
+  ""tables"": {
+    ""institutions"": {
+      ""rows"": 143455,
+      ""write_seconds"": 194.95,
+      ""data_files"": 6,
+      ""data_bytes"": 5865218
+    },
+    ""sources"": {
+      ""rows"": 268629,
+      ""write_seconds"": 99.22,
+      ""data_files"": 6,
+      ""data_bytes"": 8092979
+    },
+    ""topics"": {
+      ""rows"": 4516,
+      ""write_seconds"": 20.72,
+      ""data_files"": 1,
+      ""data_bytes"": 112008
+    },
+    ""works"": {
+      ""rows"": 3971813,
+      ""write_seconds"": 249.15,
+      ""data_files"": 11,
+      ""data_bytes"": 289025703
+    },
+    ""work_authorships"": {
+      ""rows"": 14990926,
+      ""write_seconds"": 257.93,
+      ""data_files"": 11,
+      ""data_bytes"": 271484891
+    },
+    ""work_institutions"": {
+      ""rows"": 5203798,
+      ""write_seconds"": 61.55,
+      ""data_files"": 11,
+      ""data_bytes"": 34380720
+    },
+    ""work_topics"": {
+      ""rows"": 11701998,
+      ""write_seconds"": 83.13,
+      ""data_files"": 11,
+      ""data_bytes"": 62747401
+    },
+    ""work_citations"": {
+      ""rows"": 52240847,
+      ""write_seconds"": 277.62,
+      ""data_files"": 11,
+      ""data_bytes"": 312460816
+    },
+    ""authors"": {
+      ""rows"": 6569764,
+      ""write_seconds"": 3302.57,
+      ""data_files"": 100,
+      ""data_bytes"": 179526418
+    }
+  },
+  ""works_stage"": {
+    ""bronze_rows"": 10171653,
+    ""by_reason"": {
+      ""type_excluded"": 943030,
+      ""year_out_of_range"": 5083184,
+      ""ok"": 3971813,
+      ""xpac"": 173626
+    },
+    ""duplicate_rows"": 0,
+    ""duplicate_rows_ok"": 0,
+    ""stage_seconds"": 4306.5
+  },
+  ""authors_files"": 517,
+  ""elapsed_seconds"": 9164.13,
+  ""silver_bytes_total"": 1163696154,
+  ""checks"": [
+    {
+      ""table_name"": ""bronze.works"",
+      ""check_name"": ""rows_parsed"",
+      ""value"": 10171653,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""tier\"": \""large\""}""
+    },
+    {
+      ""table_name"": ""bronze.works"",
+      ""check_name"": ""excluded_type_excluded"",
+      ""value"": 943030,
+      ""denominator"": 10171653,
+      ""ratio"": 0.092712,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""bronze.works"",
+      ""check_name"": ""excluded_xpac"",
+      ""value"": 173626,
+      ""denominator"": 10171653,
+      ""ratio"": 0.01707,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""bronze.works"",
+      ""check_name"": ""excluded_year_out_of_range"",
+      ""value"": 5083184,
+      ""denominator"": 10171653,
+      ""ratio"": 0.49974,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""bronze.works"",
+      ""check_name"": ""duplicate_versions"",
+      ""value"": 0,
+      ""denominator"": 10171653,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.institutions"",
+      ""check_name"": ""rows"",
+      ""value"": 143455,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 6, \""data_bytes\"": 5865218}""
+    },
+    {
+      ""table_name"": ""silver.sources"",
+      ""check_name"": ""rows"",
+      ""value"": 268629,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 6, \""data_bytes\"": 8092979}""
+    },
+    {
+      ""table_name"": ""silver.topics"",
+      ""check_name"": ""rows"",
+      ""value"": 4516,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 1, \""data_bytes\"": 112008}""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""rows"",
+      ""value"": 3971813,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 11, \""data_bytes\"": 289025703}""
+    },
+    {
+      ""table_name"": ""silver.work_authorships"",
+      ""check_name"": ""rows"",
+      ""value"": 14990926,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 11, \""data_bytes\"": 271484891}""
+    },
+    {
+      ""table_name"": ""silver.work_institutions"",
+      ""check_name"": ""rows"",
+      ""value"": 5203798,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 11, \""data_bytes\"": 34380720}""
+    },
+    {
+      ""table_name"": ""silver.work_topics"",
+      ""check_name"": ""rows"",
+      ""value"": 11701998,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 11, \""data_bytes\"": 62747401}""
+    },
+    {
+      ""table_name"": ""silver.work_citations"",
+      ""check_name"": ""rows"",
+      ""value"": 52240847,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 11, \""data_bytes\"": 312460816}""
+    },
+    {
+      ""table_name"": ""silver.authors"",
+      ""check_name"": ""rows"",
+      ""value"": 6569764,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""data_files\"": 100, \""data_bytes\"": 179526418}""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""pk_duplicates"",
+      ""value"": 0,
+      ""denominator"": 3971813,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""null_publication_date"",
+      ""value"": 0,
+      ""denominator"": 3971813,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""negative_cited_by_count"",
+      ""value"": 0,
+      ""denominator"": 3971813,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""null_primary_topic"",
+      ""value"": 71147,
+      ""denominator"": 3971813,
+      ""ratio"": 0.017913,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""null_source"",
+      ""value"": 224065,
+      ""denominator"": 3971813,
+      ""ratio"": 0.056414,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""year_distribution"",
+      ""value"": 3971813,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""{\""2015\"": 237610, \""2016\"": 262987, \""2017\"": 267733, \""2018\"": 287065, \""2019\"": 326231, \""2020\"": 338258, \""2021\"": 360813, \""2022\"": 382764, \""2023\"": 419238, \""2024\"": 507305, \""2025\"": 581809}""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""skew_max_institutions_per_work"",
+      ""value"": 178,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": ""[{\""work_id\"": \""W4387345179\"", \""insts\"": 178, \""authors\"": 216, \""publication_year\"": 2023}, {\""work_id\"": \""W2570509739\"", \""insts\"": 130, \""authors\"": 133, \""publication_year\"": 2017}, {\""work_id\"": \""W3194527506\"", \""insts\"": 106, \""authors\"": 79, \""publication_year\"": 2021}, {\""work_id\"": \""W4205881748\"", \""insts\"": 81, \""authors\"": 94, \""publication_year\"": 2022}, {\""work_id\"": \""W4378516543\"", \""insts\"": 80, \""authors\"": 72, \""publication_year\"": 2023}]""
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""skew_max_authors_per_work"",
+      ""value"": 459,
+      ""denominator"": null,
+      ""ratio"": null,
+      ""status"": ""info"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""orphan_source_id"",
+      ""value"": 0,
+      ""denominator"": 3747748,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.works"",
+      ""check_name"": ""orphan_primary_topic_id"",
+      ""value"": 0,
+      ""denominator"": 3900666,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_authorships"",
+      ""check_name"": ""orphan_institution_id"",
+      ""value"": 609,
+      ""denominator"": 12036290,
+      ""ratio"": 5.1e-05,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_topics"",
+      ""check_name"": ""orphan_topic_id"",
+      ""value"": 0,
+      ""denominator"": 11701998,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_authorships"",
+      ""check_name"": ""null_author_id"",
+      ""value"": 817755,
+      ""denominator"": 14990926,
+      ""ratio"": 0.05455,
+      ""status"": ""ok"",
+      ""details"": ""{\""note\"": \""unresolved authors in source (author.id null)\""}""
+    },
+    {
+      ""table_name"": ""silver.authors"",
+      ""check_name"": ""author_coverage"",
+      ""value"": 6569764,
+      ""denominator"": 6571136,
+      ""ratio"": 0.999791,
+      ""status"": ""ok"",
+      ""details"": ""{\""authors_files_read\"": 517}""
+    },
+    {
+      ""table_name"": ""silver.work_institutions"",
+      ""check_name"": ""pk_duplicates"",
+      ""value"": 0,
+      ""denominator"": 5203798,
+      ""ratio"": 0.0,
+      ""status"": ""ok"",
+      ""details"": null
+    },
+    {
+      ""table_name"": ""silver.work_citations"",
+      ""check_name"": ""cited_in_subset"",
+      ""value"": 842726,
+      ""denominator"": 52240847,
+      ""ratio"": 0.016132,
+      ""status"": ""info"",
+      ""details"": null
+    }
+  ]
+}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_institutions","rows","5203798","","","info","{""data_files"": 11, ""data_bytes"": 34380720}"
+"silver-large-20261210T153149Z-3c2eef","2026-12-10 18:20:50.003726 UTC","large","silver.work_topics","rows","11701998","","","info","{""data_files"": 11, ""data_bytes"": 62747401}"

@@ -1,0 +1,19 @@
+﻿NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                         AGE     SELECTOR
+service/iceberg-rest     NodePort    10.43.155.78    <none>        8181:30818/TCP                  2d20h   app=iceberg-rest
+service/minio            NodePort    10.43.27.65     <none>        9000:30900/TCP,9001:30901/TCP   2d20h   app=minio
+service/minio-headless   ClusterIP   None            <none>        9000/TCP                        21h     app=minio
+service/postgres         ClusterIP   10.43.202.3     <none>        5432/TCP                        2d20h   app=postgres
+service/spark-history    NodePort    10.43.41.80     <none>        18080:31808/TCP                 2d15h   app=spark-history
+service/superset         NodePort    10.43.178.106   <none>        8088:30888/TCP                  14h     app=superset
+service/trino            NodePort    10.43.76.186    <none>        8080:30880/TCP                  2d20h   app=trino-coordinator
+
+NAME                                READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS      IMAGES                         SELECTOR
+deployment.apps/iceberg-rest        1/1     1            1           2d20h   iceberg-rest    tabulario/iceberg-rest:1.6.0   app=iceberg-rest
+deployment.apps/postgres            1/1     1            1           2d20h   postgres        postgres:16-alpine             app=postgres
+deployment.apps/spark-history       1/1     1            1           2d15h   spark-history   openalex-spark:3.5.6           app=spark-history
+deployment.apps/superset            1/1     1            1           14h     superset        apache/superset:4.1.1          app=superset
+deployment.apps/trino-coordinator   1/1     1            1           2d20h   trino           trinodb/trino:470              app=trino-coordinator
+deployment.apps/trino-worker        2/2     2            2           2d20h   trino           trinodb/trino:470              app=trino-worker
+
+NAME                     READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/minio   3/3     20h   minio        alpine/minio:RELEASE.2025-10-15T17-29-55Z
