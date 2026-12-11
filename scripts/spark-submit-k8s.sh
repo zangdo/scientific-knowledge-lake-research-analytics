@@ -43,6 +43,10 @@ kubectl -n lake run "spark-submit-$(date +%s)" \
     --conf "spark.kubernetes.container.image=$IMAGE" \
     --conf "spark.kubernetes.container.image.pullPolicy=IfNotPresent" \
     --conf "spark.executor.instances=$EXECUTORS" \
+    --conf "spark.executor.cores=2" \
+    --conf "spark.executor.memory=4g" \
+    --conf "spark.executor.memoryOverhead=1536m" \
+    --conf "spark.kubernetes.executor.request.cores=1500m" \
     --conf "spark.kubernetes.driver.nodeSelector.kubernetes.io/hostname=k3s-node-3" \
     --conf "spark.kubernetes.driverEnv.AWS_ACCESS_KEY_ID=minioadmin" \
     --conf "spark.kubernetes.driverEnv.AWS_SECRET_ACCESS_KEY=minioadmin123" \

@@ -39,6 +39,7 @@ spec:
       labels:
         app: superset
     spec:
+      enableServiceLinks: false
       nodeSelector:
         kubernetes.io/hostname: k3s-node-3
       initContainers:
@@ -64,6 +65,8 @@ spec:
         - name: superset
           image: apache/superset:4.1.1
           env:
+            - name: SUPERSET_PORT
+              value: "8088"
             - name: SUPERSET_SECRET_KEY
               value: "openalex-lake-dev-secret-change-me"
           command:

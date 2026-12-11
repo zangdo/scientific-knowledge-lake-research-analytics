@@ -49,6 +49,20 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-11 — Toàn cụm 3 node — Hoàn thành `large` Bronze/Silver/Gold + E1–E5 + Trino + Superset
+- **Bronze `large`:** `openalex-download --tier large --workers 2 --s3-endpoint http://192.168.1.244:30900` hoàn tất đủ **779/779 files (`errors=0`)** trên MinIO 3-node. *(Sự cố `unexpected drive ordering on pool` sau khi Máy 3 reboot → xem Mục 4, lỗi #19; đã đặt lại đúng thứ tự pod `minio-0` → `node-2`, `minio-1` → `node-3`, `minio-2` → `node-1` theo `format.json`, giữ nguyên 100% dữ liệu).*
+- **Tối ưu cấu hình Spark (`docker/spark/spark-defaults.conf`, `scripts/spark-submit-k8s.sh`):**
+  - Sửa `spark.local.dir=/tmp/spark-scratch` (tránh trùng `mountPath /data/spark-local`), thêm `--overrides` cho `kubectl run` (K3s `v1.37.3` bỏ `--serviceaccount`), và cấu hình **3 executors × 2 cores** (`4g` heap + `1536m` overhead, `request.cores=1500m`) để chạy đều trên cả 3 node và tránh `OOMKilled` (`exit 137`) khi parse file `.gz` ~950 MB.
+- **Silver & Gold `large`:**
+  - `jobs/silver.py 3 --tier large`: `Succeeded` (`exit 0`) → `silver.works`: **3,971,813**, `silver.authors`: **6,569,764**, `silver.work_authorships`: **14,990,926**.
+  - `jobs/gold.py 3`: `Succeeded` (`exit 0`) → đủ 15 bảng Gold trên `lake.gold`.
+- **Benchmarks E1–E5 trên `large` (lưu tại `lake.bench.runs`):**
+  - `jobs/bench.py 3 prepare --tier large` + `run --experiments all --tier large --repeat 3 --warmup 1 --verify`: **138/138 runs `ok`** (`E1a`: 12 runs, avg `31.63s`; `E1b`: 12 runs, avg `107.82s`; `E2`: 12 runs, avg `135.88s`; `E3`: 24 runs, avg `86.02s`; `E4`: 78 runs, avg `48.14s`).
+  - **E5 (`E5_fault_tolerance`):** chạy E2 trên `large` với `--verify`, force-delete pod `exec-2` giữa chừng → Spark tự tạo `executor 3` phục hồi, **3/3 workloads PASS `ok`** (`cite_flow` `114.91s`, `inst_collab` `24.08s`, `join5` `199.43s`).
+- **Trino & Superset:**
+  - Scale lại `trino-coordinator` (1) + `trino-worker` (2) `Running`.
+  - Fix `k8s/50-superset.yaml` (`enableServiceLinks: false`, `SUPERSET_PORT=8088` tránh K8s inject `SUPERSET_PORT=tcp://...`) và deploy `superset` (`admin`/`admin`, NodePort `:30888`, `/health` trả `OK`).
+
 ### 2026-12-11 — `k3s-node-2` (Máy 2) — Windows Update tự restart host, đã bật lại VM và vào lại cụm
 - Khoảng 07:18 (giờ VN), Windows Update tự khởi động lại Máy 2. VM `k3s-node-2` tắt theo và VirtualBox không tự bật lại, nên node `NotReady`. Executor `exec-2` của job `openalex-bench-large` và pod `spark-submit-...` (client của `kubectl run`) đang chạy trên node-2 bị mất.
 - Đã `startvm --type headless`. VM vẫn nhận `192.168.1.241`; host Windows giờ là `192.168.1.3` (trước `.240`). `/` `rw`, không có I/O error, soft lockup hay RCU stall.
@@ -238,7 +252,12 @@ Khi cả 3 máy đã kết nối vào Wi-Fi **`Giai Tich 4`**:
 | 16 | Upload file >5 MB từ Windows lên MinIO NodePort `192.168.1.242:30900` bị `SlowDownWrite` / `ConnectionClosedError`, trong khi `192.168.1.244:30900` (`k3s-node-1` cùng máy) upload 20 MB trong 7.8s | Đẩy qua NodePort của node khác qua Wi-Fi + `workers=8` gây nghẽn/timeout VXLAN & tranh chấp I/O lúc `ctr import` | Khi chạy `openalex-download` từ Máy 1, trỏ `--s3-endpoint http://192.168.1.244:30900 --workers 4`. Nếu nâng cấp từ MinIO 1-node lên 3-node bị `unexpected drive ordering on pool`, xóa sạch `/data/minio/disk{1,2}/*` (kể cả `.minio.sys`) trên cả 3 node trước khi apply `10-minio-3node.yaml`. |
 | 18 | Sau reboot Master vẫn `soft lockup` / `RCU stall`, node flapping, `kine` báo `keepalive ping failed`; `dmesg` ghi `tsc: Detected 242.083 MHz processor` | VirtualBox NEM (host bật Hyper-V) không đưa tần số TSC thật cho guest, kernel tự hiệu chuẩn qua PIT/HPET và ra sai đúng 10 lần, nên `CLOCK_MONOTONIC` chạy nhanh ~10x. Guest có thể báo CPU idle 47% mà vẫn trễ giây | `VBoxManage modifyvm <vm> --paravirtprovider kvm --hpet off` (VM phải tắt). Guest sẽ dùng `kvm-clock` với `tsc: Detected 2419.198 MHz processor`. Kiểm tra bằng `cut -d" " -f1 /proc/uptime` hai lần cách 20 s: phải xấp xỉ thời gian thực. Không sửa bằng `clocksource=hpet` vì HPET của VM làm treo initramfs. |
 | 17 | VM Master mất mạng, ping/SSH không vào; console đầy `watchdog: BUG: soft lockup - CPU#x stuck`, `rcu ... self-detected stall`; sau reboot DHCP cấp IP khác (`.10`) nên 2 agent `NotReady` | VirtualBox chạy NEM khi host bật Hyper-V/WSL2, CPU bị treo nên network stack đứng theo (lỗi #11). DHCP không giữ địa chỉ cũ sau reboot | Tắt bằng ACPI (`controlvm <vm> acpipowerbutton`, đợi tới `poweroff`) rồi `startvm --type headless`. Chuyển Master sang **IP tĩnh** bằng netplan + `node-ip` trong `/etc/rancher/k3s/config.yaml` để agent không phụ thuộc DHCP. Nếu tái diễn khi benchmark lớn, giảm tải host hoặc tắt Hyper-V/WSL2. |
+<<<<<<< HEAD
 | 19 | Node `NotReady` sau khi Windows Update tự restart máy host; `VBoxManage showvminfo` báo `VMState="poweroff"` | VirtualBox không tự bật lại VM khi host khởi động lại. Windows Update restart ngoài *active hours*, kể cả lúc đang chạy benchmark qua đêm | `VBoxManage startvm <vm> --type headless`, đợi ~1 phút. Agent tự join lại; có thể tự restart 1 lần do router đổi prefix IPv6 (`NodeIPs changed`), không cần can thiệp. Sau boot chạy `sudo systemctl restart systemd-timesyncd`. Job Spark đang chạy mất executor trên node đó; driver tự xin executor mới. **Phòng tránh:** trong những ngày chạy benchmark, tạm dừng Windows Update (*Settings → Windows Update → Pause updates*) trên cả 3 máy host. |
+=======
+| 19 | MinIO 3-node sau khi reboot node báo `unexpected drive ordering on pool` dù không mất ổ đĩa | StatefulSet `minio` dùng `podAntiAffinity` nên pod `minio-0/1/2` bị K8s xếp lại vào node khác thứ tự gốc trong `/data/minio/disk1/.minio.sys/format.json` | Đọc `xl.this` và `xl.sets[0]` trong `format.json` trên cả 3 node để xác định node gốc (`minio-0` → `node-2`, `minio-1` → `node-3`, `minio-2` → `node-1`); scale `minio` về 0 rồi cordon/uncordon từng node và scale `1 → 2 → 3` để gán đúng node, **không mất dữ liệu**. |
+| 20 | `apache/superset:4.1.1` trên K8s crash ngay lúc start với lỗi `Error: 'tcp' is not a valid port number.` | K8s tự inject env `SUPERSET_PORT=tcp://<cluster-ip>:8088` trùng tên biến cấu hình của Superset | Thêm `enableServiceLinks: false` và `SUPERSET_PORT: "8088"` trong `k8s/50-superset.yaml`. |
+>>>>>>> b8ed44f (docs,fix(k8s): complete large ETL + E1-E5 benchmarks, fix Superset port env, update sync.md)
 
 ---
 
