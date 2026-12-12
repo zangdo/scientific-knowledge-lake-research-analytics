@@ -1,0 +1,3 @@
+trino-coordinator=0
+trino-worker=0
+superset=0

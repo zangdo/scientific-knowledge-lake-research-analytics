@@ -1,0 +1,408 @@
+[2026-12-12 01:05:35] Bắt đầu run_all (PROFILE=lite, TIERS='small medium', REPEAT=2, EXTRA='e5b'): preflight smoke build-tiers e2-large-x3 e2-medium-x3 e2-small-x3 e2-micro-x3 e2-large-x2 e2-large-x1 drift-large-x3 e5b export
+[2026-12-12 01:05:35] Ước lượng: preflight 5' | smoke 4' | build-tiers ~50' | large-x3 ~20' | medium ~9' | small ~4' | x2 ~15' | x1 ~27' | drift 7' | export 5'  => ~2.5 h (+ bật cụm ~30')
+[2026-12-12 01:05:35] ################ BƯỚC: preflight (PROFILE=lite) ################
+[2026-12-12 01:05:35] === PREFLIGHT 2026-12-12 01:05:35 UTC ===
+NAME         STATUS   ROLES           AGE     VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+k3s-node-1   Ready    <none>          45h     v1.37.3+k3s1   192.168.1.52    <none>        Ubuntu 24.04.5 LTS   6.8.0-139-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-2   Ready    <none>          45h     v1.37.3+k3s1   192.168.1.53    <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-3   Ready    control-plane   4d14h   v1.37.3+k3s1   192.168.1.242   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+[2026-12-12 01:05:36]   [ OK ] k3s-node-1 Ready
+[2026-12-12 01:05:38]   [ OK ] k3s-node-1 có image openalex-spark:3.5.6
+[2026-12-12 01:05:39]   [ OK ] k3s-node-2 Ready
+[2026-12-12 01:05:41]   [ OK ] k3s-node-2 có image openalex-spark:3.5.6
+[2026-12-12 01:05:41]   [ OK ] k3s-node-3 Ready
+[2026-12-12 01:05:43]   [ OK ] k3s-node-3 có image openalex-spark:3.5.6
+[2026-12-12 01:05:44]   [ OK ] minio-0 chạy trên k3s-node-2
+[2026-12-12 01:05:45]   [ OK ] minio-1 chạy trên k3s-node-3
+[2026-12-12 01:05:46]   [ OK ] minio-2 chạy trên k3s-node-1
+[2026-12-12 01:05:46]   [ OK ] MinIO cluster health = 200 (http://192.168.1.242:30900)
+[2026-12-12 01:05:47]   [ OK ] deploy/iceberg-rest ready=1
+[2026-12-12 01:05:47]   [ OK ] deploy/postgres ready=1
+[2026-12-12 01:05:48]   [ OK ] deploy/spark-history ready=1
+[2026-12-12 01:05:48]   [ OK ] không có driver Spark nào đang chạy
+[2026-12-12 01:06:16] Bắt đầu run_all (PROFILE=lite, TIERS='small medium', REPEAT=2, EXTRA='e5b e4-c1c2 e1a-more'): preflight smoke build-tiers e2-large-x3 e2-medium-x3 e2-small-x3 e2-micro-x3 e2-large-x2 e2-large-x1 drift-large-x3 e5b e4-c1c2 e1a-more export
+[2026-12-12 01:06:16] Ước lượng: preflight 5' | smoke 4' | build-tiers ~50' | large-x3 ~20' | medium ~9' | small ~4' | x2 ~15' | x1 ~27' | drift 7' | export 5'  => ~2.5 h (+ bật cụm ~30')
+[2026-12-12 01:06:16] ################ BƯỚC: preflight (PROFILE=lite) ################
+[2026-12-12 01:06:16] === PREFLIGHT 2026-12-12 01:06:16 UTC ===
+NAME         STATUS   ROLES           AGE     VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+k3s-node-1   Ready    <none>          45h     v1.37.3+k3s1   192.168.1.52    <none>        Ubuntu 24.04.5 LTS   6.8.0-139-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-2   Ready    <none>          45h     v1.37.3+k3s1   192.168.1.53    <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-3   Ready    control-plane   4d14h   v1.37.3+k3s1   192.168.1.242   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+[2026-12-12 01:06:17]   [ OK ] k3s-node-1 Ready
+[2026-12-12 01:06:19]   [ OK ] k3s-node-1 có image openalex-spark:3.5.6
+[2026-12-12 01:06:19]   [ OK ] k3s-node-2 Ready
+[2026-12-12 01:06:21]   [ OK ] k3s-node-2 có image openalex-spark:3.5.6
+[2026-12-12 01:06:22]   [ OK ] k3s-node-3 Ready
+[2026-12-12 01:06:24]   [ OK ] k3s-node-3 có image openalex-spark:3.5.6
+[2026-12-12 01:06:25]   [ OK ] minio-0 chạy trên k3s-node-2
+[2026-12-12 01:06:26]   [ OK ] minio-1 chạy trên k3s-node-3
+[2026-12-12 01:06:27]   [ OK ] minio-2 chạy trên k3s-node-1
+[2026-12-12 01:06:27]   [ OK ] MinIO cluster health = 200 (http://192.168.1.242:30900)
+[2026-12-12 01:06:28]   [ OK ] deploy/iceberg-rest ready=1
+[2026-12-12 01:06:28]   [ OK ] deploy/postgres ready=1
+[2026-12-12 01:06:29]   [ OK ] deploy/spark-history ready=1
+[2026-12-12 01:06:29]   [ OK ] không có driver Spark nào đang chạy
+[2026-12-12 01:07:00]   [ OK ] lake.silver.works = 3971813
+[2026-12-12 01:07:00]   [ OK ] lake.silver.authors = 6569764
+[2026-12-12 01:07:00]   [ OK ] lake.silver.work_authorships = 14990926
+[2026-12-12 01:07:00]   [ OK ] lake.silver.work_citations = 52240847
+[2026-12-12 01:07:00]   [ OK ] lake.silver.work_institutions = 5203798
+[2026-12-12 01:07:00]   [ OK ] lake.silver.institutions = 143455
+[2026-12-12 01:07:00]   [ OK ] lake.silver.topics = 4516
+  schemas: bench exp gold information_schema silver 
+[2026-12-12 01:07:08]   [ !! ] Tự kiểm tra trên mỗi VM: timedatectl show -p NTPSynchronized  (phải 'yes'), và cut -d' ' -f1 /proc/uptime hai lần cách 20 s
+[2026-12-12 01:07:08]   [ !! ] Windows Update đã TẠM DỪNG trên cả 3 máy host chưa? (sync.md lỗi #21)
+[2026-12-12 01:07:08] === PREFLIGHT xong: 0 mục FAIL ===
+[2026-12-12 01:07:08] bước preflight: 0 phút
+[2026-12-12 01:07:08] ################ BƯỚC: smoke (PROFILE=lite) ################
+[2026-12-12 01:07:08] [smoke] E2 tier=large silver=silver executors=3 repeat=1 warmup=0 verify=0 workloads=inst_collab variants=all label=smoke
+[2026-12-12 01:07:13] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 01:07:15] [smoke-010713] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --tier large --silver silver --repeat 1 --warmup 0 --label smoke --workloads inst_collab --results-table none
+[2026-12-12 01:07:31] [smoke-010713] driver = openalex-bench-fdaebca267ca5461-driver
+[2026-12-12 01:09:04] [smoke-010713] executor Running: openalex-bench-large-5c6cfea267cb5848-exec-1@k3s-node-3 openalex-bench-large-5c6cfea267cb5848-exec-2@k3s-node-2 openalex-bench-large-5c6cfea267cb5848-exec-3@k3s-node-1 
+[smoke-010713]   E2.inst_collab.default                                 r0 ok     wall=   85.93s shuffleR=    221.5MB spill=    0.0MB task p50/max=21467/37934ms joins=SortMergeJoin:1
+[2026-12-12 01:15:51] [smoke-010713] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/smoke-010713.driver.log
+[2026-12-12 01:15:51] [smoke] tổng thời gian bước: 8 phút
+[2026-12-12 01:15:51] bước smoke: 8 phút
+[2026-12-12 01:15:51] ################ BƯỚC: build-tiers (PROFILE=lite) ################
+[2026-12-12 01:15:56] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 01:15:58] [etl-small-011556] đã submit: executors=3 job=jobs/silver.py --tier small --namespace silver_small --tables works,work_authorships,work_institutions,work_citations --no-dq
+[2026-12-12 01:16:15] [etl-small-011556] driver = openalex-silver-e419b8a267d2505b-driver
+[2026-12-12 01:17:29] [etl-small-011556] executor Running: openalex-silver-small-7ed263a267d30b91-exec-1@k3s-node-3 openalex-silver-small-7ed263a267d30b91-exec-2@k3s-node-2 openalex-silver-small-7ed263a267d30b91-exec-3@k3s-node-1 
+[2026-12-12 01:36:41] [etl-small-011556] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/etl-small-011556.driver.log
+[etl-small] [01:32:08]   works staged: {'bronze_rows': 865285, 'by_reason': {'type_excluded': 55928, 'year_out_of_range': 386534, 'ok': 401217, 'xpac': 21606}, 'duplicate_rows': 0, 'duplicate_rows_ok': 0, 'stage_seconds': 839.34}
+[etl-small] [01:33:36]   wrote lake.silver_small.works: 401,217 rows in 76.4s
+[etl-small] [01:34:21]   wrote lake.silver_small.work_authorships: 1,511,479 rows in 40.5s
+[etl-small] [01:34:51]   wrote lake.silver_small.work_institutions: 571,370 rows in 25.4s
+[etl-small] [01:35:29]   wrote lake.silver_small.work_citations: 4,953,156 rows in 35.9s
+[etl-small] [01:35:59] done in 1059.24s; Silver data = 0.094 GB
+[2026-12-12 01:36:42] [etl-medium-013641] đã submit: executors=3 job=jobs/silver.py --tier medium --namespace silver_medium --tables works,work_authorships,work_institutions,work_citations --no-dq
+[2026-12-12 01:36:59] [etl-medium-013641] driver = openalex-silver-c9d92fa267e54b84-driver
+[2026-12-12 01:37:49] [etl-medium-013641] executor Running: openalex-silver-medium-cc6658a267e5e288-exec-1@k3s-node-3 openalex-silver-medium-cc6658a267e5e288-exec-2@k3s-node-2 openalex-silver-medium-cc6658a267e5e288-exec-3@k3s-node-1 
+[2026-12-12 02:24:05] [etl-medium-013641] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/etl-medium-013641.driver.log
+[etl-medium] [02:17:57]   works staged: {'bronze_rows': 4071280, 'by_reason': {'type_excluded': 326608, 'year_out_of_range': 2043879, 'ok': 1630634, 'xpac': 70159}, 'duplicate_rows': 0, 'duplicate_rows_ok': 0, 'stage_seconds': 2364.43}
+[etl-medium] [02:19:57]   wrote lake.silver_medium.works: 1,630,634 rows in 109.6s
+[etl-medium] [02:21:17]   wrote lake.silver_medium.work_authorships: 5,712,837 rows in 77.4s
+[etl-medium] [02:21:51]   wrote lake.silver_medium.work_institutions: 1,950,325 rows in 31.9s
+[etl-medium] [02:23:11]   wrote lake.silver_medium.work_citations: 18,409,257 rows in 77.5s
+[etl-medium] [02:23:35] done in 2691.36s; Silver data = 0.355 GB
+[2026-12-12 02:24:07] đang bật Trino (1+2) và Superset (0)...
+[2026-12-12 02:25:19] Trino trả lời OK
+[2026-12-12 02:25:19] [dims-small] chép institutions/topics/sources + authors (semi-join) bằng Trino...
+Dec 12, 2026 2:27:45 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:28:08 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 02:28:27] [check-small] works không có trong large = 0 (phải = 0); authors dùng/tìm thấy = 976061	975975
+Dec 12, 2026 2:28:33 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:29:00 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:29:18 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:29:32 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:29:44 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:29:55 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:30:03 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 02:30:10] [dims-medium] chép institutions/topics/sources + authors (semi-join) bằng Trino...
+Dec 12, 2026 2:35:46 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:36:29 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 02:38:42] [check-medium] works không có trong large = 0 (phải = 0); authors dùng/tìm thấy = 3242871	3242500
+Dec 12, 2026 2:38:48 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:38:57 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:05 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:14 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:22 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:32 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:41 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:48 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:39:56 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:40:04 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:40:16 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:40:24 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:40:34 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 2:40:44 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 02:41:03] Kích thước từng tier:
+tier    table              rows      data_files  data_bytes
+small   works              401217    11          28402032
+small   work_authorships   1511479   11          31239651
+small   work_institutions  571370    11          4553084
+small   work_citations     4953156   11          29670047
+small   authors            975975    1           27426294
+small   institutions       143455    1           5481038
+small   topics             4516      1           110820
+medium  works              1630634   11          116993791
+medium  work_authorships   5712837   11          111965441
+medium  work_institutions  1950325   11          14896251
+medium  work_citations     18409257  11          110772654
+medium  authors            3242500   1           87561504
+medium  institutions       143455    1           5749197
+medium  topics             4516      1           111029
+large   works              3971813   11          289025703
+large   work_authorships   14990926  11          271484891
+large   work_institutions  5203798   11          34380720
+large   work_citations     52240847  11          312460816
+large   authors            6569764   100         179526418
+large   institutions       143455    6           5865218
+large   topics             4516      1           112008
+[2026-12-12 02:41:08] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 02:41:08] XONG dựng tier: small medium
+[2026-12-12 02:41:08] bước build-tiers: 85 phút
+[2026-12-12 02:41:08] ################ BƯỚC: e2-large-x3 (PROFILE=lite) ################
+[2026-12-12 02:41:08] [e2-large-x3] E2 tier=large silver=silver executors=3 repeat=2 warmup=1 verify=1 workloads=all variants=all label=scale:exec=3
+[2026-12-12 02:41:12] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 02:41:14] [e2-large-x3-024112] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --tier large --silver silver --repeat 2 --warmup 1 --label scale:exec=3 --verify
+[2026-12-12 02:41:31] [e2-large-x3-024112] driver = openalex-bench-fa9e33a268205be8-driver
+[2026-12-12 02:42:15] [e2-large-x3-024112] executor Running: openalex-bench-large-abfc52a26820dd94-exec-1@k3s-node-3 openalex-bench-large-abfc52a26820dd94-exec-2@k3s-node-2 openalex-bench-large-abfc52a26820dd94-exec-3@k3s-node-1 
+[e2-large-x3-024112]   E2.join5.default                                     warm ok     wall=  240.46s shuffleR=    661.6MB spill=    0.0MB task p50/max=17153/28526ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-large-x3-024112]   E2.join5.default                                       r0 ok     wall=  188.30s shuffleR=    661.6MB spill=    0.0MB task p50/max=28955/31266ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-large-x3-024112]   E2.join5.default                                       r1 ok     wall=  236.93s shuffleR=    661.6MB spill=    0.0MB task p50/max=15982/22722ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-large-x3-024112]   E2.inst_collab.default                               warm ok     wall=   40.78s shuffleR=    221.5MB spill=    0.0MB task p50/max=15953/20285ms joins=SortMergeJoin:1
+[e2-large-x3-024112]   E2.inst_collab.default                                 r0 ok     wall=   36.69s shuffleR=    221.5MB spill=    0.0MB task p50/max=16857/19453ms joins=SortMergeJoin:1
+[e2-large-x3-024112]   E2.inst_collab.default                                 r1 ok     wall=   29.62s shuffleR=    221.5MB spill=    0.0MB task p50/max=11135/12843ms joins=SortMergeJoin:1
+[e2-large-x3-024112]   E2.cite_flow.default                                 warm ok     wall=  152.81s shuffleR=   1527.6MB spill=    0.0MB task p50/max=32350/39849ms joins=SortMergeJoin:2
+[e2-large-x3-024112]   E2.cite_flow.default                                   r0 ok     wall=  199.25s shuffleR=   1527.6MB spill=    0.0MB task p50/max=35748/57568ms joins=SortMergeJoin:2
+[e2-large-x3-024112]   E2.cite_flow.default                                   r1 ok     wall=  179.56s shuffleR=   1527.6MB spill=    0.0MB task p50/max=33930/60944ms joins=SortMergeJoin:2
+[2026-12-12 03:16:31] [e2-large-x3-024112] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e2-large-x3-024112.driver.log
+[2026-12-12 03:16:31] [e2-large-x3] tổng thời gian bước: 35 phút
+[2026-12-12 03:16:31] bước e2-large-x3: 35 phút
+[2026-12-12 03:16:31] ################ BƯỚC: e2-medium-x3 (PROFILE=lite) ################
+[2026-12-12 03:16:32] [e2-medium-x3] E2 tier=medium silver=silver_medium executors=3 repeat=2 warmup=1 verify=0 workloads=all variants=all label=scale:exec=3
+[2026-12-12 03:16:36] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 03:16:38] [e2-medium-x3-031636] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --tier medium --silver silver_medium --repeat 2 --warmup 1 --label scale:exec=3
+[2026-12-12 03:16:54] [e2-medium-x3-031636] driver = openalex-bench-f5e978a26840c538-driver
+[2026-12-12 03:17:56] [e2-medium-x3-031636] executor Running: openalex-bench-medium-8033f1a268416fe9-exec-1@k3s-node-3 openalex-bench-medium-8033f1a268416fe9-exec-2@k3s-node-2 openalex-bench-medium-8033f1a268416fe9-exec-3@k3s-node-1 
+[e2-medium-x3-031636]   E2.join5.default                                     warm ok     wall=   97.42s shuffleR=    262.3MB spill=    0.0MB task p50/max=18323/30410ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-medium-x3-031636]   E2.join5.default                                       r0 ok     wall=   76.56s shuffleR=    262.3MB spill=    0.0MB task p50/max=10845/21448ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-medium-x3-031636]   E2.join5.default                                       r1 ok     wall=   96.46s shuffleR=    262.3MB spill=    0.0MB task p50/max=12460/27776ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-medium-x3-031636]   E2.inst_collab.default                               warm ok     wall=   25.07s shuffleR=     85.2MB spill=    0.0MB task p50/max=7865/8685ms joins=SortMergeJoin:1
+[e2-medium-x3-031636]   E2.inst_collab.default                                 r0 ok     wall=   21.81s shuffleR=     85.2MB spill=    0.0MB task p50/max=6138/7714ms joins=SortMergeJoin:1
+[e2-medium-x3-031636]   E2.inst_collab.default                                 r1 ok     wall=   18.98s shuffleR=     85.2MB spill=    0.0MB task p50/max=4989/7388ms joins=SortMergeJoin:1
+[e2-medium-x3-031636]   E2.cite_flow.default                                 warm ok     wall=  120.18s shuffleR=    545.7MB spill=    0.0MB task p50/max=25023/29751ms joins=SortMergeJoin:2
+[e2-medium-x3-031636]   E2.cite_flow.default                                   r0 ok     wall=  106.91s shuffleR=    545.7MB spill=    0.0MB task p50/max=28186/32713ms joins=SortMergeJoin:2
+[e2-medium-x3-031636]   E2.cite_flow.default                                   r1 ok     wall=  101.08s shuffleR=    545.7MB spill=    0.0MB task p50/max=23000/31523ms joins=SortMergeJoin:2
+[2026-12-12 03:33:37] [e2-medium-x3-031636] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e2-medium-x3-031636.driver.log
+[2026-12-12 03:33:37] [e2-medium-x3] tổng thời gian bước: 17 phút
+[2026-12-12 03:33:38] bước e2-medium-x3: 17 phút
+[2026-12-12 03:33:38] ################ BƯỚC: e2-small-x3 (PROFILE=lite) ################
+[2026-12-12 03:33:38] [e2-small-x3] E2 tier=small silver=silver_small executors=3 repeat=2 warmup=1 verify=0 workloads=all variants=all label=scale:exec=3
+[2026-12-12 03:33:42] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 03:33:44] [e2-small-x3-033342] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --tier small --silver silver_small --repeat 2 --warmup 1 --label scale:exec=3
+[2026-12-12 03:34:00] [e2-small-x3-033342] driver = openalex-bench-46e20da268506ba1-driver
+[2026-12-12 03:34:45] [e2-small-x3-033342] executor Running: openalex-bench-small-bfd63aa26850f0ee-exec-1@k3s-node-3 openalex-bench-small-bfd63aa26850f0ee-exec-2@k3s-node-2 openalex-bench-small-bfd63aa26850f0ee-exec-3@k3s-node-1 
+[e2-small-x3-033342]   E2.join5.default                                     warm ok     wall=   63.97s shuffleR=     76.4MB spill=    0.0MB task p50/max=15590/25831ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-small-x3-033342]   E2.join5.default                                       r0 ok     wall=   52.57s shuffleR=     76.4MB spill=    0.0MB task p50/max=18907/21840ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-small-x3-033342]   E2.join5.default                                       r1 ok     wall=   48.21s shuffleR=     76.4MB spill=    0.0MB task p50/max=17701/24061ms joins=BroadcastHashJoin:2,SortMergeJoin:2
+[e2-small-x3-033342]   E2.inst_collab.default                               warm ok     wall=   17.28s shuffleR=     25.5MB spill=    0.0MB task p50/max=3532/6451ms joins=SortMergeJoin:1
+[e2-small-x3-033342]   E2.inst_collab.default                                 r0 ok     wall=   13.17s shuffleR=     25.5MB spill=    0.0MB task p50/max=5158/5803ms joins=SortMergeJoin:1
+[e2-small-x3-033342]   E2.inst_collab.default                                 r1 ok     wall=   11.96s shuffleR=     25.5MB spill=    0.0MB task p50/max=4589/5668ms joins=SortMergeJoin:1
+[e2-small-x3-033342]   E2.cite_flow.default                                 warm ok     wall=   41.14s shuffleR=    146.1MB spill=    0.0MB task p50/max=19432/21596ms joins=SortMergeJoin:2
+[e2-small-x3-033342]   E2.cite_flow.default                                   r0 ok     wall=   42.32s shuffleR=    146.1MB spill=    0.0MB task p50/max=16187/20150ms joins=SortMergeJoin:2
+[e2-small-x3-033342]   E2.cite_flow.default                                   r1 ok     wall=   41.54s shuffleR=    146.1MB spill=    0.0MB task p50/max=14726/17424ms joins=SortMergeJoin:2
+[2026-12-12 03:44:43] [e2-small-x3-033342] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e2-small-x3-033342.driver.log
+[2026-12-12 03:44:43] [e2-small-x3] tổng thời gian bước: 11 phút
+[2026-12-12 03:44:43] bước e2-small-x3: 11 phút
+[2026-12-12 03:44:43] ################ BƯỚC: e2-micro-x3 (PROFILE=lite) ################
+[2026-12-12 03:44:43] bước e2-micro-x3: 0 phút
+[2026-12-12 03:44:43] ################ BƯỚC: e2-large-x2 (PROFILE=lite) ################
+[2026-12-12 03:44:43] [e2-large-x2] E2 tier=large silver=silver executors=2 repeat=2 warmup=1 verify=1 workloads=inst_collab,cite_flow variants=all label=scale:exec=2
+[2026-12-12 03:44:47] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 03:44:49] [e2-large-x2-034447] đã submit: executors=2 job=jobs/bench.py run --experiments E2 --tier large --silver silver --repeat 2 --warmup 1 --label scale:exec=2 --workloads inst_collab,cite_flow --verify
+[2026-12-12 03:45:06] [e2-large-x2-034447] driver = openalex-bench-dab303a2685a94fa-driver
+[2026-12-12 03:45:56] [e2-large-x2-034447] executor Running: openalex-bench-large-daaf98a2685b24ce-exec-1@k3s-node-3 openalex-bench-large-daaf98a2685b24ce-exec-2@k3s-node-2 
+[e2-large-x2-034447]   E2.inst_collab.default                               warm ok     wall=   27.05s shuffleR=    221.3MB spill=    0.0MB task p50/max=10176/12435ms joins=SortMergeJoin:1
+[e2-large-x2-034447]   E2.inst_collab.default                                 r0 ok     wall=   21.03s shuffleR=    221.3MB spill=    0.0MB task p50/max=8322/9799ms joins=SortMergeJoin:1
+[e2-large-x2-034447]   E2.inst_collab.default                                 r1 ok     wall=   22.78s shuffleR=    221.3MB spill=    0.0MB task p50/max=8463/13753ms joins=SortMergeJoin:1
+[e2-large-x2-034447]   E2.cite_flow.default                                 warm ok     wall=  175.09s shuffleR=   1527.6MB spill=    0.0MB task p50/max=28638/52647ms joins=SortMergeJoin:2
+[e2-large-x2-034447]   E2.cite_flow.default                                   r0 ok     wall=  156.98s shuffleR=   1527.6MB spill=    0.0MB task p50/max=17388/55253ms joins=SortMergeJoin:2
+[e2-large-x2-034447]   E2.cite_flow.default                                   r1 ok     wall=  126.92s shuffleR=   1527.6MB spill=    0.0MB task p50/max=11415/22410ms joins=SortMergeJoin:2
+[2026-12-12 04:00:52] [e2-large-x2-034447] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e2-large-x2-034447.driver.log
+[2026-12-12 04:00:52] [e2-large-x2] tổng thời gian bước: 16 phút
+[2026-12-12 04:00:52] bước e2-large-x2: 16 phút
+[2026-12-12 04:00:52] ################ BƯỚC: e2-large-x1 (PROFILE=lite) ################
+[2026-12-12 04:00:52] [e2-large-x1] E2 tier=large silver=silver executors=1 repeat=2 warmup=1 verify=1 workloads=inst_collab,cite_flow variants=all label=scale:exec=1
+[2026-12-12 04:00:56] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 04:00:58] [e2-large-x1-040056] đã submit: executors=1 job=jobs/bench.py run --experiments E2 --tier large --silver silver --repeat 2 --warmup 1 --label scale:exec=1 --workloads inst_collab,cite_flow --verify
+[2026-12-12 04:01:15] [e2-large-x1-040056] driver = openalex-bench-5fc8b5a268695da2-driver
+[2026-12-12 04:01:58] [e2-large-x1-040056] executor Running: openalex-bench-large-3449cca26869ee05-exec-1@k3s-node-3 
+[e2-large-x1-040056]   E2.inst_collab.default                               warm ok     wall=   38.90s shuffleR=    221.2MB spill=    0.0MB task p50/max=7178/9389ms joins=SortMergeJoin:1
+[e2-large-x1-040056]   E2.inst_collab.default                                 r0 ok     wall=   34.48s shuffleR=    221.2MB spill=    0.0MB task p50/max=6815/17080ms joins=SortMergeJoin:1
+[e2-large-x1-040056]   E2.inst_collab.default                                 r1 ok     wall=   25.41s shuffleR=    221.2MB spill=    0.0MB task p50/max=4883/9970ms joins=SortMergeJoin:1
+[e2-large-x1-040056]   E2.cite_flow.default                                 warm ok     wall=  206.41s shuffleR=   1527.6MB spill=    0.0MB task p50/max=8439/21840ms joins=SortMergeJoin:2
+[e2-large-x1-040056]   E2.cite_flow.default                                   r0 ok     wall=  186.19s shuffleR=   1527.6MB spill=    0.0MB task p50/max=8619/11135ms joins=SortMergeJoin:2
+[e2-large-x1-040056]   E2.cite_flow.default                                   r1 ok     wall=  186.87s shuffleR=   1527.6MB spill=    0.0MB task p50/max=7847/26369ms joins=SortMergeJoin:2
+[2026-12-12 04:20:44] [e2-large-x1-040056] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e2-large-x1-040056.driver.log
+[2026-12-12 04:20:44] [e2-large-x1] tổng thời gian bước: 19 phút
+[2026-12-12 04:20:44] bước e2-large-x1: 19 phút
+[2026-12-12 04:20:44] ################ BƯỚC: drift-large-x3 (PROFILE=lite) ################
+[2026-12-12 04:20:44] [drift-large-x3] E2 tier=large silver=silver executors=3 repeat=1 warmup=1 verify=0 workloads=inst_collab,cite_flow variants=all label=scale:exec=3:drift
+[2026-12-12 04:20:49] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 04:20:50] [drift-large-x3-042049] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --tier large --silver silver --repeat 1 --warmup 1 --label scale:exec=3:drift --workloads inst_collab,cite_flow
+[2026-12-12 04:21:07] [drift-large-x3-042049] driver = openalex-bench-079521a2687b8cd0-driver
+[2026-12-12 04:21:57] [drift-large-x3-042049] executor Running: openalex-bench-large-3dacc5a2687c1deb-exec-1@k3s-node-3 openalex-bench-large-3dacc5a2687c1deb-exec-2@k3s-node-2 openalex-bench-large-3dacc5a2687c1deb-exec-3@k3s-node-1 
+[drift-large-x3-042049]   E2.inst_collab.default                               warm ok     wall=   56.34s shuffleR=    221.5MB spill=    0.0MB task p50/max=19923/28837ms joins=SortMergeJoin:1
+[drift-large-x3-042049]   E2.inst_collab.default                                 r0 ok     wall=   35.53s shuffleR=    221.5MB spill=    0.0MB task p50/max=14375/17283ms joins=SortMergeJoin:1
+[drift-large-x3-042049]   E2.cite_flow.default                                 warm ok     wall=  165.67s shuffleR=   1527.6MB spill=    0.0MB task p50/max=14390/46297ms joins=SortMergeJoin:2
+[drift-large-x3-042049]   E2.cite_flow.default                                   r0 ok     wall=  200.45s shuffleR=   1527.6MB spill=    0.0MB task p50/max=34032/44571ms joins=SortMergeJoin:2
+[2026-12-12 04:33:14] [drift-large-x3-042049] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/drift-large-x3-042049.driver.log
+[2026-12-12 04:33:14] [drift-large-x3] tổng thời gian bước: 12 phút
+[2026-12-12 04:33:14] bước drift-large-x3: 12 phút
+[2026-12-12 04:33:14] ################ BƯỚC: e5b (PROFILE=lite) ################
+[2026-12-12 04:33:18] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 04:33:20] [e5b-midshuffle-043318] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --workloads cite_flow --tier large --silver silver --repeat 1 --warmup 0 --verify --label E5b_midshuffle
+[2026-12-12 04:33:37] [e5b-midshuffle-043318] driver = openalex-bench-513006a26886ff03-driver
+[2026-12-12 04:34:27] [e5b-midshuffle-043318] executor Running: openalex-bench-large-86f882a268878c79-exec-1@k3s-node-3 openalex-bench-large-86f882a268878c79-exec-2@k3s-node-2 openalex-bench-large-86f882a268878c79-exec-3@k3s-node-1 
+[e5b-midshuffle-043318]   E2.cite_flow.default                                   r0 ok     wall=  234.20s shuffleR=   1651.5MB spill=    0.0MB task p50/max=27923/73737ms joins=SortMergeJoin:2
+[2026-12-12 04:44:41] [e5b-midshuffle-043318] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e5b-midshuffle-043318.driver.log
+[2026-12-12 04:34:55.006 UTC] driver_found {"driver": "openalex-bench-513006a26886ff03-driver", "app_id": "spark-6592e0075de84598b1f5ca099f0d2506", "executors": ["3", "2", "1"]}
+[2026-12-12 04:36:40.477 UTC] target_job_running {"stage_ids": [9]}
+[2026-12-12 04:38:48.201 UTC] killed {"stage_id": 13, "stage_attempt": 0, "stage_name": "save at <unknown>:0", "tasks_total": 13, "tasks_complete": 4, "tasks_active": 6, "shuffle_read_bytes_so_far": 477535235, "victim_executor": "3", "victim_running_tasks": 2, "victim_pod": "openalex-bench-large-86f882a268878c79-exec-3", "victim_node": "k3s-node-1", "executors_before": ["3", "2", "1"]}
+[2026-12-12 04:39:05.806 UTC] stage_has_failed_tasks {"stage_id": 13, "attempt": 0, "failed_tasks": 2, "status": "ACTIVE", "failure": "", "seconds_after_kill": 17.6}
+[2026-12-12 04:39:09.996 UTC] driver_marked_executor_lost {"executor": "3", "seconds_after_kill": 21.8, "executors": ["2", "1"]}
+[2026-12-12 04:39:21.941 UTC] stage_retry {"stage_id": 11, "attempt": 1, "status": "ACTIVE", "failure": "", "seconds_after_kill": 33.7}
+[2026-12-12 04:39:26.087 UTC] stage_retry {"stage_id": 12, "attempt": 1, "status": "COMPLETE", "failure": "", "seconds_after_kill": 37.9}
+[2026-12-12 04:39:34.466 UTC] replacement_executor_registered {"executor": "4", "seconds_after_kill": 46.3}
+[2026-12-12 04:39:48.718 UTC] stage_retry {"stage_id": 13, "attempt": 1, "status": "COMPLETE", "failure": "", "seconds_after_kill": 60.5}
+[2026-12-12 04:44:37.660 UTC] driver_finished {"driver_phase": "Succeeded", "seconds_after_kill": 349.5}
+[2026-12-12 04:44:37.661 UTC] xong: 3 stage attempt chạy lại; timeline -> /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e5b-midshuffle-043318.kill.json
+[2026-12-12 04:44:41] [e5b-midshuffle] CÓ stage retry sau khi kill -> đủ bằng chứng recompute theo lineage.
+[2026-12-12 04:44:41] bước e5b: 11 phút
+[2026-12-12 04:44:41] ################ BƯỚC: e4-c1c2 (PROFILE=lite) ################
+[2026-12-12 04:44:41] [e4-c1c2] E4 tier=large silver=silver executors=3 repeat=3 warmup=1 verify=1 workloads=all variants=C1_year_domain,C2_bucket32 label=rerun:E4:exec=3
+[2026-12-12 04:44:45] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 04:44:47] [e4-c1c2-044445] đã submit: executors=3 job=jobs/bench.py run --experiments E4 --tier large --silver silver --repeat 3 --warmup 1 --label rerun:E4:exec=3 --variants C1_year_domain,C2_bucket32 --verify
+[2026-12-12 04:45:04] [e4-c1c2-044445] driver = openalex-bench-d6a347a268917a21-driver
+[2026-12-12 04:45:18] [e4-c1c2-044445] executor Running: openalex-bench-large-ad7e7aa26891affb-exec-1@k3s-node-3 openalex-bench-large-ad7e7aa26891affb-exec-2@k3s-node-1 openalex-bench-large-ad7e7aa26891affb-exec-3@k3s-node-2 
+[e4-c1c2-044445]   E4.storage.A_unpartitioned.works                       r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.A_unpartitioned.wa                          r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.B_year.works                                r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.B_year.wa                                   r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.C1_year_domain.works                        r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.C1_year_domain.wa                           r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.C2_bucket32.works                           r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.storage.C2_bucket32.wa                              r0 ok     wall=    0.00s shuffleR=      0.0MB spill=    0.0MB task p50/max=0/0ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C1_year_domain                        warm ok     wall=    5.39s shuffleR=      0.0MB spill=    0.0MB task p50/max=3280/4641ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C1_year_domain                          r0 ok     wall=    4.84s shuffleR=      0.0MB spill=    0.0MB task p50/max=4186/4391ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C1_year_domain                          r1 ok     wall=    3.80s shuffleR=      0.0MB spill=    0.0MB task p50/max=1954/3334ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C1_year_domain                          r2 ok     wall=    4.14s shuffleR=      0.0MB spill=    0.0MB task p50/max=2187/3656ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C1_year_domain                 warm ok     wall=    4.70s shuffleR=      0.0MB spill=    0.0MB task p50/max=2336/3661ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C1_year_domain                   r0 ok     wall=    2.85s shuffleR=      0.0MB spill=    0.0MB task p50/max=1947/2392ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C1_year_domain                   r1 ok     wall=    3.51s shuffleR=      0.0MB spill=    0.0MB task p50/max=2244/3103ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C1_year_domain                   r2 ok     wall=    3.74s shuffleR=      0.0MB spill=    0.0MB task p50/max=2402/3078ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C1_year_domain                       warm ok     wall=   42.39s shuffleR=      0.0MB spill=    0.0MB task p50/max=20901/34414ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C1_year_domain                         r0 ok     wall=   38.80s shuffleR=      0.0MB spill=    0.0MB task p50/max=16484/27105ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C1_year_domain                         r1 ok     wall=   32.66s shuffleR=      0.0MB spill=    0.0MB task p50/max=14498/22193ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C1_year_domain                         r2 ok     wall=   31.84s shuffleR=      0.0MB spill=    0.0MB task p50/max=14339/22238ms joins=-
+[e4-c1c2-044445]   E4.join_authorships.C1_year_domain                   warm ok     wall=  100.67s shuffleR=     86.2MB spill=    0.0MB task p50/max=67809/80017ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.join_authorships.C1_year_domain                     r0 ok     wall=   97.06s shuffleR=     86.2MB spill=    0.0MB task p50/max=76500/82139ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.join_authorships.C1_year_domain                     r1 ok     wall=   99.41s shuffleR=     86.2MB spill=    0.0MB task p50/max=79783/83452ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.join_authorships.C1_year_domain                     r2 ok     wall=   88.57s shuffleR=     86.2MB spill=    0.0MB task p50/max=73276/75315ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.filter_year.C2_bucket32                           warm ok     wall=   33.56s shuffleR=      0.0MB spill=    0.0MB task p50/max=5867/9432ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C2_bucket32                             r0 ok     wall=   31.34s shuffleR=      0.0MB spill=    0.0MB task p50/max=5597/7325ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C2_bucket32                             r1 ok     wall=   34.97s shuffleR=      0.0MB spill=    0.0MB task p50/max=6254/9368ms joins=-
+[e4-c1c2-044445]   E4.filter_year.C2_bucket32                             r2 ok     wall=   30.35s shuffleR=      0.0MB spill=    0.0MB task p50/max=5198/8812ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C2_bucket32                    warm ok     wall=   38.65s shuffleR=      0.0MB spill=    0.0MB task p50/max=6727/8890ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C2_bucket32                      r0 ok     wall=   37.55s shuffleR=      0.0MB spill=    0.0MB task p50/max=6700/9359ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C2_bucket32                      r1 ok     wall=   36.44s shuffleR=      0.0MB spill=    0.0MB task p50/max=6541/8425ms joins=-
+[e4-c1c2-044445]   E4.filter_year_domain.C2_bucket32                      r2 ok     wall=   37.84s shuffleR=      0.0MB spill=    0.0MB task p50/max=6526/8536ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C2_bucket32                          warm ok     wall=    1.53s shuffleR=      0.0MB spill=    0.0MB task p50/max=1303/1303ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C2_bucket32                            r0 ok     wall=    1.43s shuffleR=      0.0MB spill=    0.0MB task p50/max=1275/1275ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C2_bucket32                            r1 ok     wall=    1.82s shuffleR=      0.0MB spill=    0.0MB task p50/max=1645/1645ms joins=-
+[e4-c1c2-044445]   E4.point_lookup.C2_bucket32                            r2 ok     wall=    2.10s shuffleR=      0.0MB spill=    0.0MB task p50/max=1914/1914ms joins=-
+[e4-c1c2-044445]   E4.join_authorships.C2_bucket32                      warm ok     wall=   94.82s shuffleR=      0.0MB spill=    0.0MB task p50/max=16903/25035ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.join_authorships.C2_bucket32                        r0 ok     wall=   90.19s shuffleR=      0.0MB spill=    0.0MB task p50/max=16014/26916ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.join_authorships.C2_bucket32                        r1 ok     wall=   88.53s shuffleR=      0.0MB spill=    0.0MB task p50/max=15572/23417ms joins=SortMergeJoin:1
+[e4-c1c2-044445]   E4.join_authorships.C2_bucket32                        r2 ok     wall=   95.42s shuffleR=      0.0MB spill=    0.0MB task p50/max=17280/25014ms joins=SortMergeJoin:1
+[2026-12-12 05:16:05] [e4-c1c2-044445] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e4-c1c2-044445.driver.log
+[2026-12-12 05:16:05] [e4-c1c2] tổng thời gian bước: 31 phút
+[2026-12-12 05:16:05] bước e4-c1c2: 31 phút
+[2026-12-12 05:16:05] ################ BƯỚC: e1a-more (PROFILE=lite) ################
+[2026-12-12 05:16:05] [e1a-more] E1a tier=large silver=silver executors=3 repeat=5 warmup=1 verify=1 workloads=all variants=all label=rerun:E1a:exec=3
+[2026-12-12 05:16:10] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 05:16:12] [e1a-more-051610] đã submit: executors=3 job=jobs/bench.py run --experiments E1a --tier large --silver silver --repeat 5 --warmup 1 --label rerun:E1a:exec=3 --verify
+[2026-12-12 05:16:28] [e1a-more-051610] driver = openalex-bench-80c37aa268ae3d70-driver
+[2026-12-12 05:17:25] [e1a-more-051610] executor Running: openalex-bench-large-7bb795a268aedc29-exec-1@k3s-node-3 openalex-bench-large-7bb795a268aedc29-exec-2@k3s-node-2 openalex-bench-large-7bb795a268aedc29-exec-3@k3s-node-1 
+[e1a-more-051610]   E1a.authorships_x_institutions.smj                   warm ok     wall=   47.82s shuffleR=     50.2MB spill=    0.0MB task p50/max=5898/14651ms joins=SortMergeJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.smj                     r0 ok     wall=   24.87s shuffleR=     50.2MB spill=    0.0MB task p50/max=5310/13142ms joins=SortMergeJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.smj                     r1 ok     wall=   27.60s shuffleR=     50.2MB spill=    0.0MB task p50/max=4625/17233ms joins=SortMergeJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.smj                     r2 ok     wall=   34.29s shuffleR=     50.2MB spill=    0.0MB task p50/max=5384/13312ms joins=SortMergeJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.smj                     r3 ok     wall=   24.00s shuffleR=     50.2MB spill=    0.0MB task p50/max=3518/13668ms joins=SortMergeJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.smj                     r4 ok     wall=   31.57s shuffleR=     50.2MB spill=    0.0MB task p50/max=4147/11503ms joins=SortMergeJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.shj                   warm ok     wall=   27.87s shuffleR=     50.2MB spill=    0.0MB task p50/max=5481/12222ms joins=ShuffledHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.shj                     r0 ok     wall=   22.06s shuffleR=     50.2MB spill=    0.0MB task p50/max=6432/9162ms joins=ShuffledHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.shj                     r1 ok     wall=   20.39s shuffleR=     50.2MB spill=    0.0MB task p50/max=4096/12546ms joins=ShuffledHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.shj                     r2 ok     wall=   18.63s shuffleR=     50.2MB spill=    0.0MB task p50/max=4129/7333ms joins=ShuffledHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.shj                     r3 ok     wall=   24.87s shuffleR=     50.2MB spill=    0.0MB task p50/max=5541/11164ms joins=ShuffledHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.shj                     r4 ok     wall=   19.15s shuffleR=     50.2MB spill=    0.0MB task p50/max=5414/9129ms joins=ShuffledHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.bhj                   warm ok     wall=   25.61s shuffleR=      0.4MB spill=    0.0MB task p50/max=4338/13179ms joins=BroadcastHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.bhj                     r0 ok     wall=   22.69s shuffleR=      0.4MB spill=    0.0MB task p50/max=5611/11433ms joins=BroadcastHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.bhj                     r1 ok     wall=   26.58s shuffleR=      0.4MB spill=    0.0MB task p50/max=8572/14138ms joins=BroadcastHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.bhj                     r2 ok     wall=   28.58s shuffleR=      0.4MB spill=    0.0MB task p50/max=7549/11726ms joins=BroadcastHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.bhj                     r3 ok     wall=   25.38s shuffleR=      0.4MB spill=    0.0MB task p50/max=6997/10822ms joins=BroadcastHashJoin:1
+[e1a-more-051610]   E1a.authorships_x_institutions.bhj                     r4 ok     wall=   23.42s shuffleR=      0.4MB spill=    0.0MB task p50/max=6879/14160ms joins=BroadcastHashJoin:1
+[2026-12-12 05:32:52] [e1a-more-051610] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e1a-more-051610.driver.log
+[2026-12-12 05:32:52] [e1a-more] tổng thời gian bước: 16 phút
+[2026-12-12 05:32:52] bước e1a-more: 16 phút
+[2026-12-12 05:32:52] ################ BƯỚC: export (PROFILE=lite) ################
+[2026-12-12 05:32:53] đang bật Trino (1+2) và Superset (1)...
+[2026-12-12 05:34:21] Trino trả lời OK
+Dec 12, 2026 5:34:27 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 5:34:58 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 05:35:17] đã xuất -> /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/bench_runs_scale.csv và bench_runs_all.csv
+
+=== A. DATA SCALE (E2, 3 executor, label scale:exec=3) ===
+workload     tier      n  median_s          min..max    input_rows       rows/s  shuffleMiB    exp_b
+join5        small     2     50.39        48.2..52.6       3036642        60265        72.9        -
+join5        medium    2     86.51        76.6..96.5      10733942       124075       250.2     0.43
+join5        large     2    212.61      188.3..236.9      25680474       120785       630.9     1.03
+inst_collab  small     2     12.56        12.0..13.2        571370        45475        24.3        -
+inst_collab  medium    2     20.40        19.0..21.8       1950325        95621        81.2     0.39
+inst_collab  large     2     33.15        29.6..36.7       5203798       156961       211.3     0.49
+cite_flow    small     2     41.93        41.5..42.3       5354373       127690       139.3        -
+cite_flow    medium    2    104.00      101.1..106.9      20039891       192699       520.4     0.69
+cite_flow    large     2    189.41      179.6..199.2      56212660       296786      1456.8     0.58
+
+=== B. SCALE-OUT (E2, tier large) — speedup S(n)=T(1)/T(n), efficiency E(n)=S(n)/n ===
+workload     exec   n  median_s          min..max   speedup     eff    task_time_s  shuffleMiB checksum_ok
+join5           3   2    212.61      188.3..236.9         -       -         1101.8       630.9         yes
+inst_collab     1   2     29.94        25.4..34.5      1.00    1.00           42.5       211.0         yes
+inst_collab     2   2     21.90        21.0..22.8      1.37    0.68           54.5       211.0         yes
+inst_collab     3   2     33.15        29.6..36.7      0.90    0.30          112.1       211.3         yes
+cite_flow       1   2    186.53      186.2..186.9      1.00    1.00          345.7      1456.8         yes
+cite_flow       2   2    141.95      126.9..157.0      1.31    0.66          501.9      1456.8         yes
+cite_flow       3   2    189.41      179.6..199.2      0.98    0.33          968.8      1456.8         yes
+
+=== C. DRIFT (3 executor cuối buổi vs đầu buổi, large) ===
+inst_collab  đầu    33.15s  cuối    35.53s  lệch    7.2%
+cite_flow    đầu   189.41s  cuối   200.45s  lệch    5.8%
+
+=== D. E5b (kill executor giữa shuffle, cite_flow large) ===
+wall=234.20s stage_retries=1 failed_tasks=4 executors_cuối=[3] checksum_khớp=True
+
+=== CẢNH BÁO (0) ===
+không có
+[2026-12-12 05:35:19] XONG export. Mở Superset: http://192.168.1.242:30888 (admin/admin), Spark History: http://192.168.1.242:31808
+[2026-12-12 05:35:19] bước export: 2 phút
+[2026-12-12 05:35:19] HẾT run_all sau 269 phút. Các bước đã xong: build-tiers drift-large-x3 e1a-more e2-large-x1 e2-large-x2 e2-large-x3 e2-medium-x3 e2-small-x3 e4-c1c2 e5b-midshuffle etl-medium etl-small export preflight smoke 

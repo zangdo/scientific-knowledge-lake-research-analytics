@@ -1,0 +1,1354 @@
+26/12/12 04:33:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 04:33:57 INFO SparkContext: Running Spark version 3.5.6
+26/12/12 04:33:57 INFO SparkContext: OS info Linux, 6.8.0-139-generic, amd64
+26/12/12 04:33:57 INFO SparkContext: Java version 11.0.27
+26/12/12 04:33:57 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/12 04:33:57 INFO ResourceUtils: ==============================================================
+26/12/12 04:33:57 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 04:33:57 INFO ResourceUtils: ==============================================================
+26/12/12 04:33:57 INFO SparkContext: Submitted application: openalex-bench-large
+26/12/12 04:33:57 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1536, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 4096, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 04:33:57 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/12 04:33:57 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 04:33:58 INFO SecurityManager: Changing view acls to: spark
+26/12/12 04:33:58 INFO SecurityManager: Changing modify acls to: spark
+26/12/12 04:33:58 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 04:33:58 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 04:33:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/12 04:34:00 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/12 04:34:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 04:34:00 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 04:34:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 04:34:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 04:34:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 04:34:01 INFO DiskBlockManager: Created local directory at /tmp/spark-scratch/blockmgr-aaa777b9-35aa-450f-9a89-e321e6c2279e
+26/12/12 04:34:01 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/12 04:34:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 04:34:02 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 04:34:02 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 04:34:03 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/12 04:34:14 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/12 04:34:14 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/12 04:34:15 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/12 04:34:16 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/12 04:34:17 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/12 04:34:17 INFO NettyBlockTransferService: Server created on openalex-bench-513006a26886ff03-driver-svc.lake.svc 10.42.1.53:7079
+26/12/12 04:34:17 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 04:34:17 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/12 04:34:17 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, openalex-bench-513006a26886ff03-driver-svc.lake.svc, 7079, None)
+26/12/12 04:34:17 INFO BlockManagerMasterEndpoint: Registering block manager openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 with 1048.8 MiB RAM, BlockManagerId(driver, openalex-bench-513006a26886ff03-driver-svc.lake.svc, 7079, None)
+26/12/12 04:34:17 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, openalex-bench-513006a26886ff03-driver-svc.lake.svc, 7079, None)
+26/12/12 04:34:17 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, openalex-bench-513006a26886ff03-driver-svc.lake.svc, 7079, None)
+26/12/12 04:34:20 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/12 04:34:20 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/12 04:34:20 INFO MetricsSystemImpl: s3a-file-system metrics system started
+26/12/12 04:34:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.42.0.108:37338
+26/12/12 04:34:27 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.42.2.55:52192
+26/12/12 04:34:28 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.55:52204) with ID 2,  ResourceProfileId 0
+26/12/12 04:34:28 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.0.108:37350) with ID 1,  ResourceProfileId 0
+26/12/12 04:34:28 INFO BlockManagerMasterEndpoint: Registering block manager 10.42.2.55:34903 with 2.2 GiB RAM, BlockManagerId(2, 10.42.2.55, 34903, None)
+26/12/12 04:34:29 INFO BlockManagerMasterEndpoint: Registering block manager 10.42.0.108:33223 with 2.2 GiB RAM, BlockManagerId(1, 10.42.0.108, 33223, None)
+26/12/12 04:34:32 INFO SingleEventLogFileWriter: Logging events to s3a://spark-logs/events/spark-6592e0075de84598b1f5ca099f0d2506.inprogress
+26/12/12 04:34:33 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to events/spark-6592e0075de84598b1f5ca099f0d2506.inprogress. This is unsupported
+26/12/12 04:34:43 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after waiting maxRegisteredResourcesWaitingTime: 30000000000(ns)
+26/12/12 04:34:43 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.42.1.54:52942
+26/12/12 04:34:46 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/12 04:34:46 INFO SharedState: Warehouse path is 'file:/opt/app/spark-warehouse'.
+26/12/12 04:34:47 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.1.54:52954) with ID 3,  ResourceProfileId 0
+26/12/12 04:34:48 INFO BlockManagerMasterEndpoint: Registering block manager 10.42.1.54:40605 with 2.2 GiB RAM, BlockManagerId(3, 10.42.1.54, 40605, None)
+26/12/12 04:34:55 INFO AuthManagers: Loading AuthManager implementation: org.apache.iceberg.rest.auth.NoopAuthManager
+26/12/12 04:34:58 INFO CatalogUtil: Loading custom FileIO implementation: org.apache.iceberg.aws.s3.S3FileIO
+26/12/12 04:35:04 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/12 04:35:08 INFO SparkScanBuilder: Skipping aggregate pushdown: group by aggregation push down is not supported
+26/12/12 04:35:08 INFO V2ScanRelationPushDown: 
+Output: publication_year#4
+         
+26/12/12 04:35:08 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:35:15 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:35:16 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[4], projectedFieldNames=[publication_year], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT7.389280405S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:35:16 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:35:17 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 32.0 KiB, free 1048.8 MiB)
+26/12/12 04:35:17 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.8 MiB)
+26/12/12 04:35:17 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:35:17 INFO SparkContext: Created broadcast 0 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225
+26/12/12 04:35:18 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 32.0 KiB, free 1048.7 MiB)
+26/12/12 04:35:18 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.7 MiB)
+26/12/12 04:35:18 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:35:18 INFO SparkContext: Created broadcast 1 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225
+26/12/12 04:35:20 INFO CodeGenerator: Code generated in 1463.972204 ms
+26/12/12 04:35:21 INFO DAGScheduler: Registering RDD 3 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) as input to shuffle 0
+26/12/12 04:35:21 INFO DAGScheduler: Got map stage job 0 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) with 11 output partitions
+26/12/12 04:35:21 INFO DAGScheduler: Final stage: ShuffleMapStage 0 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225)
+26/12/12 04:35:21 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:35:21 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:35:21 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[3] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225), which has no missing parents
+26/12/12 04:35:22 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 38.2 KiB, free 1048.7 MiB)
+26/12/12 04:35:22 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 17.0 KiB, free 1048.7 MiB)
+26/12/12 04:35:22 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 17.0 KiB, free: 1048.8 MiB)
+26/12/12 04:35:22 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:35:22 INFO DAGScheduler: Submitting 11 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[3] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+26/12/12 04:35:22 INFO TaskSchedulerImpl: Adding task set 0.0 with 11 tasks resource profile 0
+26/12/12 04:35:23 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (10.42.2.55, executor 2, partition 0, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:23 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (10.42.1.54, executor 3, partition 1, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:23 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (10.42.0.108, executor 1, partition 2, PROCESS_LOCAL, 16982 bytes) 
+26/12/12 04:35:23 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (10.42.2.55, executor 2, partition 3, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:23 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (10.42.1.54, executor 3, partition 4, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:23 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (10.42.0.108, executor 1, partition 5, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:25 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 10.42.2.55:34903 (size: 17.0 KiB, free: 2.2 GiB)
+26/12/12 04:35:25 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 10.42.0.108:33223 (size: 17.0 KiB, free: 2.2 GiB)
+26/12/12 04:35:28 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 10.42.2.55:34903 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:35:28 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 10.42.1.54:40605 (size: 17.0 KiB, free: 2.2 GiB)
+26/12/12 04:35:28 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 10.42.0.108:33223 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:35:34 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (10.42.2.55, executor 2, partition 6, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:34 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (10.42.2.55, executor 2, partition 7, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:34 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (10.42.0.108, executor 1, partition 8, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:34 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 11823 ms on 10.42.2.55 (executor 2) (1/11)
+26/12/12 04:35:34 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 10915 ms on 10.42.2.55 (executor 2) (2/11)
+26/12/12 04:35:34 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 10968 ms on 10.42.0.108 (executor 1) (3/11)
+26/12/12 04:35:34 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (10.42.0.108, executor 1, partition 9, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:35 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 11283 ms on 10.42.0.108 (executor 1) (4/11)
+26/12/12 04:35:36 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (10.42.0.108, executor 1, partition 10, PROCESS_LOCAL, 16991 bytes) 
+26/12/12 04:35:36 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 1812 ms on 10.42.0.108 (executor 1) (5/11)
+26/12/12 04:35:36 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 2290 ms on 10.42.2.55 (executor 2) (6/11)
+26/12/12 04:35:37 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 2713 ms on 10.42.2.55 (executor 2) (7/11)
+26/12/12 04:35:38 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 3084 ms on 10.42.0.108 (executor 1) (8/11)
+26/12/12 04:35:38 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 2719 ms on 10.42.0.108 (executor 1) (9/11)
+26/12/12 04:35:42 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 10.42.1.54:40605 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:35:59 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 35698 ms on 10.42.1.54 (executor 3) (10/11)
+26/12/12 04:35:59 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 35702 ms on 10.42.1.54 (executor 3) (11/11)
+26/12/12 04:35:59 INFO DAGScheduler: ShuffleMapStage 0 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) finished in 37.575 s
+26/12/12 04:35:59 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/12 04:35:59 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:35:59 INFO DAGScheduler: running: Set()
+26/12/12 04:35:59 INFO DAGScheduler: waiting: Set()
+26/12/12 04:35:59 INFO DAGScheduler: failed: Set()
+26/12/12 04:35:59 INFO ShufflePartitionsUtil: For shuffle(0), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/12 04:36:00 INFO CodeGenerator: Code generated in 148.486326 ms
+26/12/12 04:36:00 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/12 04:36:00 INFO CodeGenerator: Code generated in 140.507162 ms
+26/12/12 04:36:01 INFO SparkContext: Starting job: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225
+26/12/12 04:36:01 INFO DAGScheduler: Got job 1 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) with 1 output partitions
+26/12/12 04:36:01 INFO DAGScheduler: Final stage: ResultStage 2 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225)
+26/12/12 04:36:01 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 1)
+26/12/12 04:36:01 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:01 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[7] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225), which has no missing parents
+26/12/12 04:36:01 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 39.6 KiB, free 1048.6 MiB)
+26/12/12 04:36:01 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 18.2 KiB, free 1048.6 MiB)
+26/12/12 04:36:01 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 18.2 KiB, free: 1048.8 MiB)
+26/12/12 04:36:01 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:01 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[7] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:36:01 INFO TaskSchedulerImpl: Adding task set 2.0 with 1 tasks resource profile 0
+26/12/12 04:36:01 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 11) (10.42.1.54, executor 3, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/12 04:36:02 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 10.42.1.54:40605 (size: 18.2 KiB, free: 2.2 GiB)
+26/12/12 04:36:02 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 10.42.1.54:52954
+26/12/12 04:36:03 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 11) in 2163 ms on 10.42.1.54 (executor 3) (1/1)
+26/12/12 04:36:03 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/12 04:36:03 INFO DAGScheduler: ResultStage 2 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225) finished in 2.369 s
+26/12/12 04:36:03 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 04:36:03 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+26/12/12 04:36:03 INFO DAGScheduler: Job 1 finished: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:225, took 2.593921 s
+26/12/12 04:36:04 INFO CodeGenerator: Code generated in 80.544623 ms
+26/12/12 04:36:05 INFO V2ScanRelationPushDown: 
+Pushing operators to lake.silver.works
+Pushed Filters: primary_domain_id IS NOT NULL
+Post-Scan Filters: isnotnull(primary_domain_id#60)
+         
+26/12/12 04:36:05 INFO V2ScanRelationPushDown: 
+Output: primary_domain_id#60
+         
+26/12/12 04:36:06 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter primary_domain_id IS NOT NULL
+26/12/12 04:36:06 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:36:06 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=not_null(ref(name="primary_domain_id")), schemaId=0, projectedFieldIds=[23], projectedFieldNames=[primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.309034005S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:06 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:36:06 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 32.0 KiB, free 1048.6 MiB)
+26/12/12 04:36:06 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.6 MiB)
+26/12/12 04:36:06 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:36:06 INFO SparkContext: Created broadcast 4 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228
+26/12/12 04:36:06 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 32.0 KiB, free 1048.6 MiB)
+26/12/12 04:36:06 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.5 MiB)
+26/12/12 04:36:06 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:06 INFO SparkContext: Created broadcast 5 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228
+26/12/12 04:36:07 INFO BlockManagerInfo: Removed broadcast_3_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 18.2 KiB, free: 1048.8 MiB)
+26/12/12 04:36:07 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 10.42.1.54:40605 in memory (size: 18.2 KiB, free: 2.2 GiB)
+26/12/12 04:36:07 INFO CodeGenerator: Code generated in 307.627539 ms
+26/12/12 04:36:07 INFO DAGScheduler: Registering RDD 11 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) as input to shuffle 1
+26/12/12 04:36:07 INFO DAGScheduler: Got map stage job 2 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) with 11 output partitions
+26/12/12 04:36:07 INFO DAGScheduler: Final stage: ShuffleMapStage 3 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228)
+26/12/12 04:36:07 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:36:08 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:08 INFO DAGScheduler: Submitting ShuffleMapStage 3 (MapPartitionsRDD[11] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228), which has no missing parents
+26/12/12 04:36:08 INFO BlockManagerInfo: Removed broadcast_2_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 17.0 KiB, free: 1048.8 MiB)
+26/12/12 04:36:08 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 10.42.0.108:33223 in memory (size: 17.0 KiB, free: 2.2 GiB)
+26/12/12 04:36:08 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 10.42.2.55:34903 in memory (size: 17.0 KiB, free: 2.2 GiB)
+26/12/12 04:36:08 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 39.8 KiB, free 1048.6 MiB)
+26/12/12 04:36:08 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 17.7 KiB, free 1048.6 MiB)
+26/12/12 04:36:08 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 10.42.1.54:40605 in memory (size: 17.0 KiB, free: 2.2 GiB)
+26/12/12 04:36:08 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 17.7 KiB, free: 1048.8 MiB)
+26/12/12 04:36:08 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:08 INFO DAGScheduler: Submitting 11 missing tasks from ShuffleMapStage 3 (MapPartitionsRDD[11] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+26/12/12 04:36:08 INFO TaskSchedulerImpl: Adding task set 3.0 with 11 tasks resource profile 0
+26/12/12 04:36:08 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 12) (10.42.0.108, executor 1, partition 0, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:08 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 13) (10.42.1.54, executor 3, partition 1, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:08 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 14) (10.42.2.55, executor 2, partition 2, PROCESS_LOCAL, 17262 bytes) 
+26/12/12 04:36:08 INFO TaskSetManager: Starting task 3.0 in stage 3.0 (TID 15) (10.42.0.108, executor 1, partition 3, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:08 INFO TaskSetManager: Starting task 4.0 in stage 3.0 (TID 16) (10.42.1.54, executor 3, partition 4, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:08 INFO TaskSetManager: Starting task 5.0 in stage 3.0 (TID 17) (10.42.2.55, executor 2, partition 5, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:08 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 10.42.1.54:40605 (size: 17.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:09 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 10.42.2.55:34903 (size: 17.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:09 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 10.42.0.108:33223 (size: 17.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:09 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 10.42.2.55:34903 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:36:09 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 10.42.0.108:33223 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:36:10 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 10.42.1.54:40605 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:36:12 INFO TaskSetManager: Starting task 6.0 in stage 3.0 (TID 18) (10.42.2.55, executor 2, partition 6, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:12 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 14) in 4157 ms on 10.42.2.55 (executor 2) (1/11)
+26/12/12 04:36:12 INFO TaskSetManager: Starting task 7.0 in stage 3.0 (TID 19) (10.42.2.55, executor 2, partition 7, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:12 INFO TaskSetManager: Finished task 5.0 in stage 3.0 (TID 17) in 4171 ms on 10.42.2.55 (executor 2) (2/11)
+26/12/12 04:36:13 INFO TaskSetManager: Starting task 8.0 in stage 3.0 (TID 20) (10.42.0.108, executor 1, partition 8, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:13 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 15) in 4690 ms on 10.42.0.108 (executor 1) (3/11)
+26/12/12 04:36:13 INFO TaskSetManager: Starting task 9.0 in stage 3.0 (TID 21) (10.42.0.108, executor 1, partition 9, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:13 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 12) in 5315 ms on 10.42.0.108 (executor 1) (4/11)
+26/12/12 04:36:14 INFO TaskSetManager: Starting task 10.0 in stage 3.0 (TID 22) (10.42.2.55, executor 2, partition 10, PROCESS_LOCAL, 17271 bytes) 
+26/12/12 04:36:14 INFO TaskSetManager: Finished task 6.0 in stage 3.0 (TID 18) in 1890 ms on 10.42.2.55 (executor 2) (5/11)
+26/12/12 04:36:14 INFO TaskSetManager: Finished task 7.0 in stage 3.0 (TID 19) in 1843 ms on 10.42.2.55 (executor 2) (6/11)
+26/12/12 04:36:14 INFO TaskSetManager: Finished task 9.0 in stage 3.0 (TID 21) in 1348 ms on 10.42.0.108 (executor 1) (7/11)
+26/12/12 04:36:15 INFO TaskSetManager: Finished task 8.0 in stage 3.0 (TID 20) in 2196 ms on 10.42.0.108 (executor 1) (8/11)
+26/12/12 04:36:15 INFO TaskSetManager: Finished task 10.0 in stage 3.0 (TID 22) in 1397 ms on 10.42.2.55 (executor 2) (9/11)
+26/12/12 04:36:16 INFO TaskSetManager: Finished task 4.0 in stage 3.0 (TID 16) in 8195 ms on 10.42.1.54 (executor 3) (10/11)
+26/12/12 04:36:17 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 13) in 8872 ms on 10.42.1.54 (executor 3) (11/11)
+26/12/12 04:36:17 INFO TaskSchedulerImpl: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/12/12 04:36:17 INFO DAGScheduler: ShuffleMapStage 3 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) finished in 9.185 s
+26/12/12 04:36:17 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:36:17 INFO DAGScheduler: running: Set()
+26/12/12 04:36:17 INFO DAGScheduler: waiting: Set()
+26/12/12 04:36:17 INFO DAGScheduler: failed: Set()
+26/12/12 04:36:17 INFO ShufflePartitionsUtil: For shuffle(1), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/12 04:36:17 INFO CodeGenerator: Code generated in 82.356563 ms
+26/12/12 04:36:18 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/12 04:36:18 INFO CodeGenerator: Code generated in 67.198495 ms
+26/12/12 04:36:18 INFO SparkContext: Starting job: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228
+26/12/12 04:36:18 INFO DAGScheduler: Got job 3 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) with 1 output partitions
+26/12/12 04:36:18 INFO DAGScheduler: Final stage: ResultStage 5 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228)
+26/12/12 04:36:18 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 4)
+26/12/12 04:36:18 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:18 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[15] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228), which has no missing parents
+26/12/12 04:36:18 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 40.7 KiB, free 1048.6 MiB)
+26/12/12 04:36:18 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 18.6 KiB, free 1048.5 MiB)
+26/12/12 04:36:18 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 18.6 KiB, free: 1048.7 MiB)
+26/12/12 04:36:18 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:18 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 5 (MapPartitionsRDD[15] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:36:18 INFO TaskSchedulerImpl: Adding task set 5.0 with 1 tasks resource profile 0
+26/12/12 04:36:18 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 23) (10.42.2.55, executor 2, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/12 04:36:19 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 10.42.2.55:34903 (size: 18.6 KiB, free: 2.2 GiB)
+26/12/12 04:36:19 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 10.42.2.55:52204
+26/12/12 04:36:21 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 23) in 2116 ms on 10.42.2.55 (executor 2) (1/1)
+26/12/12 04:36:21 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/12/12 04:36:21 INFO DAGScheduler: ResultStage 5 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228) finished in 2.194 s
+26/12/12 04:36:21 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 04:36:21 INFO TaskSchedulerImpl: Killing all running tasks in stage 5: Stage finished
+26/12/12 04:36:21 INFO DAGScheduler: Job 3 finished: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:228, took 2.268472 s
+26/12/12 04:36:21 INFO CodeGenerator: Code generated in 88.667999 ms
+26/12/12 04:36:21 INFO SparkScanBuilder: Evaluating completely on Iceberg side: publication_year = 2025
+26/12/12 04:36:21 INFO V2ScanRelationPushDown: 
+Pushing operators to lake.silver.works
+Pushed Filters: publication_year = 2025
+Post-Scan Filters: 
+         
+26/12/12 04:36:21 INFO SparkScanBuilder: Skipping aggregate pushdown: Cannot produce min or max from truncated values for column work_id
+26/12/12 04:36:21 INFO V2ScanRelationPushDown: 
+Output: work_id#75, publication_year#78
+         
+26/12/12 04:36:21 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter publication_year = (4-digit-int)
+26/12/12 04:36:21 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:36:22 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=ref(name="publication_year") == "(4-digit-int)", schemaId=0, projectedFieldIds=[1, 4], projectedFieldNames=[work_id, publication_year], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT1.148518584S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=1}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=43399354}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=10}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:22 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.silver.works
+26/12/12 04:36:23 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 32.0 KiB, free 1048.5 MiB)
+26/12/12 04:36:23 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.5 MiB)
+26/12/12 04:36:23 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:23 INFO SparkContext: Created broadcast 8 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230
+26/12/12 04:36:23 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 32.0 KiB, free 1048.5 MiB)
+26/12/12 04:36:23 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.5 MiB)
+26/12/12 04:36:23 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:23 INFO SparkContext: Created broadcast 9 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230
+26/12/12 04:36:23 INFO CodeGenerator: Code generated in 50.869868 ms
+26/12/12 04:36:23 INFO DAGScheduler: Registering RDD 20 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) as input to shuffle 2
+26/12/12 04:36:23 INFO DAGScheduler: Got map stage job 4 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) with 1 output partitions
+26/12/12 04:36:23 INFO DAGScheduler: Final stage: ShuffleMapStage 6 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230)
+26/12/12 04:36:23 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:36:23 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:23 INFO DAGScheduler: Submitting ShuffleMapStage 6 (MapPartitionsRDD[20] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230), which has no missing parents
+26/12/12 04:36:24 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 28.0 KiB, free 1048.4 MiB)
+26/12/12 04:36:24 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 12.2 KiB, free 1048.4 MiB)
+26/12/12 04:36:24 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 12.2 KiB, free: 1048.7 MiB)
+26/12/12 04:36:24 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:24 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 6 (MapPartitionsRDD[20] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:36:24 INFO TaskSchedulerImpl: Adding task set 6.0 with 1 tasks resource profile 0
+26/12/12 04:36:24 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 24) (10.42.2.55, executor 2, partition 0, PROCESS_LOCAL, 17615 bytes) 
+26/12/12 04:36:24 INFO BlockManagerInfo: Removed broadcast_7_piece0 on 10.42.2.55:34903 in memory (size: 18.6 KiB, free: 2.2 GiB)
+26/12/12 04:36:24 INFO BlockManagerInfo: Removed broadcast_7_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 18.6 KiB, free: 1048.7 MiB)
+26/12/12 04:36:25 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 10.42.1.54:40605 in memory (size: 17.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:25 INFO BlockManagerInfo: Removed broadcast_6_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 17.7 KiB, free: 1048.8 MiB)
+26/12/12 04:36:25 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 10.42.2.55:34903 in memory (size: 17.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:25 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 10.42.0.108:33223 in memory (size: 17.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:25 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on 10.42.2.55:34903 (size: 12.2 KiB, free: 2.2 GiB)
+26/12/12 04:36:25 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 10.42.2.55:34903 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:36:27 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 24) in 2405 ms on 10.42.2.55 (executor 2) (1/1)
+26/12/12 04:36:27 INFO TaskSchedulerImpl: Removed TaskSet 6.0, whose tasks have all completed, from pool 
+26/12/12 04:36:27 INFO DAGScheduler: ShuffleMapStage 6 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) finished in 3.509 s
+26/12/12 04:36:27 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:36:27 INFO DAGScheduler: running: Set()
+26/12/12 04:36:27 INFO DAGScheduler: waiting: Set()
+26/12/12 04:36:27 INFO DAGScheduler: failed: Set()
+26/12/12 04:36:28 INFO SparkContext: Starting job: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230
+26/12/12 04:36:28 INFO DAGScheduler: Got job 5 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) with 1 output partitions
+26/12/12 04:36:28 INFO DAGScheduler: Final stage: ResultStage 8 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230)
+26/12/12 04:36:28 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 7)
+26/12/12 04:36:28 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:28 INFO DAGScheduler: Submitting ResultStage 8 (MapPartitionsRDD[23] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230), which has no missing parents
+26/12/12 04:36:28 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 27.9 KiB, free 1048.5 MiB)
+26/12/12 04:36:28 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 12.7 KiB, free 1048.5 MiB)
+26/12/12 04:36:28 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 12.7 KiB, free: 1048.7 MiB)
+26/12/12 04:36:28 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:28 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 8 (MapPartitionsRDD[23] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:36:28 INFO TaskSchedulerImpl: Adding task set 8.0 with 1 tasks resource profile 0
+26/12/12 04:36:29 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 25) (10.42.2.55, executor 2, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/12 04:36:29 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on 10.42.2.55:34903 (size: 12.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:29 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 10.42.2.55:52204
+26/12/12 04:36:30 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 25) in 1234 ms on 10.42.2.55 (executor 2) (1/1)
+26/12/12 04:36:30 INFO TaskSchedulerImpl: Removed TaskSet 8.0, whose tasks have all completed, from pool 
+26/12/12 04:36:30 INFO DAGScheduler: ResultStage 8 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230) finished in 1.416 s
+26/12/12 04:36:30 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 04:36:30 INFO TaskSchedulerImpl: Killing all running tasks in stage 8: Stage finished
+26/12/12 04:36:30 INFO DAGScheduler: Job 5 finished: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:230, took 1.629104 s
+batch large-20261212T043453Z-bf45: 1 cases x (0 warmup + 1 runs); params={'silver': 'lake.silver', 'exp': 'lake.exp', 'salt': 16, 'seed': 42, 'skew_threshold': '64MB', 'hot_min_inst_pairs': 50, 'hot_min_author_pairs': 100, 'year': 2025, 'domain': '3', 'work_id': 'W1033512889'}
+26/12/12 04:36:31 INFO V2ScanRelationPushDown: 
+Output: citing_work_id#121, cited_work_id#122
+         
+26/12/12 04:36:31 INFO V2ScanRelationPushDown: 
+Output: work_id#124, primary_domain_id#146
+         
+26/12/12 04:36:31 INFO V2ScanRelationPushDown: 
+Output: work_id#149, primary_domain_id#171
+         
+26/12/12 04:36:31 INFO SnapshotScan: Scanning table lake.silver.work_citations snapshot 6196154819577696742 created at 2026-12-10T17:09:22.341+00:00 with filter true
+26/12/12 04:36:31 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.work_citations
+26/12/12 04:36:32 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.work_citations, snapshotId=6196154819577696742, filter=true, schemaId=0, projectedFieldIds=[1, 2], projectedFieldNames=[citing_work_id, cited_work_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.698384727S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=312460816}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:32 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.work_citations
+26/12/12 04:36:32 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:36:32 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:36:33 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[1, 23], projectedFieldNames=[work_id, primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.75362022S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:33 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:36:33 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:36:33 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:36:33 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[1, 23], projectedFieldNames=[work_id, primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.29558564S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:33 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:36:34 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 32.0 KiB, free 1048.5 MiB)
+26/12/12 04:36:34 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 1048.5 MiB)
+26/12/12 04:36:34 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 3.8 KiB, free: 1048.7 MiB)
+26/12/12 04:36:34 INFO SparkContext: Created broadcast 12 from broadcast at SparkBatch.java:85
+26/12/12 04:36:34 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 32.0 KiB, free 1048.4 MiB)
+26/12/12 04:36:34 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.4 MiB)
+26/12/12 04:36:34 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:34 INFO SparkContext: Created broadcast 13 from broadcast at SparkBatch.java:85
+26/12/12 04:36:34 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 32.0 KiB, free 1048.4 MiB)
+26/12/12 04:36:34 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.4 MiB)
+26/12/12 04:36:34 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:34 INFO BlockManagerInfo: Removed broadcast_10_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 12.2 KiB, free: 1048.7 MiB)
+26/12/12 04:36:34 INFO SparkContext: Created broadcast 14 from broadcast at SparkBatch.java:85
+26/12/12 04:36:34 INFO BlockManagerInfo: Removed broadcast_10_piece0 on 10.42.2.55:34903 in memory (size: 12.2 KiB, free: 2.2 GiB)
+26/12/12 04:36:35 INFO BlockManagerInfo: Removed broadcast_11_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 12.7 KiB, free: 1048.8 MiB)
+26/12/12 04:36:35 INFO BlockManagerInfo: Removed broadcast_11_piece0 on 10.42.2.55:34903 in memory (size: 12.7 KiB, free: 2.2 GiB)
+26/12/12 04:36:36 INFO V2ScanRelationPushDown: 
+Output: citing_work_id#201, cited_work_id#202
+         
+26/12/12 04:36:36 INFO V2ScanRelationPushDown: 
+Output: work_id#204, primary_domain_id#226
+         
+26/12/12 04:36:36 INFO V2ScanRelationPushDown: 
+Output: work_id#229, primary_domain_id#251
+         
+26/12/12 04:36:36 INFO SnapshotScan: Scanning table lake.silver.work_citations snapshot 6196154819577696742 created at 2026-12-10T17:09:22.341+00:00 with filter true
+26/12/12 04:36:36 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.work_citations
+26/12/12 04:36:36 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.work_citations, snapshotId=6196154819577696742, filter=true, schemaId=0, projectedFieldIds=[1, 2], projectedFieldNames=[citing_work_id, cited_work_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.181078492S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=312460816}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:37 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.work_citations
+26/12/12 04:36:37 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:36:37 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:36:37 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[1, 23], projectedFieldNames=[work_id, primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.192296857S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:37 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:36:37 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:36:37 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:36:37 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[1, 23], projectedFieldNames=[work_id, primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.099699367S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:36:37 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:36:37 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 32.0 KiB, free 1048.4 MiB)
+26/12/12 04:36:37 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 1048.4 MiB)
+26/12/12 04:36:37 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 3.8 KiB, free: 1048.8 MiB)
+26/12/12 04:36:37 INFO SparkContext: Created broadcast 15 from broadcast at SparkBatch.java:85
+26/12/12 04:36:37 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 32.0 KiB, free 1048.4 MiB)
+26/12/12 04:36:37 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.4 MiB)
+26/12/12 04:36:37 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:36:37 INFO SparkContext: Created broadcast 16 from broadcast at SparkBatch.java:85
+26/12/12 04:36:37 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 32.0 KiB, free 1048.4 MiB)
+26/12/12 04:36:37 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.4 MiB)
+26/12/12 04:36:38 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:38 INFO SparkContext: Created broadcast 17 from broadcast at SparkBatch.java:85
+26/12/12 04:36:38 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 32.0 KiB, free 1048.3 MiB)
+26/12/12 04:36:38 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 1048.3 MiB)
+26/12/12 04:36:38 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 3.8 KiB, free: 1048.7 MiB)
+26/12/12 04:36:38 INFO SparkContext: Created broadcast 18 from broadcast at SparkBatch.java:85
+26/12/12 04:36:38 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 32.0 KiB, free 1048.3 MiB)
+26/12/12 04:36:38 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.3 MiB)
+26/12/12 04:36:38 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:38 INFO SparkContext: Created broadcast 19 from broadcast at SparkBatch.java:85
+26/12/12 04:36:38 INFO BlockManagerInfo: Removed broadcast_14_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:38 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 32.0 KiB, free 1048.3 MiB)
+26/12/12 04:36:38 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.3 MiB)
+26/12/12 04:36:38 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:38 INFO SparkContext: Created broadcast 20 from broadcast at SparkBatch.java:85
+26/12/12 04:36:39 INFO BlockManagerInfo: Removed broadcast_12_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 3.8 KiB, free: 1048.7 MiB)
+26/12/12 04:36:39 INFO CodeGenerator: Code generated in 71.74843 ms
+26/12/12 04:36:39 INFO DAGScheduler: Registering RDD 27 (save at <unknown>:0) as input to shuffle 3
+26/12/12 04:36:39 INFO CodeGenerator: Code generated in 35.759582 ms
+26/12/12 04:36:39 INFO DAGScheduler: Got map stage job 6 (save at <unknown>:0) with 11 output partitions
+26/12/12 04:36:39 INFO DAGScheduler: Final stage: ShuffleMapStage 9 (save at <unknown>:0)
+26/12/12 04:36:39 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:36:39 INFO BlockManagerInfo: Removed broadcast_13_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:39 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:39 INFO DAGScheduler: Submitting ShuffleMapStage 9 (MapPartitionsRDD[27] at save at <unknown>:0), which has no missing parents
+26/12/12 04:36:40 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 16.9 KiB, free 1048.4 MiB)
+26/12/12 04:36:40 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 7.3 KiB, free 1048.3 MiB)
+26/12/12 04:36:40 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.3 KiB, free: 1048.7 MiB)
+26/12/12 04:36:40 INFO SparkContext: Created broadcast 21 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:40 INFO DAGScheduler: Submitting 11 missing tasks from ShuffleMapStage 9 (MapPartitionsRDD[27] at save at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+26/12/12 04:36:40 INFO TaskSchedulerImpl: Adding task set 9.0 with 11 tasks resource profile 0
+26/12/12 04:36:40 INFO DAGScheduler: Registering RDD 31 (save at <unknown>:0) as input to shuffle 4
+26/12/12 04:36:40 INFO DAGScheduler: Got map stage job 7 (save at <unknown>:0) with 11 output partitions
+26/12/12 04:36:40 INFO DAGScheduler: Final stage: ShuffleMapStage 10 (save at <unknown>:0)
+26/12/12 04:36:40 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:36:40 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 26) (10.42.1.54, executor 3, partition 0, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:36:40 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 27) (10.42.2.55, executor 2, partition 1, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:36:40 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:36:40 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 28) (10.42.0.108, executor 1, partition 2, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:36:40 INFO TaskSetManager: Starting task 3.0 in stage 9.0 (TID 29) (10.42.1.54, executor 3, partition 3, PROCESS_LOCAL, 14266 bytes) 
+26/12/12 04:36:40 INFO TaskSetManager: Starting task 4.0 in stage 9.0 (TID 30) (10.42.2.55, executor 2, partition 4, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:36:40 INFO DAGScheduler: Submitting ShuffleMapStage 10 (MapPartitionsRDD[31] at save at <unknown>:0), which has no missing parents
+26/12/12 04:36:40 INFO TaskSetManager: Starting task 5.0 in stage 9.0 (TID 31) (10.42.0.108, executor 1, partition 5, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:36:40 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 17.3 KiB, free 1048.3 MiB)
+26/12/12 04:36:40 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 1048.3 MiB)
+26/12/12 04:36:40 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 10.42.2.55:34903 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:36:40 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.5 KiB, free: 1048.7 MiB)
+26/12/12 04:36:40 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:36:40 INFO DAGScheduler: Submitting 11 missing tasks from ShuffleMapStage 10 (MapPartitionsRDD[31] at save at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+26/12/12 04:36:40 INFO TaskSchedulerImpl: Adding task set 10.0 with 11 tasks resource profile 0
+26/12/12 04:36:40 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 10.42.0.108:33223 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:36:40 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 10.42.1.54:40605 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:36:41 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 10.42.2.55:34903 (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:36:41 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 10.42.0.108:33223 (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:36:43 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 10.42.1.54:40605 (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:37:03 INFO TaskSetManager: Starting task 6.0 in stage 9.0 (TID 32) (10.42.2.55, executor 2, partition 6, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:37:03 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 27) in 23072 ms on 10.42.2.55 (executor 2) (1/11)
+26/12/12 04:37:17 INFO TaskSetManager: Starting task 7.0 in stage 9.0 (TID 33) (10.42.0.108, executor 1, partition 7, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:37:17 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 28) in 37538 ms on 10.42.0.108 (executor 1) (2/11)
+26/12/12 04:37:25 INFO TaskSetManager: Starting task 8.0 in stage 9.0 (TID 34) (10.42.0.108, executor 1, partition 8, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:37:25 INFO TaskSetManager: Finished task 5.0 in stage 9.0 (TID 31) in 45126 ms on 10.42.0.108 (executor 1) (3/11)
+26/12/12 04:37:26 INFO TaskSetManager: Starting task 9.0 in stage 9.0 (TID 35) (10.42.2.55, executor 2, partition 9, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:37:26 INFO TaskSetManager: Finished task 6.0 in stage 9.0 (TID 32) in 23570 ms on 10.42.2.55 (executor 2) (4/11)
+26/12/12 04:37:27 INFO TaskSetManager: Starting task 10.0 in stage 9.0 (TID 36) (10.42.0.108, executor 1, partition 10, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:37:27 INFO TaskSetManager: Finished task 7.0 in stage 9.0 (TID 33) in 9541 ms on 10.42.0.108 (executor 1) (5/11)
+26/12/12 04:37:29 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 37) (10.42.2.55, executor 2, partition 0, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:29 INFO TaskSetManager: Finished task 4.0 in stage 9.0 (TID 30) in 49098 ms on 10.42.2.55 (executor 2) (6/11)
+26/12/12 04:37:29 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 10.42.2.55:34903 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:37:30 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 10.42.2.55:34903 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:37:34 INFO TaskSetManager: Starting task 1.0 in stage 10.0 (TID 38) (10.42.1.54, executor 3, partition 1, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:34 INFO TaskSetManager: Finished task 3.0 in stage 9.0 (TID 29) in 53974 ms on 10.42.1.54 (executor 3) (7/11)
+26/12/12 04:37:34 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 10.42.1.54:40605 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:37:34 INFO TaskSetManager: Starting task 2.0 in stage 10.0 (TID 39) (10.42.0.108, executor 1, partition 2, PROCESS_LOCAL, 17064 bytes) 
+26/12/12 04:37:34 INFO TaskSetManager: Finished task 8.0 in stage 9.0 (TID 34) in 9304 ms on 10.42.0.108 (executor 1) (8/11)
+26/12/12 04:37:35 INFO TaskSetManager: Starting task 3.0 in stage 10.0 (TID 40) (10.42.2.55, executor 2, partition 3, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:35 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 37) in 5631 ms on 10.42.2.55 (executor 2) (1/11)
+26/12/12 04:37:35 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 10.42.0.108:33223 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:37:35 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 10.42.1.54:40605 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:37:36 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 10.42.0.108:33223 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:37:39 INFO TaskSetManager: Starting task 4.0 in stage 10.0 (TID 41) (10.42.2.55, executor 2, partition 4, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:39 INFO TaskSetManager: Finished task 3.0 in stage 10.0 (TID 40) in 4819 ms on 10.42.2.55 (executor 2) (2/11)
+26/12/12 04:37:41 INFO TaskSetManager: Starting task 5.0 in stage 10.0 (TID 42) (10.42.0.108, executor 1, partition 5, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:41 INFO TaskSetManager: Finished task 10.0 in stage 9.0 (TID 36) in 13873 ms on 10.42.0.108 (executor 1) (9/11)
+26/12/12 04:37:41 INFO TaskSetManager: Starting task 6.0 in stage 10.0 (TID 43) (10.42.0.108, executor 1, partition 6, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:41 INFO TaskSetManager: Finished task 2.0 in stage 10.0 (TID 39) in 6755 ms on 10.42.0.108 (executor 1) (3/11)
+26/12/12 04:37:47 INFO TaskSetManager: Starting task 7.0 in stage 10.0 (TID 44) (10.42.1.54, executor 3, partition 7, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:47 INFO TaskSetManager: Finished task 1.0 in stage 10.0 (TID 38) in 13113 ms on 10.42.1.54 (executor 3) (4/11)
+26/12/12 04:37:47 INFO TaskSetManager: Starting task 8.0 in stage 10.0 (TID 45) (10.42.0.108, executor 1, partition 8, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:47 INFO TaskSetManager: Finished task 6.0 in stage 10.0 (TID 43) in 6384 ms on 10.42.0.108 (executor 1) (5/11)
+26/12/12 04:37:49 INFO TaskSetManager: Starting task 9.0 in stage 10.0 (TID 46) (10.42.0.108, executor 1, partition 9, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:49 INFO TaskSetManager: Finished task 5.0 in stage 10.0 (TID 42) in 8176 ms on 10.42.0.108 (executor 1) (6/11)
+26/12/12 04:37:53 INFO TaskSetManager: Starting task 10.0 in stage 10.0 (TID 47) (10.42.2.55, executor 2, partition 10, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:37:53 INFO TaskSetManager: Finished task 4.0 in stage 10.0 (TID 41) in 13713 ms on 10.42.2.55 (executor 2) (7/11)
+26/12/12 04:37:54 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 26) in 73737 ms on 10.42.1.54 (executor 3) (10/11)
+26/12/12 04:37:54 INFO TaskSetManager: Finished task 9.0 in stage 9.0 (TID 35) in 27923 ms on 10.42.2.55 (executor 2) (11/11)
+26/12/12 04:37:54 INFO TaskSchedulerImpl: Removed TaskSet 9.0, whose tasks have all completed, from pool 
+26/12/12 04:37:54 INFO DAGScheduler: ShuffleMapStage 9 (save at <unknown>:0) finished in 75.063 s
+26/12/12 04:37:54 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:37:54 INFO DAGScheduler: running: Set(ShuffleMapStage 10)
+26/12/12 04:37:54 INFO DAGScheduler: waiting: Set()
+26/12/12 04:37:54 INFO DAGScheduler: failed: Set()
+26/12/12 04:37:55 INFO TaskSetManager: Finished task 9.0 in stage 10.0 (TID 46) in 6075 ms on 10.42.0.108 (executor 1) (8/11)
+26/12/12 04:37:58 INFO TaskSetManager: Finished task 7.0 in stage 10.0 (TID 44) in 10913 ms on 10.42.1.54 (executor 3) (9/11)
+26/12/12 04:38:02 INFO TaskSetManager: Finished task 10.0 in stage 10.0 (TID 47) in 8899 ms on 10.42.2.55 (executor 2) (10/11)
+26/12/12 04:38:02 INFO TaskSetManager: Finished task 8.0 in stage 10.0 (TID 45) in 14534 ms on 10.42.0.108 (executor 1) (11/11)
+26/12/12 04:38:02 INFO TaskSchedulerImpl: Removed TaskSet 10.0, whose tasks have all completed, from pool 
+26/12/12 04:38:02 INFO DAGScheduler: ShuffleMapStage 10 (save at <unknown>:0) finished in 81.849 s
+26/12/12 04:38:02 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:38:02 INFO DAGScheduler: running: Set()
+26/12/12 04:38:02 INFO DAGScheduler: waiting: Set()
+26/12/12 04:38:02 INFO DAGScheduler: failed: Set()
+26/12/12 04:38:03 INFO ShufflePartitionsUtil: For shuffle(3, 4), advisory target size: 67108864, actual target size 67108864, minimum partition size: 1048576
+26/12/12 04:38:04 INFO CodeGenerator: Code generated in 296.882397 ms
+26/12/12 04:38:04 INFO CodeGenerator: Code generated in 200.134196 ms
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 10.42.0.108:33223 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_22_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 7.5 KiB, free: 1048.7 MiB)
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 10.42.1.54:40605 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 10.42.2.55:34903 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:38:05 INFO CodeGenerator: Code generated in 714.48029 ms
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_21_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 7.3 KiB, free: 1048.7 MiB)
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 10.42.1.54:40605 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:38:05 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 10.42.0.108:33223 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:38:06 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 10.42.2.55:34903 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:38:06 INFO DAGScheduler: Registering RDD 38 (save at <unknown>:0) as input to shuffle 5
+26/12/12 04:38:06 INFO DAGScheduler: Got map stage job 8 (save at <unknown>:0) with 13 output partitions
+26/12/12 04:38:06 INFO DAGScheduler: Final stage: ShuffleMapStage 13 (save at <unknown>:0)
+26/12/12 04:38:06 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 12, ShuffleMapStage 11)
+26/12/12 04:38:06 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:38:06 INFO DAGScheduler: Submitting ShuffleMapStage 13 (MapPartitionsRDD[38] at save at <unknown>:0), which has no missing parents
+26/12/12 04:38:06 INFO MemoryStore: Block broadcast_23 stored as values in memory (estimated size 44.4 KiB, free 1048.3 MiB)
+26/12/12 04:38:06 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 19.7 KiB, free 1048.3 MiB)
+26/12/12 04:38:07 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 19.7 KiB, free: 1048.7 MiB)
+26/12/12 04:38:07 INFO SparkContext: Created broadcast 23 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:38:07 INFO DAGScheduler: Submitting 13 missing tasks from ShuffleMapStage 13 (MapPartitionsRDD[38] at save at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12))
+26/12/12 04:38:07 INFO TaskSchedulerImpl: Adding task set 13.0 with 13 tasks resource profile 0
+26/12/12 04:38:07 INFO TaskSetManager: Starting task 0.0 in stage 13.0 (TID 48) (10.42.2.55, executor 2, partition 0, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:07 INFO TaskSetManager: Starting task 1.0 in stage 13.0 (TID 49) (10.42.1.54, executor 3, partition 1, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:07 INFO TaskSetManager: Starting task 2.0 in stage 13.0 (TID 50) (10.42.0.108, executor 1, partition 2, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:07 INFO TaskSetManager: Starting task 3.0 in stage 13.0 (TID 51) (10.42.2.55, executor 2, partition 3, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:07 INFO TaskSetManager: Starting task 4.0 in stage 13.0 (TID 52) (10.42.1.54, executor 3, partition 4, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:07 INFO TaskSetManager: Starting task 5.0 in stage 13.0 (TID 53) (10.42.0.108, executor 1, partition 5, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:07 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 10.42.2.55:34903 (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:38:07 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 10.42.1.54:40605 (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:38:08 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 10.42.0.108:33223 (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:38:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.42.2.55:52204
+26/12/12 04:38:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.42.0.108:37350
+26/12/12 04:38:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.2.55:52204
+26/12/12 04:38:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.42.1.54:52954
+26/12/12 04:38:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.0.108:37350
+26/12/12 04:38:10 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.1.54:52954
+26/12/12 04:38:33 INFO TaskSetManager: Starting task 6.0 in stage 13.0 (TID 54) (10.42.2.55, executor 2, partition 6, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:33 INFO TaskSetManager: Finished task 3.0 in stage 13.0 (TID 51) in 25910 ms on 10.42.2.55 (executor 2) (1/13)
+26/12/12 04:38:33 INFO TaskSetManager: Starting task 7.0 in stage 13.0 (TID 55) (10.42.2.55, executor 2, partition 7, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:33 INFO TaskSetManager: Finished task 0.0 in stage 13.0 (TID 48) in 26238 ms on 10.42.2.55 (executor 2) (2/13)
+26/12/12 04:38:34 INFO TaskSetManager: Starting task 8.0 in stage 13.0 (TID 56) (10.42.0.108, executor 1, partition 8, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:34 INFO TaskSetManager: Finished task 5.0 in stage 13.0 (TID 53) in 26790 ms on 10.42.0.108 (executor 1) (3/13)
+26/12/12 04:38:35 INFO TaskSetManager: Starting task 9.0 in stage 13.0 (TID 57) (10.42.0.108, executor 1, partition 9, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:35 INFO TaskSetManager: Finished task 2.0 in stage 13.0 (TID 50) in 27766 ms on 10.42.0.108 (executor 1) (4/13)
+26/12/12 04:38:40 INFO TaskSetManager: Starting task 10.0 in stage 13.0 (TID 58) (10.42.2.55, executor 2, partition 10, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:40 INFO TaskSetManager: Finished task 6.0 in stage 13.0 (TID 54) in 7266 ms on 10.42.2.55 (executor 2) (5/13)
+26/12/12 04:38:42 INFO TaskSetManager: Starting task 11.0 in stage 13.0 (TID 59) (10.42.0.108, executor 1, partition 11, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:42 INFO TaskSetManager: Finished task 8.0 in stage 13.0 (TID 56) in 8223 ms on 10.42.0.108 (executor 1) (6/13)
+26/12/12 04:38:42 INFO TaskSetManager: Starting task 12.0 in stage 13.0 (TID 60) (10.42.2.55, executor 2, partition 12, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:42 INFO TaskSetManager: Finished task 7.0 in stage 13.0 (TID 55) in 9047 ms on 10.42.2.55 (executor 2) (7/13)
+26/12/12 04:38:43 INFO TaskSetManager: Finished task 9.0 in stage 13.0 (TID 57) in 8980 ms on 10.42.0.108 (executor 1) (8/13)
+26/12/12 04:38:43 INFO TaskSetManager: Finished task 12.0 in stage 13.0 (TID 60) in 1279 ms on 10.42.2.55 (executor 2) (9/13)
+26/12/12 04:38:47 INFO TaskSetManager: Finished task 10.0 in stage 13.0 (TID 58) in 6954 ms on 10.42.2.55 (executor 2) (10/13)
+26/12/12 04:38:50 INFO TaskSetManager: Finished task 11.0 in stage 13.0 (TID 59) in 7761 ms on 10.42.0.108 (executor 1) (11/13)
+26/12/12 04:38:50 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Disabling executor 3.
+26/12/12 04:38:50 INFO DAGScheduler: Executor lost: 3 (epoch 5)
+26/12/12 04:38:50 INFO BlockManagerMasterEndpoint: Trying to remove executor 3 from BlockManagerMaster.
+26/12/12 04:38:50 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(3, 10.42.1.54, 40605, None)
+26/12/12 04:38:50 INFO BlockManagerMaster: Removed 3 successfully in removeExecutor
+26/12/12 04:38:50 INFO DAGScheduler: Shuffle files lost for executor: 3 (epoch 5)
+26/12/12 04:38:56 INFO ExecutorPodsAllocator: Going to request 1 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 2, sharedSlotFromPendingPods: 2147483647.
+26/12/12 04:38:56 ERROR TaskSchedulerImpl: Lost executor 3 on 10.42.1.54: The executor with ID 3 (registered at 1797050087982 ms) was not found in the cluster at the polling time (1797050335227 ms) which is after the accepted detect delta time (30000 ms) configured by `spark.kubernetes.executor.missingPodDetectDelta`. The executor may have been deleted but the driver missed the deletion event. Marking this executor as failed.
+26/12/12 04:38:56 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/12 04:38:56 INFO TaskSetManager: task 1.0 in stage 13.0 (TID 49) failed because while it was being computed, its executor exited for a reason unrelated to the task. Not counting this failure towards the maximum number of failures for the task.
+26/12/12 04:38:56 INFO TaskSetManager: task 4.0 in stage 13.0 (TID 52) failed because while it was being computed, its executor exited for a reason unrelated to the task. Not counting this failure towards the maximum number of failures for the task.
+26/12/12 04:38:56 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/12 04:38:56 INFO TaskSetManager: Starting task 4.1 in stage 13.0 (TID 61) (10.42.0.108, executor 1, partition 4, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:38:56 INFO TaskSetManager: Starting task 1.1 in stage 13.0 (TID 62) (10.42.2.55, executor 2, partition 1, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:12 WARN TaskSetManager: Lost task 4.1 in stage 13.0 (TID 61) (10.42.0.108 executor 1): FetchFailed(BlockManagerId(3, 10.42.1.54, 40605, None), shuffleId=3, mapIndex=3, mapId=29, reduceId=75, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.sort_addToSorter_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.smj_findNextJoinRows_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 3), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.ZippedPartitionsRDD2.compute(ZippedPartitionsRDD.scala:89)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 04:39:12 INFO DAGScheduler: Marking ShuffleMapStage 13 (save at <unknown>:0) as failed due to a fetch failure from ShuffleMapStage 11 (save at <unknown>:0)
+26/12/12 04:39:12 INFO TaskSetManager: task 4.1 in stage 13.0 (TID 61) failed, but the task will not be re-executed (either because the task failed with a shuffle data fetch failure, so the previous stage needs to be re-run, or because a different copy of the task has already succeeded).
+26/12/12 04:39:12 INFO DAGScheduler: ShuffleMapStage 13 (save at <unknown>:0) failed in 65.274 s due to org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.sort_addToSorter_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.smj_findNextJoinRows_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 3), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.ZippedPartitionsRDD2.compute(ZippedPartitionsRDD.scala:89)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+26/12/12 04:39:12 INFO DAGScheduler: Resubmitting ShuffleMapStage 11 (save at <unknown>:0) and ShuffleMapStage 13 (save at <unknown>:0) due to fetch failure
+26/12/12 04:39:12 WARN TaskSetManager: Lost task 1.1 in stage 13.0 (TID 62) (10.42.2.55 executor 2): FetchFailed(BlockManagerId(3, 10.42.1.54, 40605, None), shuffleId=3, mapIndex=3, mapId=29, reduceId=28, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.sort_addToSorter_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.smj_findNextJoinRows_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 3), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.ZippedPartitionsRDD2.compute(ZippedPartitionsRDD.scala:89)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 04:39:12 INFO TaskSetManager: task 1.1 in stage 13.0 (TID 62) failed, but the task will not be re-executed (either because the task failed with a shuffle data fetch failure, so the previous stage needs to be re-run, or because a different copy of the task has already succeeded).
+26/12/12 04:39:12 INFO TaskSchedulerImpl: Removed TaskSet 13.0, whose tasks have all completed, from pool 
+26/12/12 04:39:12 INFO DAGScheduler: Resubmitting failed stages
+26/12/12 04:39:12 INFO DAGScheduler: Submitting ShuffleMapStage 11 (MapPartitionsRDD[27] at save at <unknown>:0), which has no missing parents
+26/12/12 04:39:12 INFO MemoryStore: Block broadcast_24 stored as values in memory (estimated size 16.9 KiB, free 1048.3 MiB)
+26/12/12 04:39:12 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 7.3 KiB, free 1048.3 MiB)
+26/12/12 04:39:12 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.3 KiB, free: 1048.7 MiB)
+26/12/12 04:39:12 INFO SparkContext: Created broadcast 24 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:39:12 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 11 (MapPartitionsRDD[27] at save at <unknown>:0) (first 15 tasks are for partitions Vector(0, 3))
+26/12/12 04:39:12 INFO TaskSchedulerImpl: Adding task set 11.1 with 2 tasks resource profile 0
+26/12/12 04:39:12 INFO TaskSetManager: Starting task 0.0 in stage 11.1 (TID 63) (10.42.0.108, executor 1, partition 0, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:39:12 INFO DAGScheduler: Submitting ShuffleMapStage 12 (MapPartitionsRDD[31] at save at <unknown>:0), which has no missing parents
+26/12/12 04:39:12 INFO TaskSetManager: Starting task 1.0 in stage 11.1 (TID 64) (10.42.2.55, executor 2, partition 3, PROCESS_LOCAL, 14266 bytes) 
+26/12/12 04:39:12 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 17.3 KiB, free 1048.3 MiB)
+26/12/12 04:39:12 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 1048.3 MiB)
+26/12/12 04:39:12 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.5 KiB, free: 1048.7 MiB)
+26/12/12 04:39:12 INFO SparkContext: Created broadcast 25 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:39:12 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 12 (MapPartitionsRDD[31] at save at <unknown>:0) (first 15 tasks are for partitions Vector(1, 7))
+26/12/12 04:39:12 INFO TaskSchedulerImpl: Adding task set 12.1 with 2 tasks resource profile 0
+26/12/12 04:39:12 INFO TaskSetManager: Starting task 0.0 in stage 12.1 (TID 65) (10.42.0.108, executor 1, partition 1, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:39:12 INFO TaskSetManager: Starting task 1.0 in stage 12.1 (TID 66) (10.42.2.55, executor 2, partition 7, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:39:12 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 10.42.2.55:34903 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:12 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 10.42.2.55:34903 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:39:12 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 10.42.0.108:33223 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:12 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 10.42.0.108:33223 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:39:17 INFO TaskSetManager: Finished task 1.0 in stage 12.1 (TID 66) in 4509 ms on 10.42.2.55 (executor 2) (1/2)
+26/12/12 04:39:19 INFO TaskSetManager: Finished task 0.0 in stage 12.1 (TID 65) in 6715 ms on 10.42.0.108 (executor 1) (2/2)
+26/12/12 04:39:19 INFO TaskSchedulerImpl: Removed TaskSet 12.1, whose tasks have all completed, from pool 
+26/12/12 04:39:19 INFO DAGScheduler: ShuffleMapStage 12 (save at <unknown>:0) finished in 6.809 s
+26/12/12 04:39:19 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:39:19 INFO DAGScheduler: running: Set(ShuffleMapStage 11)
+26/12/12 04:39:19 INFO DAGScheduler: waiting: Set(ShuffleMapStage 13)
+26/12/12 04:39:19 INFO DAGScheduler: failed: Set()
+26/12/12 04:39:27 INFO TaskSetManager: Finished task 1.0 in stage 11.1 (TID 64) in 14758 ms on 10.42.2.55 (executor 2) (1/2)
+26/12/12 04:39:30 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.42.1.55:41422
+26/12/12 04:39:32 INFO TaskSetManager: Finished task 0.0 in stage 11.1 (TID 63) in 19776 ms on 10.42.0.108 (executor 1) (2/2)
+26/12/12 04:39:32 INFO TaskSchedulerImpl: Removed TaskSet 11.1, whose tasks have all completed, from pool 
+26/12/12 04:39:32 INFO DAGScheduler: ShuffleMapStage 11 (save at <unknown>:0) finished in 19.850 s
+26/12/12 04:39:32 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:39:32 INFO DAGScheduler: running: Set()
+26/12/12 04:39:32 INFO DAGScheduler: waiting: Set(ShuffleMapStage 13)
+26/12/12 04:39:32 INFO DAGScheduler: failed: Set()
+26/12/12 04:39:32 INFO DAGScheduler: Submitting ShuffleMapStage 13 (MapPartitionsRDD[38] at save at <unknown>:0), which has no missing parents
+26/12/12 04:39:32 INFO OutputCommitCoordinator: Reusing state from previous attempt of stage 13.
+26/12/12 04:39:32 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 44.4 KiB, free 1048.2 MiB)
+26/12/12 04:39:32 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 19.8 KiB, free 1048.2 MiB)
+26/12/12 04:39:32 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 19.8 KiB, free: 1048.7 MiB)
+26/12/12 04:39:32 INFO SparkContext: Created broadcast 26 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:39:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 13 (MapPartitionsRDD[38] at save at <unknown>:0) (first 15 tasks are for partitions Vector(1, 4))
+26/12/12 04:39:32 INFO TaskSchedulerImpl: Adding task set 13.1 with 2 tasks resource profile 0
+26/12/12 04:39:32 INFO TaskSetManager: Starting task 0.0 in stage 13.1 (TID 67) (10.42.2.55, executor 2, partition 1, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:32 INFO TaskSetManager: Starting task 1.0 in stage 13.1 (TID 68) (10.42.0.108, executor 1, partition 4, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:32 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 10.42.2.55:34903 (size: 19.8 KiB, free: 2.2 GiB)
+26/12/12 04:39:32 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.42.2.55:52204
+26/12/12 04:39:32 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 10.42.0.108:33223 (size: 19.8 KiB, free: 2.2 GiB)
+26/12/12 04:39:32 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.2.55:52204
+26/12/12 04:39:33 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 10.42.2.55:34903 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:39:33 INFO BlockManagerInfo: Removed broadcast_25_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 7.5 KiB, free: 1048.7 MiB)
+26/12/12 04:39:33 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.42.0.108:37350
+26/12/12 04:39:33 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 10.42.0.108:33223 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:39:33 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.0.108:37350
+26/12/12 04:39:33 INFO BlockManagerInfo: Removed broadcast_24_piece0 on 10.42.0.108:33223 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:33 INFO BlockManagerInfo: Removed broadcast_24_piece0 on 10.42.2.55:34903 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:33 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.1.55:41424) with ID 4,  ResourceProfileId 0
+26/12/12 04:39:33 INFO BlockManagerInfo: Removed broadcast_24_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 7.3 KiB, free: 1048.7 MiB)
+26/12/12 04:39:34 INFO BlockManagerInfo: Removed broadcast_23_piece0 on 10.42.2.55:34903 in memory (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:39:34 INFO BlockManagerInfo: Removed broadcast_23_piece0 on 10.42.0.108:33223 in memory (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:39:34 INFO BlockManagerInfo: Removed broadcast_23_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 19.7 KiB, free: 1048.7 MiB)
+26/12/12 04:39:34 INFO BlockManagerMasterEndpoint: Registering block manager 10.42.1.55:39443 with 2.2 GiB RAM, BlockManagerId(4, 10.42.1.55, 39443, None)
+26/12/12 04:39:40 INFO TaskSetManager: Finished task 0.0 in stage 13.1 (TID 67) in 7738 ms on 10.42.2.55 (executor 2) (1/2)
+26/12/12 04:39:40 INFO TaskSetManager: Finished task 1.0 in stage 13.1 (TID 68) in 8552 ms on 10.42.0.108 (executor 1) (2/2)
+26/12/12 04:39:40 INFO TaskSchedulerImpl: Removed TaskSet 13.1, whose tasks have all completed, from pool 
+26/12/12 04:39:40 INFO DAGScheduler: ShuffleMapStage 13 (save at <unknown>:0) finished in 8.679 s
+26/12/12 04:39:40 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:39:40 INFO DAGScheduler: running: Set()
+26/12/12 04:39:40 INFO DAGScheduler: waiting: Set()
+26/12/12 04:39:40 INFO DAGScheduler: failed: Set()
+26/12/12 04:39:41 INFO ShufflePartitionsUtil: For shuffle(5, 4), advisory target size: 67108864, actual target size 67108864, minimum partition size: 1048576
+26/12/12 04:39:41 INFO CodeGenerator: Code generated in 300.921028 ms
+26/12/12 04:39:41 INFO CodeGenerator: Code generated in 31.894807 ms
+26/12/12 04:39:41 INFO CodeGenerator: Code generated in 73.094044 ms
+26/12/12 04:39:42 INFO DAGScheduler: Registering RDD 45 (save at <unknown>:0) as input to shuffle 6
+26/12/12 04:39:42 INFO DAGScheduler: Got map stage job 9 (save at <unknown>:0) with 13 output partitions
+26/12/12 04:39:42 INFO DAGScheduler: Final stage: ShuffleMapStage 17 (save at <unknown>:0)
+26/12/12 04:39:42 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 15, ShuffleMapStage 16)
+26/12/12 04:39:42 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:39:42 INFO DAGScheduler: Submitting ShuffleMapStage 17 (MapPartitionsRDD[45] at save at <unknown>:0), which has no missing parents
+26/12/12 04:39:42 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 65.4 KiB, free 1048.2 MiB)
+26/12/12 04:39:42 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 28.3 KiB, free 1048.2 MiB)
+26/12/12 04:39:42 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 28.3 KiB, free: 1048.7 MiB)
+26/12/12 04:39:42 INFO SparkContext: Created broadcast 27 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:39:42 INFO DAGScheduler: Submitting 13 missing tasks from ShuffleMapStage 17 (MapPartitionsRDD[45] at save at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12))
+26/12/12 04:39:42 INFO TaskSchedulerImpl: Adding task set 17.0 with 13 tasks resource profile 0
+26/12/12 04:39:42 INFO TaskSetManager: Starting task 0.0 in stage 17.0 (TID 69) (10.42.0.108, executor 1, partition 0, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:42 INFO TaskSetManager: Starting task 1.0 in stage 17.0 (TID 70) (10.42.2.55, executor 2, partition 1, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:42 INFO TaskSetManager: Starting task 2.0 in stage 17.0 (TID 71) (10.42.0.108, executor 1, partition 2, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:42 INFO TaskSetManager: Starting task 3.0 in stage 17.0 (TID 72) (10.42.2.55, executor 2, partition 3, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:42 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 10.42.0.108:33223 (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:42 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 10.42.2.55:34903 (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:42 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 5 to 10.42.2.55:52204
+26/12/12 04:39:42 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 5 to 10.42.0.108:37350
+26/12/12 04:39:42 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.2.55:52204
+26/12/12 04:39:42 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.0.108:37350
+26/12/12 04:39:45 INFO TaskSetManager: Starting task 4.0 in stage 17.0 (TID 73) (10.42.1.55, executor 4, partition 4, ANY, 9289 bytes) 
+26/12/12 04:39:45 INFO TaskSetManager: Starting task 5.0 in stage 17.0 (TID 74) (10.42.1.55, executor 4, partition 5, ANY, 9289 bytes) 
+26/12/12 04:39:47 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 10.42.1.55:39443 (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:39:50 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 5 to 10.42.1.55:41424
+26/12/12 04:39:53 INFO TaskSetManager: Starting task 6.0 in stage 17.0 (TID 75) (10.42.2.55, executor 2, partition 6, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:53 INFO TaskSetManager: Finished task 1.0 in stage 17.0 (TID 70) in 11077 ms on 10.42.2.55 (executor 2) (1/13)
+26/12/12 04:39:53 INFO TaskSetManager: Starting task 7.0 in stage 17.0 (TID 76) (10.42.0.108, executor 1, partition 7, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:54 INFO TaskSetManager: Finished task 0.0 in stage 17.0 (TID 69) in 11722 ms on 10.42.0.108 (executor 1) (2/13)
+26/12/12 04:39:55 INFO TaskSetManager: Starting task 8.0 in stage 17.0 (TID 77) (10.42.0.108, executor 1, partition 8, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:55 INFO TaskSetManager: Finished task 2.0 in stage 17.0 (TID 71) in 13480 ms on 10.42.0.108 (executor 1) (3/13)
+26/12/12 04:39:55 INFO TaskSetManager: Starting task 9.0 in stage 17.0 (TID 78) (10.42.2.55, executor 2, partition 9, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:39:56 INFO TaskSetManager: Finished task 3.0 in stage 17.0 (TID 72) in 13686 ms on 10.42.2.55 (executor 2) (4/13)
+26/12/12 04:39:57 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.42.1.55:41424
+26/12/12 04:40:03 INFO TaskSetManager: Starting task 10.0 in stage 17.0 (TID 79) (10.42.2.55, executor 2, partition 10, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:40:03 INFO TaskSetManager: Finished task 6.0 in stage 17.0 (TID 75) in 10455 ms on 10.42.2.55 (executor 2) (5/13)
+26/12/12 04:40:04 INFO TaskSetManager: Starting task 11.0 in stage 17.0 (TID 80) (10.42.0.108, executor 1, partition 11, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:40:04 INFO TaskSetManager: Finished task 7.0 in stage 17.0 (TID 76) in 10455 ms on 10.42.0.108 (executor 1) (6/13)
+26/12/12 04:40:05 INFO TaskSetManager: Starting task 12.0 in stage 17.0 (TID 81) (10.42.2.55, executor 2, partition 12, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:40:05 INFO TaskSetManager: Finished task 9.0 in stage 17.0 (TID 78) in 9675 ms on 10.42.2.55 (executor 2) (7/13)
+26/12/12 04:40:06 INFO TaskSetManager: Finished task 8.0 in stage 17.0 (TID 77) in 10382 ms on 10.42.0.108 (executor 1) (8/13)
+26/12/12 04:40:10 INFO TaskSetManager: Finished task 12.0 in stage 17.0 (TID 81) in 5054 ms on 10.42.2.55 (executor 2) (9/13)
+26/12/12 04:40:13 INFO TaskSetManager: Finished task 10.0 in stage 17.0 (TID 79) in 9796 ms on 10.42.2.55 (executor 2) (10/13)
+26/12/12 04:40:16 INFO TaskSetManager: Finished task 11.0 in stage 17.0 (TID 80) in 12466 ms on 10.42.0.108 (executor 1) (11/13)
+26/12/12 04:40:28 INFO TaskSetManager: Finished task 4.0 in stage 17.0 (TID 73) in 43335 ms on 10.42.1.55 (executor 4) (12/13)
+26/12/12 04:40:28 INFO TaskSetManager: Finished task 5.0 in stage 17.0 (TID 74) in 43337 ms on 10.42.1.55 (executor 4) (13/13)
+26/12/12 04:40:28 INFO TaskSchedulerImpl: Removed TaskSet 17.0, whose tasks have all completed, from pool 
+26/12/12 04:40:28 INFO DAGScheduler: ShuffleMapStage 17 (save at <unknown>:0) finished in 46.672 s
+26/12/12 04:40:28 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:40:28 INFO DAGScheduler: running: Set()
+26/12/12 04:40:28 INFO DAGScheduler: waiting: Set()
+26/12/12 04:40:28 INFO DAGScheduler: failed: Set()
+26/12/12 04:40:29 INFO ShufflePartitionsUtil: For shuffle(6), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/12 04:40:29 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/12 04:40:29 INFO CodeGenerator: Code generated in 156.309832 ms
+26/12/12 04:40:29 INFO OverwriteByExpressionExec: Start processing data source write support: org.apache.spark.sql.execution.datasources.noop.NoopBatchWrite$@135f5f16. The input RDD has 1 partitions.
+26/12/12 04:40:29 INFO SparkContext: Starting job: save at <unknown>:0
+26/12/12 04:40:29 INFO DAGScheduler: Got job 10 (save at <unknown>:0) with 1 output partitions
+26/12/12 04:40:29 INFO DAGScheduler: Final stage: ResultStage 22 (save at <unknown>:0)
+26/12/12 04:40:29 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 21)
+26/12/12 04:40:29 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:40:29 INFO DAGScheduler: Submitting ResultStage 22 (MapPartitionsRDD[47] at save at <unknown>:0), which has no missing parents
+26/12/12 04:40:29 INFO MemoryStore: Block broadcast_28 stored as values in memory (estimated size 56.4 KiB, free 1048.2 MiB)
+26/12/12 04:40:29 INFO MemoryStore: Block broadcast_28_piece0 stored as bytes in memory (estimated size 24.1 KiB, free 1048.1 MiB)
+26/12/12 04:40:29 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 24.1 KiB, free: 1048.7 MiB)
+26/12/12 04:40:29 INFO SparkContext: Created broadcast 28 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:40:29 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 22 (MapPartitionsRDD[47] at save at <unknown>:0) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:40:29 INFO TaskSchedulerImpl: Adding task set 22.0 with 1 tasks resource profile 0
+26/12/12 04:40:29 INFO TaskSetManager: Starting task 0.0 in stage 22.0 (TID 82) (10.42.2.55, executor 2, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/12 04:40:29 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on 10.42.2.55:34903 (size: 24.1 KiB, free: 2.2 GiB)
+26/12/12 04:40:29 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 6 to 10.42.2.55:52204
+26/12/12 04:40:30 INFO TaskSetManager: Finished task 0.0 in stage 22.0 (TID 82) in 429 ms on 10.42.2.55 (executor 2) (1/1)
+26/12/12 04:40:30 INFO TaskSchedulerImpl: Removed TaskSet 22.0, whose tasks have all completed, from pool 
+26/12/12 04:40:30 INFO DAGScheduler: ResultStage 22 (save at <unknown>:0) finished in 0.521 s
+26/12/12 04:40:30 INFO DAGScheduler: Job 10 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 04:40:30 INFO TaskSchedulerImpl: Killing all running tasks in stage 22: Stage finished
+26/12/12 04:40:30 INFO DAGScheduler: Job 10 finished: save at <unknown>:0, took 0.583462 s
+26/12/12 04:40:30 INFO OverwriteByExpressionExec: Data source write support org.apache.spark.sql.execution.datasources.noop.NoopBatchWrite$@135f5f16 is committing.
+26/12/12 04:40:30 INFO OverwriteByExpressionExec: Data source write support org.apache.spark.sql.execution.datasources.noop.NoopBatchWrite$@135f5f16 committed.
+26/12/12 04:40:31 INFO BlockManagerInfo: Removed broadcast_28_piece0 on 10.42.2.55:34903 in memory (size: 24.1 KiB, free: 2.2 GiB)
+26/12/12 04:40:31 INFO BlockManagerInfo: Removed broadcast_28_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 24.1 KiB, free: 1048.7 MiB)
+26/12/12 04:40:31 INFO BlockManagerInfo: Removed broadcast_27_piece0 on 10.42.0.108:33223 in memory (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:40:31 INFO BlockManagerInfo: Removed broadcast_27_piece0 on 10.42.2.55:34903 in memory (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:40:31 INFO BlockManagerInfo: Removed broadcast_27_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 28.3 KiB, free: 1048.7 MiB)
+26/12/12 04:40:31 INFO BlockManagerInfo: Removed broadcast_27_piece0 on 10.42.1.55:39443 in memory (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:40:32 INFO BlockManagerInfo: Removed broadcast_26_piece0 on 10.42.0.108:33223 in memory (size: 19.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:32 INFO BlockManagerInfo: Removed broadcast_26_piece0 on 10.42.2.55:34903 in memory (size: 19.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:32 INFO BlockManagerInfo: Removed broadcast_26_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 19.8 KiB, free: 1048.7 MiB)
+26/12/12 04:40:37 INFO V2ScanRelationPushDown: 
+Output: citing_work_id#289, cited_work_id#290
+         
+26/12/12 04:40:37 INFO V2ScanRelationPushDown: 
+Output: work_id#292, primary_domain_id#314
+         
+26/12/12 04:40:37 INFO V2ScanRelationPushDown: 
+Output: work_id#317, primary_domain_id#339
+         
+26/12/12 04:40:37 INFO SnapshotScan: Scanning table lake.silver.work_citations snapshot 6196154819577696742 created at 2026-12-10T17:09:22.341+00:00 with filter true
+26/12/12 04:40:37 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.work_citations
+26/12/12 04:40:37 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.work_citations, snapshotId=6196154819577696742, filter=true, schemaId=0, projectedFieldIds=[1, 2], projectedFieldNames=[citing_work_id, cited_work_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.560946147S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=312460816}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:40:37 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.work_citations
+26/12/12 04:40:37 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:40:38 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:40:38 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[1, 23], projectedFieldNames=[work_id, primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.34674897S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:40:38 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:40:38 INFO SnapshotScan: Scanning table lake.silver.works snapshot 6605750822130244446 created at 2026-12-10T16:57:46.474+00:00 with filter true
+26/12/12 04:40:38 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.works
+26/12/12 04:40:38 INFO LoggingMetricsReporter: Received metrics report: ScanReport{tableName=lake.silver.works, snapshotId=6605750822130244446, filter=true, schemaId=0, projectedFieldIds=[1, 23], projectedFieldNames=[work_id, primary_domain_id], scanMetrics=ScanMetricsResult{totalPlanningDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT0.090515372S, count=1}, resultDataFiles=CounterResult{unit=COUNT, value=11}, resultDeleteFiles=CounterResult{unit=COUNT, value=0}, totalDataManifests=CounterResult{unit=COUNT, value=2}, totalDeleteManifests=CounterResult{unit=COUNT, value=0}, scannedDataManifests=CounterResult{unit=COUNT, value=1}, skippedDataManifests=CounterResult{unit=COUNT, value=1}, totalFileSizeInBytes=CounterResult{unit=BYTES, value=289025703}, totalDeleteFileSizeInBytes=CounterResult{unit=BYTES, value=0}, skippedDataFiles=CounterResult{unit=COUNT, value=0}, skippedDeleteFiles=CounterResult{unit=COUNT, value=0}, scannedDeleteManifests=CounterResult{unit=COUNT, value=0}, skippedDeleteManifests=CounterResult{unit=COUNT, value=0}, indexedDeleteFiles=CounterResult{unit=COUNT, value=0}, equalityDeleteFiles=CounterResult{unit=COUNT, value=0}, positionalDeleteFiles=CounterResult{unit=COUNT, value=0}, dvs=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.5.6, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821), app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark}}
+26/12/12 04:40:38 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 11 partition(s) for table lake.silver.works
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_29 stored as values in memory (estimated size 32.0 KiB, free 1048.3 MiB)
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_29_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 1048.3 MiB)
+26/12/12 04:40:38 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 3.8 KiB, free: 1048.7 MiB)
+26/12/12 04:40:38 INFO SparkContext: Created broadcast 29 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_30 stored as values in memory (estimated size 32.0 KiB, free 1048.3 MiB)
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_30_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.3 MiB)
+26/12/12 04:40:38 INFO BlockManagerInfo: Added broadcast_30_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:38 INFO SparkContext: Created broadcast 30 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_31 stored as values in memory (estimated size 32.0 KiB, free 1048.3 MiB)
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_31_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.3 MiB)
+26/12/12 04:40:38 INFO BlockManagerInfo: Added broadcast_31_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:38 INFO SparkContext: Created broadcast 31 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_32 stored as values in memory (estimated size 32.0 KiB, free 1048.2 MiB)
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_32_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 1048.2 MiB)
+26/12/12 04:40:38 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 3.8 KiB, free: 1048.7 MiB)
+26/12/12 04:40:38 INFO SparkContext: Created broadcast 32 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:40:38 INFO MemoryStore: Block broadcast_33 stored as values in memory (estimated size 32.0 KiB, free 1048.2 MiB)
+26/12/12 04:40:39 INFO MemoryStore: Block broadcast_33_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.2 MiB)
+26/12/12 04:40:39 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:39 INFO SparkContext: Created broadcast 33 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:40:39 INFO MemoryStore: Block broadcast_34 stored as values in memory (estimated size 32.0 KiB, free 1048.2 MiB)
+26/12/12 04:40:39 INFO MemoryStore: Block broadcast_34_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 1048.2 MiB)
+26/12/12 04:40:39 INFO BlockManagerInfo: Added broadcast_34_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:39 INFO SparkContext: Created broadcast 34 from collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:40:39 INFO BlockManagerInfo: Removed broadcast_19_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:39 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 10.42.0.108:33223 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:39 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 10.42.2.55:34903 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:40 INFO BlockManagerInfo: Removed broadcast_20_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:40 INFO DAGScheduler: Registering RDD 51 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) as input to shuffle 7
+26/12/12 04:40:40 INFO DAGScheduler: Got map stage job 11 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) with 11 output partitions
+26/12/12 04:40:40 INFO DAGScheduler: Final stage: ShuffleMapStage 23 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137)
+26/12/12 04:40:40 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:40:40 INFO BlockManagerInfo: Removed broadcast_0_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:40 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:40:40 INFO DAGScheduler: Submitting ShuffleMapStage 23 (MapPartitionsRDD[51] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137), which has no missing parents
+26/12/12 04:40:40 INFO MemoryStore: Block broadcast_35 stored as values in memory (estimated size 16.9 KiB, free 1048.3 MiB)
+26/12/12 04:40:40 INFO MemoryStore: Block broadcast_35_piece0 stored as bytes in memory (estimated size 7.3 KiB, free 1048.2 MiB)
+26/12/12 04:40:40 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.3 KiB, free: 1048.7 MiB)
+26/12/12 04:40:40 INFO SparkContext: Created broadcast 35 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:40:40 INFO DAGScheduler: Submitting 11 missing tasks from ShuffleMapStage 23 (MapPartitionsRDD[51] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+26/12/12 04:40:40 INFO TaskSchedulerImpl: Adding task set 23.0 with 11 tasks resource profile 0
+26/12/12 04:40:40 INFO DAGScheduler: Registering RDD 55 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) as input to shuffle 8
+26/12/12 04:40:40 INFO DAGScheduler: Got map stage job 12 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) with 11 output partitions
+26/12/12 04:40:40 INFO DAGScheduler: Final stage: ShuffleMapStage 24 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137)
+26/12/12 04:40:40 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:40:40 INFO BlockManagerInfo: Removed broadcast_4_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:41 INFO TaskSetManager: Starting task 0.0 in stage 23.0 (TID 83) (10.42.1.55, executor 4, partition 0, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:41 INFO TaskSetManager: Starting task 1.0 in stage 23.0 (TID 84) (10.42.0.108, executor 1, partition 1, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:41 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:40:41 INFO TaskSetManager: Starting task 2.0 in stage 23.0 (TID 85) (10.42.2.55, executor 2, partition 2, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:41 INFO TaskSetManager: Starting task 3.0 in stage 23.0 (TID 86) (10.42.1.55, executor 4, partition 3, PROCESS_LOCAL, 14266 bytes) 
+26/12/12 04:40:41 INFO DAGScheduler: Submitting ShuffleMapStage 24 (MapPartitionsRDD[55] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137), which has no missing parents
+26/12/12 04:40:41 INFO TaskSetManager: Starting task 4.0 in stage 23.0 (TID 87) (10.42.0.108, executor 1, partition 4, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:41 INFO TaskSetManager: Starting task 5.0 in stage 23.0 (TID 88) (10.42.2.55, executor 2, partition 5, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:41 INFO MemoryStore: Block broadcast_36 stored as values in memory (estimated size 17.3 KiB, free 1048.3 MiB)
+26/12/12 04:40:41 INFO MemoryStore: Block broadcast_36_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 1048.3 MiB)
+26/12/12 04:40:41 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:41 INFO SparkContext: Created broadcast 36 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:40:41 INFO BlockManagerInfo: Removed broadcast_1_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:41 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 10.42.0.108:33223 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:41 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 10.42.2.55:34903 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:41 INFO DAGScheduler: Submitting 11 missing tasks from ShuffleMapStage 24 (MapPartitionsRDD[55] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+26/12/12 04:40:41 INFO TaskSchedulerImpl: Adding task set 24.0 with 11 tasks resource profile 0
+26/12/12 04:40:42 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on 10.42.0.108:33223 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on 10.42.2.55:34903 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Removed broadcast_9_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 10.42.2.55:34903 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Removed broadcast_8_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 10.42.0.108:33223 (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 10.42.2.55:34903 (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Removed broadcast_5_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 10.42.0.108:33223 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:42 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 10.42.2.55:34903 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:40:43 INFO BlockManagerInfo: Removed broadcast_16_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.7 MiB)
+26/12/12 04:40:43 INFO BlockManagerInfo: Removed broadcast_15_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 3.8 KiB, free: 1048.8 MiB)
+26/12/12 04:40:44 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 10.42.2.55:34903 in memory (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:44 INFO BlockManagerInfo: Removed broadcast_18_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 3.8 KiB, free: 1048.8 MiB)
+26/12/12 04:40:44 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 10.42.0.108:33223 in memory (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:45 INFO BlockManagerInfo: Removed broadcast_17_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:40:47 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on 10.42.1.55:39443 (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:40:50 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 10.42.1.55:39443 (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:40:54 INFO TaskSetManager: Starting task 6.0 in stage 23.0 (TID 89) (10.42.2.55, executor 2, partition 6, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:54 INFO TaskSetManager: Finished task 2.0 in stage 23.0 (TID 85) in 12784 ms on 10.42.2.55 (executor 2) (1/11)
+26/12/12 04:40:58 INFO TaskSetManager: Starting task 7.0 in stage 23.0 (TID 90) (10.42.0.108, executor 1, partition 7, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:40:58 INFO TaskSetManager: Finished task 1.0 in stage 23.0 (TID 84) in 16862 ms on 10.42.0.108 (executor 1) (2/11)
+26/12/12 04:41:02 INFO TaskSetManager: Starting task 8.0 in stage 23.0 (TID 91) (10.42.2.55, executor 2, partition 8, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:41:02 INFO TaskSetManager: Finished task 6.0 in stage 23.0 (TID 89) in 8447 ms on 10.42.2.55 (executor 2) (3/11)
+26/12/12 04:41:03 INFO TaskSetManager: Starting task 9.0 in stage 23.0 (TID 92) (10.42.2.55, executor 2, partition 9, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:41:03 INFO TaskSetManager: Finished task 5.0 in stage 23.0 (TID 88) in 22275 ms on 10.42.2.55 (executor 2) (4/11)
+26/12/12 04:41:04 INFO TaskSetManager: Starting task 10.0 in stage 23.0 (TID 93) (10.42.0.108, executor 1, partition 10, PROCESS_LOCAL, 14275 bytes) 
+26/12/12 04:41:04 INFO TaskSetManager: Finished task 7.0 in stage 23.0 (TID 90) in 6397 ms on 10.42.0.108 (executor 1) (5/11)
+26/12/12 04:41:12 INFO TaskSetManager: Starting task 0.0 in stage 24.0 (TID 94) (10.42.2.55, executor 2, partition 0, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:12 INFO TaskSetManager: Finished task 9.0 in stage 23.0 (TID 92) in 8674 ms on 10.42.2.55 (executor 2) (6/11)
+26/12/12 04:41:12 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on 10.42.2.55:34903 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:41:12 INFO TaskSetManager: Starting task 1.0 in stage 24.0 (TID 95) (10.42.2.55, executor 2, partition 1, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:12 INFO TaskSetManager: Finished task 8.0 in stage 23.0 (TID 91) in 10386 ms on 10.42.2.55 (executor 2) (7/11)
+26/12/12 04:41:12 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 10.42.2.55:34903 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:41:19 INFO TaskSetManager: Starting task 2.0 in stage 24.0 (TID 96) (10.42.2.55, executor 2, partition 2, PROCESS_LOCAL, 17064 bytes) 
+26/12/12 04:41:19 INFO TaskSetManager: Finished task 1.0 in stage 24.0 (TID 95) in 6703 ms on 10.42.2.55 (executor 2) (1/11)
+26/12/12 04:41:22 INFO TaskSetManager: Starting task 3.0 in stage 24.0 (TID 97) (10.42.0.108, executor 1, partition 3, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:22 INFO TaskSetManager: Finished task 10.0 in stage 23.0 (TID 93) in 18086 ms on 10.42.0.108 (executor 1) (8/11)
+26/12/12 04:41:22 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on 10.42.0.108:33223 (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:41:23 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 10.42.0.108:33223 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:41:26 INFO TaskSetManager: Starting task 4.0 in stage 24.0 (TID 98) (10.42.2.55, executor 2, partition 4, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:26 INFO TaskSetManager: Finished task 2.0 in stage 24.0 (TID 96) in 7364 ms on 10.42.2.55 (executor 2) (2/11)
+26/12/12 04:41:27 INFO TaskSetManager: Starting task 5.0 in stage 24.0 (TID 99) (10.42.2.55, executor 2, partition 5, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:27 INFO TaskSetManager: Finished task 0.0 in stage 24.0 (TID 94) in 15404 ms on 10.42.2.55 (executor 2) (3/11)
+26/12/12 04:41:39 INFO TaskSetManager: Starting task 6.0 in stage 24.0 (TID 100) (10.42.0.108, executor 1, partition 6, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:39 INFO TaskSetManager: Finished task 4.0 in stage 23.0 (TID 87) in 57877 ms on 10.42.0.108 (executor 1) (9/11)
+26/12/12 04:41:39 INFO TaskSetManager: Starting task 7.0 in stage 24.0 (TID 101) (10.42.2.55, executor 2, partition 7, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:39 INFO TaskSetManager: Finished task 5.0 in stage 24.0 (TID 99) in 12219 ms on 10.42.2.55 (executor 2) (4/11)
+26/12/12 04:41:41 INFO TaskSetManager: Starting task 8.0 in stage 24.0 (TID 102) (10.42.0.108, executor 1, partition 8, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:41 INFO TaskSetManager: Finished task 3.0 in stage 24.0 (TID 97) in 19184 ms on 10.42.0.108 (executor 1) (5/11)
+26/12/12 04:41:42 INFO TaskSetManager: Starting task 9.0 in stage 24.0 (TID 103) (10.42.2.55, executor 2, partition 9, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:42 INFO TaskSetManager: Finished task 4.0 in stage 24.0 (TID 98) in 16284 ms on 10.42.2.55 (executor 2) (6/11)
+26/12/12 04:41:46 INFO TaskSetManager: Starting task 10.0 in stage 24.0 (TID 104) (10.42.2.55, executor 2, partition 10, PROCESS_LOCAL, 17073 bytes) 
+26/12/12 04:41:46 INFO TaskSetManager: Finished task 7.0 in stage 24.0 (TID 101) in 6966 ms on 10.42.2.55 (executor 2) (7/11)
+26/12/12 04:41:51 INFO TaskSetManager: Finished task 6.0 in stage 24.0 (TID 100) in 12898 ms on 10.42.0.108 (executor 1) (8/11)
+26/12/12 04:41:53 INFO TaskSetManager: Finished task 10.0 in stage 24.0 (TID 104) in 6671 ms on 10.42.2.55 (executor 2) (9/11)
+26/12/12 04:41:57 INFO TaskSetManager: Finished task 3.0 in stage 23.0 (TID 86) in 76487 ms on 10.42.1.55 (executor 4) (10/11)
+26/12/12 04:41:58 INFO TaskSetManager: Finished task 9.0 in stage 24.0 (TID 103) in 15355 ms on 10.42.2.55 (executor 2) (10/11)
+26/12/12 04:41:58 INFO TaskSetManager: Finished task 8.0 in stage 24.0 (TID 102) in 17421 ms on 10.42.0.108 (executor 1) (11/11)
+26/12/12 04:41:58 INFO TaskSchedulerImpl: Removed TaskSet 24.0, whose tasks have all completed, from pool 
+26/12/12 04:41:58 INFO DAGScheduler: ShuffleMapStage 24 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) finished in 77.110 s
+26/12/12 04:41:58 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:41:58 INFO DAGScheduler: running: Set(ShuffleMapStage 23)
+26/12/12 04:41:58 INFO DAGScheduler: waiting: Set()
+26/12/12 04:41:58 INFO DAGScheduler: failed: Set()
+26/12/12 04:42:19 INFO TaskSetManager: Finished task 0.0 in stage 23.0 (TID 83) in 98169 ms on 10.42.1.55 (executor 4) (11/11)
+26/12/12 04:42:19 INFO TaskSchedulerImpl: Removed TaskSet 23.0, whose tasks have all completed, from pool 
+26/12/12 04:42:19 INFO DAGScheduler: ShuffleMapStage 23 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) finished in 98.437 s
+26/12/12 04:42:19 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:42:19 INFO DAGScheduler: running: Set()
+26/12/12 04:42:19 INFO DAGScheduler: waiting: Set()
+26/12/12 04:42:19 INFO DAGScheduler: failed: Set()
+26/12/12 04:42:19 INFO ShufflePartitionsUtil: For shuffle(7, 8), advisory target size: 67108864, actual target size 67108864, minimum partition size: 1048576
+26/12/12 04:42:19 INFO DAGScheduler: Registering RDD 62 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) as input to shuffle 9
+26/12/12 04:42:19 INFO DAGScheduler: Got map stage job 13 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) with 13 output partitions
+26/12/12 04:42:19 INFO DAGScheduler: Final stage: ShuffleMapStage 27 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137)
+26/12/12 04:42:19 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 25, ShuffleMapStage 26)
+26/12/12 04:42:19 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:42:19 INFO DAGScheduler: Submitting ShuffleMapStage 27 (MapPartitionsRDD[62] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137), which has no missing parents
+26/12/12 04:42:20 INFO MemoryStore: Block broadcast_37 stored as values in memory (estimated size 44.4 KiB, free 1048.5 MiB)
+26/12/12 04:42:20 INFO MemoryStore: Block broadcast_37_piece0 stored as bytes in memory (estimated size 19.7 KiB, free 1048.5 MiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 19.7 KiB, free: 1048.7 MiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_36_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 7.5 KiB, free: 1048.7 MiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_36_piece0 on 10.42.0.108:33223 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO SparkContext: Created broadcast 37 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:42:20 INFO DAGScheduler: Submitting 13 missing tasks from ShuffleMapStage 27 (MapPartitionsRDD[62] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12))
+26/12/12 04:42:20 INFO TaskSchedulerImpl: Adding task set 27.0 with 13 tasks resource profile 0
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_36_piece0 on 10.42.2.55:34903 in memory (size: 7.5 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO TaskSetManager: Starting task 0.0 in stage 27.0 (TID 105) (10.42.1.55, executor 4, partition 0, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:20 INFO TaskSetManager: Starting task 1.0 in stage 27.0 (TID 106) (10.42.2.55, executor 2, partition 1, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:20 INFO TaskSetManager: Starting task 2.0 in stage 27.0 (TID 107) (10.42.0.108, executor 1, partition 2, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:20 INFO TaskSetManager: Starting task 3.0 in stage 27.0 (TID 108) (10.42.1.55, executor 4, partition 3, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:20 INFO TaskSetManager: Starting task 4.0 in stage 27.0 (TID 109) (10.42.2.55, executor 2, partition 4, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:20 INFO TaskSetManager: Starting task 5.0 in stage 27.0 (TID 110) (10.42.0.108, executor 1, partition 5, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_35_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 7.3 KiB, free: 1048.8 MiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_35_piece0 on 10.42.0.108:33223 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_35_piece0 on 10.42.2.55:34903 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Removed broadcast_35_piece0 on 10.42.1.55:39443 in memory (size: 7.3 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on 10.42.2.55:34903 (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on 10.42.0.108:33223 (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 7 to 10.42.2.55:52204
+26/12/12 04:42:20 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 7 to 10.42.0.108:37350
+26/12/12 04:42:20 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.42.2.55:52204
+26/12/12 04:42:20 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on 10.42.1.55:39443 (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:42:20 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.42.0.108:37350
+26/12/12 04:42:21 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 7 to 10.42.1.55:41424
+26/12/12 04:42:22 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.42.1.55:41424
+26/12/12 04:42:29 INFO TaskSetManager: Starting task 6.0 in stage 27.0 (TID 111) (10.42.2.55, executor 2, partition 6, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:29 INFO TaskSetManager: Finished task 1.0 in stage 27.0 (TID 106) in 9644 ms on 10.42.2.55 (executor 2) (1/13)
+26/12/12 04:42:36 INFO TaskSetManager: Starting task 7.0 in stage 27.0 (TID 112) (10.42.2.55, executor 2, partition 7, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:36 INFO TaskSetManager: Finished task 4.0 in stage 27.0 (TID 109) in 16585 ms on 10.42.2.55 (executor 2) (2/13)
+26/12/12 04:42:44 INFO TaskSetManager: Starting task 8.0 in stage 27.0 (TID 113) (10.42.0.108, executor 1, partition 8, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:44 INFO TaskSetManager: Finished task 2.0 in stage 27.0 (TID 107) in 24421 ms on 10.42.0.108 (executor 1) (3/13)
+26/12/12 04:42:46 INFO TaskSetManager: Finished task 6.0 in stage 27.0 (TID 111) in 16440 ms on 10.42.2.55 (executor 2) (4/13)
+26/12/12 04:42:46 INFO TaskSetManager: Starting task 9.0 in stage 27.0 (TID 114) (10.42.2.55, executor 2, partition 9, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:49 INFO TaskSetManager: Starting task 10.0 in stage 27.0 (TID 115) (10.42.2.55, executor 2, partition 10, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:49 INFO TaskSetManager: Finished task 7.0 in stage 27.0 (TID 112) in 13058 ms on 10.42.2.55 (executor 2) (5/13)
+26/12/12 04:42:52 INFO TaskSetManager: Starting task 11.0 in stage 27.0 (TID 116) (10.42.2.55, executor 2, partition 11, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:52 INFO TaskSetManager: Finished task 9.0 in stage 27.0 (TID 114) in 6608 ms on 10.42.2.55 (executor 2) (6/13)
+26/12/12 04:42:57 INFO TaskSetManager: Starting task 12.0 in stage 27.0 (TID 117) (10.42.0.108, executor 1, partition 12, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:42:57 INFO TaskSetManager: Finished task 5.0 in stage 27.0 (TID 110) in 36957 ms on 10.42.0.108 (executor 1) (7/13)
+26/12/12 04:42:57 INFO TaskSetManager: Finished task 10.0 in stage 27.0 (TID 115) in 7855 ms on 10.42.2.55 (executor 2) (8/13)
+26/12/12 04:42:58 INFO TaskSetManager: Finished task 12.0 in stage 27.0 (TID 117) in 1061 ms on 10.42.0.108 (executor 1) (9/13)
+26/12/12 04:42:59 INFO TaskSetManager: Finished task 11.0 in stage 27.0 (TID 116) in 6600 ms on 10.42.2.55 (executor 2) (10/13)
+26/12/12 04:42:59 INFO TaskSetManager: Finished task 8.0 in stage 27.0 (TID 113) in 15011 ms on 10.42.0.108 (executor 1) (11/13)
+26/12/12 04:43:01 INFO TaskSetManager: Finished task 0.0 in stage 27.0 (TID 105) in 40746 ms on 10.42.1.55 (executor 4) (12/13)
+26/12/12 04:43:02 INFO TaskSetManager: Finished task 3.0 in stage 27.0 (TID 108) in 42576 ms on 10.42.1.55 (executor 4) (13/13)
+26/12/12 04:43:02 INFO TaskSchedulerImpl: Removed TaskSet 27.0, whose tasks have all completed, from pool 
+26/12/12 04:43:02 INFO DAGScheduler: ShuffleMapStage 27 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) finished in 42.911 s
+26/12/12 04:43:02 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:43:02 INFO DAGScheduler: running: Set()
+26/12/12 04:43:02 INFO DAGScheduler: waiting: Set()
+26/12/12 04:43:02 INFO DAGScheduler: failed: Set()
+26/12/12 04:43:02 INFO ShufflePartitionsUtil: For shuffle(9, 8), advisory target size: 67108864, actual target size 67108864, minimum partition size: 1048576
+26/12/12 04:43:03 INFO DAGScheduler: Registering RDD 69 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) as input to shuffle 10
+26/12/12 04:43:03 INFO DAGScheduler: Got map stage job 14 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) with 13 output partitions
+26/12/12 04:43:03 INFO DAGScheduler: Final stage: ShuffleMapStage 31 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137)
+26/12/12 04:43:03 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 30, ShuffleMapStage 29)
+26/12/12 04:43:03 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:43:03 INFO DAGScheduler: Submitting ShuffleMapStage 31 (MapPartitionsRDD[69] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137), which has no missing parents
+26/12/12 04:43:03 INFO MemoryStore: Block broadcast_38 stored as values in memory (estimated size 65.4 KiB, free 1048.5 MiB)
+26/12/12 04:43:03 INFO MemoryStore: Block broadcast_38_piece0 stored as bytes in memory (estimated size 28.3 KiB, free 1048.4 MiB)
+26/12/12 04:43:03 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 28.3 KiB, free: 1048.7 MiB)
+26/12/12 04:43:03 INFO SparkContext: Created broadcast 38 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:43:03 INFO DAGScheduler: Submitting 13 missing tasks from ShuffleMapStage 31 (MapPartitionsRDD[69] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12))
+26/12/12 04:43:03 INFO TaskSchedulerImpl: Adding task set 31.0 with 13 tasks resource profile 0
+26/12/12 04:43:03 INFO TaskSetManager: Starting task 0.0 in stage 31.0 (TID 118) (10.42.0.108, executor 1, partition 0, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:03 INFO TaskSetManager: Starting task 1.0 in stage 31.0 (TID 119) (10.42.2.55, executor 2, partition 1, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:03 INFO TaskSetManager: Starting task 2.0 in stage 31.0 (TID 120) (10.42.0.108, executor 1, partition 2, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:03 INFO TaskSetManager: Starting task 3.0 in stage 31.0 (TID 121) (10.42.2.55, executor 2, partition 3, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:03 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on 10.42.2.55:34903 (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:03 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on 10.42.0.108:33223 (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:03 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 9 to 10.42.2.55:52204
+26/12/12 04:43:03 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 9 to 10.42.0.108:37350
+26/12/12 04:43:03 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.42.2.55:52204
+26/12/12 04:43:04 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.42.0.108:37350
+26/12/12 04:43:07 INFO TaskSetManager: Starting task 4.0 in stage 31.0 (TID 122) (10.42.1.55, executor 4, partition 4, ANY, 9289 bytes) 
+26/12/12 04:43:07 INFO TaskSetManager: Starting task 5.0 in stage 31.0 (TID 123) (10.42.1.55, executor 4, partition 5, ANY, 9289 bytes) 
+26/12/12 04:43:08 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on 10.42.1.55:39443 (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 9 to 10.42.1.55:41424
+26/12/12 04:43:09 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.42.1.55:41424
+26/12/12 04:43:14 INFO TaskSetManager: Starting task 6.0 in stage 31.0 (TID 124) (10.42.2.55, executor 2, partition 6, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:14 INFO TaskSetManager: Finished task 1.0 in stage 31.0 (TID 119) in 10680 ms on 10.42.2.55 (executor 2) (1/13)
+26/12/12 04:43:18 INFO TaskSetManager: Starting task 7.0 in stage 31.0 (TID 125) (10.42.2.55, executor 2, partition 7, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:18 INFO TaskSetManager: Finished task 3.0 in stage 31.0 (TID 121) in 14602 ms on 10.42.2.55 (executor 2) (2/13)
+26/12/12 04:43:19 INFO TaskSetManager: Starting task 8.0 in stage 31.0 (TID 126) (10.42.0.108, executor 1, partition 8, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:20 INFO TaskSetManager: Finished task 0.0 in stage 31.0 (TID 118) in 16396 ms on 10.42.0.108 (executor 1) (3/13)
+26/12/12 04:43:26 INFO TaskSetManager: Starting task 9.0 in stage 31.0 (TID 127) (10.42.0.108, executor 1, partition 9, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:26 INFO TaskSetManager: Finished task 2.0 in stage 31.0 (TID 120) in 22651 ms on 10.42.0.108 (executor 1) (4/13)
+26/12/12 04:43:27 INFO TaskSetManager: Starting task 10.0 in stage 31.0 (TID 128) (10.42.2.55, executor 2, partition 10, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:27 INFO TaskSetManager: Finished task 6.0 in stage 31.0 (TID 124) in 13671 ms on 10.42.2.55 (executor 2) (5/13)
+26/12/12 04:43:31 INFO TaskSetManager: Starting task 11.0 in stage 31.0 (TID 129) (10.42.2.55, executor 2, partition 11, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:31 INFO TaskSetManager: Finished task 7.0 in stage 31.0 (TID 125) in 13698 ms on 10.42.2.55 (executor 2) (6/13)
+26/12/12 04:43:34 INFO TaskSetManager: Starting task 12.0 in stage 31.0 (TID 130) (10.42.0.108, executor 1, partition 12, NODE_LOCAL, 9289 bytes) 
+26/12/12 04:43:34 INFO TaskSetManager: Finished task 8.0 in stage 31.0 (TID 126) in 14594 ms on 10.42.0.108 (executor 1) (7/13)
+26/12/12 04:43:40 INFO TaskSetManager: Finished task 12.0 in stage 31.0 (TID 130) in 6454 ms on 10.42.0.108 (executor 1) (8/13)
+26/12/12 04:43:41 INFO TaskSetManager: Finished task 10.0 in stage 31.0 (TID 128) in 13154 ms on 10.42.2.55 (executor 2) (9/13)
+26/12/12 04:43:42 INFO TaskSetManager: Finished task 9.0 in stage 31.0 (TID 127) in 16614 ms on 10.42.0.108 (executor 1) (10/13)
+26/12/12 04:43:43 INFO TaskSetManager: Finished task 11.0 in stage 31.0 (TID 129) in 11640 ms on 10.42.2.55 (executor 2) (11/13)
+26/12/12 04:43:52 INFO TaskSetManager: Finished task 5.0 in stage 31.0 (TID 123) in 44648 ms on 10.42.1.55 (executor 4) (12/13)
+26/12/12 04:43:53 INFO TaskSetManager: Finished task 4.0 in stage 31.0 (TID 122) in 45617 ms on 10.42.1.55 (executor 4) (13/13)
+26/12/12 04:43:53 INFO DAGScheduler: ShuffleMapStage 31 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) finished in 49.685 s
+26/12/12 04:43:53 INFO TaskSchedulerImpl: Removed TaskSet 31.0, whose tasks have all completed, from pool 
+26/12/12 04:43:53 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:43:53 INFO DAGScheduler: running: Set()
+26/12/12 04:43:53 INFO DAGScheduler: waiting: Set()
+26/12/12 04:43:53 INFO DAGScheduler: failed: Set()
+26/12/12 04:43:53 INFO ShufflePartitionsUtil: For shuffle(10), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/12 04:43:53 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/12 04:43:53 INFO CodeGenerator: Code generated in 280.843432 ms
+26/12/12 04:43:53 INFO DAGScheduler: Registering RDD 72 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) as input to shuffle 11
+26/12/12 04:43:53 INFO DAGScheduler: Got map stage job 15 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) with 1 output partitions
+26/12/12 04:43:53 INFO DAGScheduler: Final stage: ShuffleMapStage 36 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137)
+26/12/12 04:43:53 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 35)
+26/12/12 04:43:54 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:43:54 INFO DAGScheduler: Submitting ShuffleMapStage 36 (MapPartitionsRDD[72] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137), which has no missing parents
+26/12/12 04:43:54 INFO MemoryStore: Block broadcast_39 stored as values in memory (estimated size 65.0 KiB, free 1048.4 MiB)
+26/12/12 04:43:54 INFO MemoryStore: Block broadcast_39_piece0 stored as bytes in memory (estimated size 27.6 KiB, free 1048.3 MiB)
+26/12/12 04:43:54 INFO BlockManagerInfo: Added broadcast_39_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 27.6 KiB, free: 1048.7 MiB)
+26/12/12 04:43:54 INFO SparkContext: Created broadcast 39 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:43:54 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 36 (MapPartitionsRDD[72] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:43:54 INFO TaskSchedulerImpl: Adding task set 36.0 with 1 tasks resource profile 0
+26/12/12 04:43:54 INFO TaskSetManager: Starting task 0.0 in stage 36.0 (TID 131) (10.42.2.55, executor 2, partition 0, NODE_LOCAL, 9007 bytes) 
+26/12/12 04:43:54 INFO BlockManagerInfo: Added broadcast_39_piece0 in memory on 10.42.2.55:34903 (size: 27.6 KiB, free: 2.2 GiB)
+26/12/12 04:43:54 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 10 to 10.42.2.55:52204
+26/12/12 04:43:54 INFO TaskSetManager: Finished task 0.0 in stage 36.0 (TID 131) in 394 ms on 10.42.2.55 (executor 2) (1/1)
+26/12/12 04:43:54 INFO TaskSchedulerImpl: Removed TaskSet 36.0, whose tasks have all completed, from pool 
+26/12/12 04:43:54 INFO DAGScheduler: ShuffleMapStage 36 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) finished in 0.515 s
+26/12/12 04:43:54 INFO DAGScheduler: looking for newly runnable stages
+26/12/12 04:43:54 INFO DAGScheduler: running: Set()
+26/12/12 04:43:54 INFO DAGScheduler: waiting: Set()
+26/12/12 04:43:54 INFO DAGScheduler: failed: Set()
+26/12/12 04:43:54 INFO CodeGenerator: Code generated in 82.255737 ms
+26/12/12 04:43:54 INFO SparkContext: Starting job: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137
+26/12/12 04:43:54 INFO DAGScheduler: Got job 16 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) with 1 output partitions
+26/12/12 04:43:54 INFO DAGScheduler: Final stage: ResultStage 42 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137)
+26/12/12 04:43:54 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 41)
+26/12/12 04:43:54 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:43:54 INFO DAGScheduler: Submitting ResultStage 42 (MapPartitionsRDD[75] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137), which has no missing parents
+26/12/12 04:43:54 INFO MemoryStore: Block broadcast_40 stored as values in memory (estimated size 15.7 KiB, free 1048.3 MiB)
+26/12/12 04:43:55 INFO MemoryStore: Block broadcast_40_piece0 stored as bytes in memory (estimated size 7.1 KiB, free 1048.3 MiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Added broadcast_40_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 7.1 KiB, free: 1048.7 MiB)
+26/12/12 04:43:55 INFO SparkContext: Created broadcast 40 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:43:55 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 42 (MapPartitionsRDD[75] at collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) (first 15 tasks are for partitions Vector(0))
+26/12/12 04:43:55 INFO TaskSchedulerImpl: Adding task set 42.0 with 1 tasks resource profile 0
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_39_piece0 on 10.42.2.55:34903 in memory (size: 27.6 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_39_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 27.6 KiB, free: 1048.7 MiB)
+26/12/12 04:43:55 INFO TaskSetManager: Starting task 0.0 in stage 42.0 (TID 132) (10.42.2.55, executor 2, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_37_piece0 on 10.42.2.55:34903 in memory (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_37_piece0 on 10.42.0.108:33223 in memory (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_37_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 19.7 KiB, free: 1048.7 MiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_37_piece0 on 10.42.1.55:39443 in memory (size: 19.7 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Added broadcast_40_piece0 in memory on 10.42.2.55:34903 (size: 7.1 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 11 to 10.42.2.55:52204
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_38_piece0 on 10.42.0.108:33223 in memory (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_38_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 28.3 KiB, free: 1048.8 MiB)
+26/12/12 04:43:55 INFO TaskSetManager: Finished task 0.0 in stage 42.0 (TID 132) in 404 ms on 10.42.2.55 (executor 2) (1/1)
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_38_piece0 on 10.42.2.55:34903 in memory (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO TaskSchedulerImpl: Removed TaskSet 42.0, whose tasks have all completed, from pool 
+26/12/12 04:43:55 INFO BlockManagerInfo: Removed broadcast_38_piece0 on 10.42.1.55:39443 in memory (size: 28.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:55 INFO DAGScheduler: ResultStage 42 (collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137) finished in 0.648 s
+26/12/12 04:43:55 INFO DAGScheduler: Job 16 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 04:43:55 INFO TaskSchedulerImpl: Killing all running tasks in stage 42: Stage finished
+26/12/12 04:43:55 INFO DAGScheduler: Job 16 finished: collect at /opt/app/jobs/../src/openalex_lake/bench/runner.py:137, took 0.799893 s
+26/12/12 04:43:58 INFO CodeGenerator: Code generated in 340.947281 ms
+26/12/12 04:43:58 INFO MemoryStore: Block broadcast_41 stored as values in memory (estimated size 32.0 KiB, free 1048.5 MiB)
+26/12/12 04:43:58 INFO MemoryStore: Block broadcast_41_piece0 stored as bytes in memory (estimated size 4.6 KiB, free 1048.5 MiB)
+26/12/12 04:43:58 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 4.6 KiB, free: 1048.8 MiB)
+26/12/12 04:43:58 INFO SparkContext: Created broadcast 41 from broadcast at SparkWrite.java:193
+26/12/12 04:43:58 INFO AppendDataExec: Start processing data source write support: IcebergBatchWrite(table=lake.bench.runs, format=PARQUET). The input RDD has 6 partitions.
+26/12/12 04:43:58 INFO SparkContext: Starting job: append at <unknown>:0
+26/12/12 04:43:58 INFO DAGScheduler: Got job 17 (append at <unknown>:0) with 6 output partitions
+26/12/12 04:43:58 INFO DAGScheduler: Final stage: ResultStage 43 (append at <unknown>:0)
+26/12/12 04:43:58 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 04:43:58 INFO DAGScheduler: Missing parents: List()
+26/12/12 04:43:58 INFO DAGScheduler: Submitting ResultStage 43 (MapPartitionsRDD[81] at append at <unknown>:0), which has no missing parents
+26/12/12 04:43:58 INFO MemoryStore: Block broadcast_42 stored as values in memory (estimated size 32.1 KiB, free 1048.5 MiB)
+26/12/12 04:43:58 INFO MemoryStore: Block broadcast_42_piece0 stored as bytes in memory (estimated size 12.3 KiB, free 1048.5 MiB)
+26/12/12 04:43:58 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 (size: 12.3 KiB, free: 1048.8 MiB)
+26/12/12 04:43:58 INFO SparkContext: Created broadcast 42 from broadcast at DAGScheduler.scala:1611
+26/12/12 04:43:58 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 43 (MapPartitionsRDD[81] at append at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/12/12 04:43:58 INFO TaskSchedulerImpl: Adding task set 43.0 with 6 tasks resource profile 0
+26/12/12 04:43:58 INFO TaskSetManager: Starting task 0.0 in stage 43.0 (TID 133) (10.42.0.108, executor 1, partition 0, PROCESS_LOCAL, 8998 bytes) 
+26/12/12 04:43:58 INFO TaskSetManager: Starting task 1.0 in stage 43.0 (TID 134) (10.42.2.55, executor 2, partition 1, PROCESS_LOCAL, 8998 bytes) 
+26/12/12 04:43:58 INFO TaskSetManager: Starting task 2.0 in stage 43.0 (TID 135) (10.42.1.55, executor 4, partition 2, PROCESS_LOCAL, 8998 bytes) 
+26/12/12 04:43:58 INFO TaskSetManager: Starting task 3.0 in stage 43.0 (TID 136) (10.42.0.108, executor 1, partition 3, PROCESS_LOCAL, 8998 bytes) 
+26/12/12 04:43:58 INFO TaskSetManager: Starting task 4.0 in stage 43.0 (TID 137) (10.42.2.55, executor 2, partition 4, PROCESS_LOCAL, 8998 bytes) 
+26/12/12 04:43:58 INFO TaskSetManager: Starting task 5.0 in stage 43.0 (TID 138) (10.42.1.55, executor 4, partition 5, PROCESS_LOCAL, 21877 bytes) 
+26/12/12 04:43:59 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on 10.42.2.55:34903 (size: 12.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:59 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on 10.42.0.108:33223 (size: 12.3 KiB, free: 2.2 GiB)
+26/12/12 04:43:59 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on 10.42.1.55:39443 (size: 12.3 KiB, free: 2.2 GiB)
+26/12/12 04:44:00 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on 10.42.2.55:34903 (size: 4.6 KiB, free: 2.2 GiB)
+26/12/12 04:44:00 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on 10.42.0.108:33223 (size: 4.6 KiB, free: 2.2 GiB)
+26/12/12 04:44:01 INFO TaskSetManager: Finished task 1.0 in stage 43.0 (TID 134) in 2526 ms on 10.42.2.55 (executor 2) (1/6)
+26/12/12 04:44:01 INFO TaskSetManager: Finished task 4.0 in stage 43.0 (TID 137) in 2517 ms on 10.42.2.55 (executor 2) (2/6)
+26/12/12 04:44:01 INFO PythonAccumulatorV2: Connected to AccumulatorServer at host: 127.0.0.1 port: 56947
+26/12/12 04:44:01 INFO TaskSetManager: Finished task 0.0 in stage 43.0 (TID 133) in 3082 ms on 10.42.0.108 (executor 1) (3/6)
+26/12/12 04:44:01 INFO TaskSetManager: Finished task 3.0 in stage 43.0 (TID 136) in 3083 ms on 10.42.0.108 (executor 1) (4/6)
+26/12/12 04:44:04 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on 10.42.1.55:39443 (size: 4.6 KiB, free: 2.2 GiB)
+26/12/12 04:44:07 INFO TaskSetManager: Finished task 2.0 in stage 43.0 (TID 135) in 8822 ms on 10.42.1.55 (executor 4) (5/6)
+26/12/12 04:44:09 INFO TaskSetManager: Finished task 5.0 in stage 43.0 (TID 138) in 10370 ms on 10.42.1.55 (executor 4) (6/6)
+26/12/12 04:44:09 INFO TaskSchedulerImpl: Removed TaskSet 43.0, whose tasks have all completed, from pool 
+26/12/12 04:44:09 INFO DAGScheduler: ResultStage 43 (append at <unknown>:0) finished in 10.523 s
+26/12/12 04:44:09 INFO DAGScheduler: Job 17 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 04:44:09 INFO TaskSchedulerImpl: Killing all running tasks in stage 43: Stage finished
+26/12/12 04:44:09 INFO DAGScheduler: Job 17 finished: append at <unknown>:0, took 10.660171 s
+26/12/12 04:44:09 INFO AppendDataExec: Data source write support IcebergBatchWrite(table=lake.bench.runs, format=PARQUET) is committing.
+26/12/12 04:44:09 INFO SparkWrite: Committing append with 1 new data files to table lake.bench.runs
+26/12/12 04:44:13 INFO SnapshotProducer: Committed snapshot 2442926968742900960 (MergeAppend)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_34_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_31_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:44:13 INFO LoggingMetricsReporter: Received metrics report: CommitReport{tableName=lake.bench.runs, snapshotId=2442926968742900960, sequenceNumber=185, operation=append, commitMetrics=CommitMetricsResult{totalDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT3.953740032S, count=1}, attempts=CounterResult{unit=COUNT, value=1}, addedDataFiles=CounterResult{unit=COUNT, value=1}, removedDataFiles=null, totalDataFiles=CounterResult{unit=COUNT, value=185}, addedDeleteFiles=null, addedEqualityDeleteFiles=null, addedPositionalDeleteFiles=null, addedDVs=null, removedDeleteFiles=null, removedEqualityDeleteFiles=null, removedPositionalDeleteFiles=null, removedDVs=null, totalDeleteFiles=CounterResult{unit=COUNT, value=0}, addedRecords=CounterResult{unit=COUNT, value=1}, removedRecords=null, totalRecords=CounterResult{unit=COUNT, value=185}, addedFilesSizeInBytes=CounterResult{unit=BYTES, value=30534}, removedFilesSizeInBytes=null, totalFilesSizeInBytes=CounterResult{unit=BYTES, value=5027665}, addedPositionalDeletes=null, removedPositionalDeletes=null, totalPositionalDeletes=CounterResult{unit=COUNT, value=0}, addedEqualityDeletes=null, removedEqualityDeletes=null, totalEqualityDeletes=CounterResult{unit=COUNT, value=0}, manifestsCreated=null, manifestsReplaced=null, manifestsKept=null, manifestEntriesProcessed=null}, metadata={engine-version=3.5.6, app-id=spark-6592e0075de84598b1f5ca099f0d2506, engine-name=spark, iceberg-version=Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821)}}
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_33_piece0 on 10.42.2.55:34903 in memory (size: 4.5 KiB, free: 2.2 GiB)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_33_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:44:14 INFO SparkWrite: Committed in 5190 ms
+26/12/12 04:44:14 INFO AppendDataExec: Data source write support IcebergBatchWrite(table=lake.bench.runs, format=PARQUET) committed.
+  E2.cite_flow.default                                   r0 ok     wall=  234.20s shuffleR=   1651.5MB spill=    0.0MB task p50/max=27923/73737ms joins=SortMergeJoin:2
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_33_piece0 on 10.42.0.108:33223 in memory (size: 4.5 KiB, free: 2.2 GiB)
+done: benchmarks/results/large/runs.csv and lake.bench.runs
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_32_piece0 on 10.42.2.55:34903 in memory (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_32_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 3.8 KiB, free: 1048.8 MiB)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_32_piece0 on 10.42.0.108:33223 in memory (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_32_piece0 on 10.42.1.55:39443 in memory (size: 3.8 KiB, free: 2.2 GiB)
+26/12/12 04:44:14 INFO BlockManagerInfo: Removed broadcast_30_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 4.5 KiB, free: 1048.8 MiB)
+26/12/12 04:44:15 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/12 04:44:15 INFO BlockManagerInfo: Removed broadcast_29_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 3.8 KiB, free: 1048.8 MiB)
+26/12/12 04:44:15 INFO SparkUI: Stopped Spark web UI at http://openalex-bench-513006a26886ff03-driver-svc.lake.svc:4040
+26/12/12 04:44:15 INFO BlockManagerInfo: Removed broadcast_42_piece0 on openalex-bench-513006a26886ff03-driver-svc.lake.svc:7079 in memory (size: 12.3 KiB, free: 1048.8 MiB)
+26/12/12 04:44:15 INFO BlockManagerInfo: Removed broadcast_42_piece0 on 10.42.1.55:39443 in memory (size: 12.3 KiB, free: 2.2 GiB)
+26/12/12 04:44:15 INFO BlockManagerInfo: Removed broadcast_42_piece0 on 10.42.2.55:34903 in memory (size: 12.3 KiB, free: 2.2 GiB)
+26/12/12 04:44:15 INFO BlockManagerInfo: Removed broadcast_42_piece0 on 10.42.0.108:33223 in memory (size: 12.3 KiB, free: 2.2 GiB)
+26/12/12 04:44:15 INFO KubernetesClusterSchedulerBackend: Shutting down all executors
+26/12/12 04:44:15 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Asking each executor to shut down
+26/12/12 04:44:16 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+26/12/12 04:44:24 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/12 04:44:25 INFO MemoryStore: MemoryStore cleared
+26/12/12 04:44:25 INFO BlockManager: BlockManager stopped
+26/12/12 04:44:25 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/12 04:44:25 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/12 04:44:25 INFO SparkContext: Successfully stopped SparkContext
+26/12/12 04:44:26 INFO ShutdownHookManager: Shutdown hook called
+26/12/12 04:44:26 INFO ShutdownHookManager: Deleting directory /tmp/spark-0314a5a0-afbf-4236-ae3b-32c0e085ead1
+26/12/12 04:44:26 INFO ShutdownHookManager: Deleting directory /tmp/spark-scratch/spark-52b72387-d9ab-4b35-9e5a-52ae08ecf606/pyspark-d5238e47-4519-42a8-a299-95450647b541
+26/12/12 04:44:26 INFO ShutdownHookManager: Deleting directory /tmp/spark-aae58366-aed9-417b-8d5f-c6dfc6036ce5
+26/12/12 04:44:26 INFO ShutdownHookManager: Deleting directory /tmp/spark-scratch/spark-52b72387-d9ab-4b35-9e5a-52ae08ecf606
+26/12/12 04:44:26 INFO ShutdownHookManager: Deleting directory /tmp/spark-cd71614d-a3c7-41d4-b884-9cac9558f7d9
+26/12/12 04:44:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-cfc07a21-afc9-4ac1-8387-a2fee5f8db2f
+26/12/12 04:44:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-eb085d94-159b-4f5b-b8c1-bc30a44baaaf
+26/12/12 04:44:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-800d7fcc-e71a-430e-9c50-0679e9c90481
+26/12/12 04:44:27 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+26/12/12 04:44:27 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+26/12/12 04:44:27 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.

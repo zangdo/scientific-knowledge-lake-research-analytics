@@ -1,0 +1,13 @@
+NAME                                      READY   STATUS      RESTARTS   AGE     IP           NODE         NOMINATED NODE   READINESS GATES
+openalex-bench-fdaebca267ca5461-driver    0/1     Completed   0          4h27m   10.42.1.36   k3s-node-1   <none>           <none>
+openalex-silver-e419b8a267d2505b-driver   0/1     Completed   0          4h19m   10.42.1.38   k3s-node-1   <none>           <none>
+openalex-silver-c9d92fa267e54b84-driver   0/1     Completed   0          3h58m   10.42.1.40   k3s-node-1   <none>           <none>
+openalex-bench-fa9e33a268205be8-driver    0/1     Completed   0          173m    10.42.1.43   k3s-node-1   <none>           <none>
+openalex-bench-f5e978a26840c538-driver    0/1     Completed   0          138m    10.42.1.45   k3s-node-1   <none>           <none>
+openalex-bench-46e20da268506ba1-driver    0/1     Completed   0          121m    10.42.1.47   k3s-node-1   <none>           <none>
+openalex-bench-dab303a2685a94fa-driver    0/1     Completed   0          110m    10.42.1.49   k3s-node-1   <none>           <none>
+openalex-bench-5fc8b5a268695da2-driver    0/1     Completed   0          94m     10.42.1.50   k3s-node-1   <none>           <none>
+openalex-bench-079521a2687b8cd0-driver    0/1     Completed   0          74m     10.42.1.51   k3s-node-1   <none>           <none>
+openalex-bench-513006a26886ff03-driver    0/1     Completed   0          61m     10.42.1.53   k3s-node-1   <none>           <none>
+openalex-bench-d6a347a268917a21-driver    0/1     Completed   0          50m     10.42.2.56   k3s-node-2   <none>           <none>
+openalex-bench-80c37aa268ae3d70-driver    0/1     Completed   0          18m     10.42.1.57   k3s-node-1   <none>           <none>

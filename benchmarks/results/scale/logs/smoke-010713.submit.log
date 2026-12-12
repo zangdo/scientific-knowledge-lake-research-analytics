@@ -1,0 +1,649 @@
+26/12/12 01:07:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 01:07:22 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/12 01:07:24 INFO KerberosConfDriverFeatureStep: You have not specified a krb5.conf file locally or via a ConfigMap. Make sure that you have the krb5.conf locally on the driver image.
+26/12/12 01:07:27 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Pending
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: openalex-spark:3.5.6
+		 container state: waiting
+		 pending reason: ContainerCreating
+26/12/12 01:07:27 INFO LoggingPodStatusWatcherImpl: Waiting for application openalex-bench with application ID spark-47d03139300c405b94ffdcd9fe367914 and submission ID lake:openalex-bench-fdaebca267ca5461-driver to finish...
+26/12/12 01:07:28 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Pending
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: openalex-spark:3.5.6
+		 container state: waiting
+		 pending reason: ContainerCreating
+26/12/12 01:07:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Pending)
+26/12/12 01:07:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Pending)
+26/12/12 01:07:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Pending)
+26/12/12 01:07:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Pending)
+26/12/12 01:07:31 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Pending
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: openalex-spark:3.5.6
+		 container state: waiting
+		 pending reason: ContainerCreating
+26/12/12 01:07:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Pending)
+26/12/12 01:07:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Pending)
+26/12/12 01:07:34 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Running
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: docker.io/library/openalex-spark:3.5.6
+		 container state: running
+		 container started at: 2026-12-12T01:07:33Z
+26/12/12 01:07:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:07:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:08:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:02 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Running
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: docker.io/library/openalex-spark:3.5.6
+		 container state: running
+		 container started at: 2026-12-12T01:07:33Z
+26/12/12 01:09:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:09:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:10:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:11:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:12:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:13:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:46 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:47 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:48 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:49 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:50 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:51 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:52 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:53 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:54 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:55 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:56 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:57 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:58 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:14:59 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:00 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:01 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:02 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:03 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:04 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:05 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:06 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:07 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:08 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:09 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:10 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:11 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:12 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:13 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:14 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:15 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Running
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: docker.io/library/openalex-spark:3.5.6
+		 container state: running
+		 container started at: 2026-12-12T01:07:33Z
+26/12/12 01:15:15 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:16 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:17 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:18 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:19 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:20 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:21 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:22 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:23 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:24 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:25 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:26 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:27 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:28 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:29 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:30 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:31 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:32 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:33 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:34 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:35 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:36 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:37 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:38 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:39 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:40 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:41 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:42 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Running
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: docker.io/library/openalex-spark:3.5.6
+		 container state: terminated
+		 container started at: 2026-12-12T01:07:33Z
+		 container finished at: 2026-12-12T01:15:39Z
+		 exit code: 0
+		 termination reason: Completed
+26/12/12 01:15:42 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:43 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:44 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Running)
+26/12/12 01:15:45 INFO LoggingPodStatusWatcherImpl: State changed, new state: 
+	 pod name: openalex-bench-fdaebca267ca5461-driver
+	 namespace: lake
+	 labels: bench-tag -> smoke-010713, spark-app-name -> openalex-bench, spark-app-selector -> spark-47d03139300c405b94ffdcd9fe367914, spark-role -> driver, spark-version -> 3.5.6
+	 pod uid: 5e7c6d51-8004-4ce1-8317-0169c15b2e5b
+	 creation time: 2026-12-12T01:07:26Z
+	 service account name: spark
+	 volumes: spark-local, pod-template-volume, spark-local-dir-1, spark-conf-volume-driver, kube-api-access-6t2m5
+	 node name: k3s-node-1
+	 start time: 2026-12-12T01:07:26Z
+	 phase: Succeeded
+	 container status: 
+		 container name: spark-kubernetes-driver
+		 container image: docker.io/library/openalex-spark:3.5.6
+		 container state: terminated
+		 container started at: 2026-12-12T01:07:33Z
+		 container finished at: 2026-12-12T01:15:39Z
+		 exit code: 0
+		 termination reason: Completed
+26/12/12 01:15:45 INFO LoggingPodStatusWatcherImpl: Application status for spark-47d03139300c405b94ffdcd9fe367914 (phase: Succeeded)
+26/12/12 01:15:45 INFO LoggingPodStatusWatcherImpl: Container final statuses:
+
+
+	 container name: spark-kubernetes-driver
+	 container image: docker.io/library/openalex-spark:3.5.6
+	 container state: terminated
+	 container started at: 2026-12-12T01:07:33Z
+	 container finished at: 2026-12-12T01:15:39Z
+	 exit code: 0
+	 termination reason: Completed
+26/12/12 01:15:45 INFO LoggingPodStatusWatcherImpl: Application openalex-bench with application ID spark-47d03139300c405b94ffdcd9fe367914 and submission ID lake:openalex-bench-fdaebca267ca5461-driver finished
+26/12/12 01:15:45 INFO ShutdownHookManager: Shutdown hook called
+26/12/12 01:15:45 INFO ShutdownHookManager: Deleting directory /tmp/spark-1c6b4578-61e6-402b-8c23-c37b2f552512
+26/12/12 01:15:45 INFO ShutdownHookManager: Deleting directory /tmp/spark-ac845501-a81d-4934-9ccd-1efe641abc0e

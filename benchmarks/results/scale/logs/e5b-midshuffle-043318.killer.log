@@ -1,0 +1,11 @@
+[2026-12-12 04:34:55.006 UTC] driver_found {"driver": "openalex-bench-513006a26886ff03-driver", "app_id": "spark-6592e0075de84598b1f5ca099f0d2506", "executors": ["3", "2", "1"]}
+[2026-12-12 04:36:40.477 UTC] target_job_running {"stage_ids": [9]}
+[2026-12-12 04:38:48.201 UTC] killed {"stage_id": 13, "stage_attempt": 0, "stage_name": "save at <unknown>:0", "tasks_total": 13, "tasks_complete": 4, "tasks_active": 6, "shuffle_read_bytes_so_far": 477535235, "victim_executor": "3", "victim_running_tasks": 2, "victim_pod": "openalex-bench-large-86f882a268878c79-exec-3", "victim_node": "k3s-node-1", "executors_before": ["3", "2", "1"]}
+[2026-12-12 04:39:05.806 UTC] stage_has_failed_tasks {"stage_id": 13, "attempt": 0, "failed_tasks": 2, "status": "ACTIVE", "failure": "", "seconds_after_kill": 17.6}
+[2026-12-12 04:39:09.996 UTC] driver_marked_executor_lost {"executor": "3", "seconds_after_kill": 21.8, "executors": ["2", "1"]}
+[2026-12-12 04:39:21.941 UTC] stage_retry {"stage_id": 11, "attempt": 1, "status": "ACTIVE", "failure": "", "seconds_after_kill": 33.7}
+[2026-12-12 04:39:26.087 UTC] stage_retry {"stage_id": 12, "attempt": 1, "status": "COMPLETE", "failure": "", "seconds_after_kill": 37.9}
+[2026-12-12 04:39:34.466 UTC] replacement_executor_registered {"executor": "4", "seconds_after_kill": 46.3}
+[2026-12-12 04:39:48.718 UTC] stage_retry {"stage_id": 13, "attempt": 1, "status": "COMPLETE", "failure": "", "seconds_after_kill": 60.5}
+[2026-12-12 04:44:37.660 UTC] driver_finished {"driver_phase": "Succeeded", "seconds_after_kill": 349.5}
+[2026-12-12 04:44:37.661 UTC] xong: 3 stage attempt chạy lại; timeline -> /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e5b-midshuffle-043318.kill.json

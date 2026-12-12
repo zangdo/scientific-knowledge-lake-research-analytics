@@ -1,0 +1,103 @@
+{
+  "tag": "e5b-midshuffle-043318",
+  "description": "E2.cite_flow.default",
+  "events": [
+    {
+      "ts_utc": "2026-12-12 04:34:55.006",
+      "event": "driver_found",
+      "driver": "openalex-bench-513006a26886ff03-driver",
+      "app_id": "spark-6592e0075de84598b1f5ca099f0d2506",
+      "executors": [
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "ts_utc": "2026-12-12 04:36:40.477",
+      "event": "target_job_running",
+      "stage_ids": [
+        9
+      ]
+    },
+    {
+      "ts_utc": "2026-12-12 04:38:48.200",
+      "event": "killed",
+      "stage_id": 13,
+      "stage_attempt": 0,
+      "stage_name": "save at <unknown>:0",
+      "tasks_total": 13,
+      "tasks_complete": 4,
+      "tasks_active": 6,
+      "shuffle_read_bytes_so_far": 477535235,
+      "victim_executor": "3",
+      "victim_running_tasks": 2,
+      "victim_pod": "openalex-bench-large-86f882a268878c79-exec-3",
+      "victim_node": "k3s-node-1",
+      "executors_before": [
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "ts_utc": "2026-12-12 04:39:05.806",
+      "event": "stage_has_failed_tasks",
+      "stage_id": 13,
+      "attempt": 0,
+      "failed_tasks": 2,
+      "status": "ACTIVE",
+      "failure": "",
+      "seconds_after_kill": 17.6
+    },
+    {
+      "ts_utc": "2026-12-12 04:39:09.996",
+      "event": "driver_marked_executor_lost",
+      "executor": "3",
+      "seconds_after_kill": 21.8,
+      "executors": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "ts_utc": "2026-12-12 04:39:21.941",
+      "event": "stage_retry",
+      "stage_id": 11,
+      "attempt": 1,
+      "status": "ACTIVE",
+      "failure": "",
+      "seconds_after_kill": 33.7
+    },
+    {
+      "ts_utc": "2026-12-12 04:39:26.087",
+      "event": "stage_retry",
+      "stage_id": 12,
+      "attempt": 1,
+      "status": "COMPLETE",
+      "failure": "",
+      "seconds_after_kill": 37.9
+    },
+    {
+      "ts_utc": "2026-12-12 04:39:34.466",
+      "event": "replacement_executor_registered",
+      "executor": "4",
+      "seconds_after_kill": 46.3
+    },
+    {
+      "ts_utc": "2026-12-12 04:39:48.718",
+      "event": "stage_retry",
+      "stage_id": 13,
+      "attempt": 1,
+      "status": "COMPLETE",
+      "failure": "",
+      "seconds_after_kill": 60.5
+    },
+    {
+      "ts_utc": "2026-12-12 04:44:37.660",
+      "event": "driver_finished",
+      "driver_phase": "Succeeded",
+      "seconds_after_kill": 349.5
+    }
+  ]
+}

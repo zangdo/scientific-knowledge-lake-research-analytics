@@ -1,0 +1,23 @@
+NAME                                      READY   STATUS      RESTARTS      AGE     IP            NODE         NOMINATED NODE   READINESS GATES
+iceberg-rest-85489b5d76-46rkd             1/1     Running     5 (27h ago)   4d      10.42.0.87    k3s-node-3   <none>           <none>
+minio-0                                   1/1     Running     0             4h35m   10.42.2.45    k3s-node-2   <none>           <none>
+minio-1                                   1/1     Running     1 (27h ago)   42h     10.42.0.85    k3s-node-3   <none>           <none>
+minio-2                                   1/1     Running     0             4h55m   10.42.1.33    k3s-node-1   <none>           <none>
+openalex-bench-079521a2687b8cd0-driver    0/1     Completed   0             74m     10.42.1.51    k3s-node-1   <none>           <none>
+openalex-bench-46e20da268506ba1-driver    0/1     Completed   0             121m    10.42.1.47    k3s-node-1   <none>           <none>
+openalex-bench-513006a26886ff03-driver    0/1     Completed   0             61m     10.42.1.53    k3s-node-1   <none>           <none>
+openalex-bench-5fc8b5a268695da2-driver    0/1     Completed   0             94m     10.42.1.50    k3s-node-1   <none>           <none>
+openalex-bench-80c37aa268ae3d70-driver    0/1     Completed   0             18m     10.42.1.57    k3s-node-1   <none>           <none>
+openalex-bench-d6a347a268917a21-driver    0/1     Completed   0             50m     10.42.2.56    k3s-node-2   <none>           <none>
+openalex-bench-dab303a2685a94fa-driver    0/1     Completed   0             110m    10.42.1.49    k3s-node-1   <none>           <none>
+openalex-bench-f5e978a26840c538-driver    0/1     Completed   0             138m    10.42.1.45    k3s-node-1   <none>           <none>
+openalex-bench-fa9e33a268205be8-driver    0/1     Completed   0             173m    10.42.1.43    k3s-node-1   <none>           <none>
+openalex-bench-fdaebca267ca5461-driver    0/1     Completed   0             4h27m   10.42.1.36    k3s-node-1   <none>           <none>
+openalex-silver-c9d92fa267e54b84-driver   0/1     Completed   0             3h58m   10.42.1.40    k3s-node-1   <none>           <none>
+openalex-silver-e419b8a267d2505b-driver   0/1     Completed   0             4h19m   10.42.1.38    k3s-node-1   <none>           <none>
+postgres-5db9b4d497-6w2d9                 1/1     Running     3 (27h ago)   4d      10.42.0.77    k3s-node-3   <none>           <none>
+spark-history-868859b84f-fk22d            1/1     Running     5 (27h ago)   3d17h   10.42.0.79    k3s-node-3   <none>           <none>
+superset-54d4db5bfb-9nv2p                 1/1     Running     0             2m25s   10.42.0.114   k3s-node-3   <none>           <none>
+trino-coordinator-76446ff9c9-lllhp        1/1     Running     0             2m26s   10.42.0.113   k3s-node-3   <none>           <none>
+trino-worker-8d867644d-fbl6t              1/1     Running     0             2m25s   10.42.2.59    k3s-node-2   <none>           <none>
+trino-worker-8d867644d-kf8v2              1/1     Running     0             2m25s   10.42.1.59    k3s-node-1   <none>           <none>
