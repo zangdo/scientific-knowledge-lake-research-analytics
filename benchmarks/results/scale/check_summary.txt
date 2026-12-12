@@ -1,13 +1,16 @@
 
 === A. DATA SCALE (E2, 3 executor, label scale:exec=3) ===
 workload     tier      n  median_s          min..max    input_rows       rows/s  shuffleMiB    exp_b
-join5        small     2     50.39        48.2..52.6       3036642        60265        72.9        -
+join5        micro     2     22.34        20.8..23.9        453369        20293         0.2        -
+join5        small     2     50.39        48.2..52.6       3036642        60265        72.9     0.43
 join5        medium    2     86.51        76.6..96.5      10733942       124075       250.2     0.43
 join5        large     2    212.61      188.3..236.9      25680474       120785       630.9     1.03
-inst_collab  small     2     12.56        12.0..13.2        571370        45475        24.3        -
+inst_collab  micro     2      9.67         9.3..10.0         93340         9655         0.1        -
+inst_collab  small     2     12.56        12.0..13.2        571370        45475        24.3     0.14
 inst_collab  medium    2     20.40        19.0..21.8       1950325        95621        81.2     0.39
 inst_collab  large     2     33.15        29.6..36.7       5203798       156961       211.3     0.49
-cite_flow    small     2     41.93        41.5..42.3       5354373       127690       139.3        -
+cite_flow    micro     2     10.15         9.0..11.3        428800        42238         0.0        -
+cite_flow    small     2     41.93        41.5..42.3       5354373       127690       139.3     0.56
 cite_flow    medium    2    104.00      101.1..106.9      20039891       192699       520.4     0.69
 cite_flow    large     2    189.41      179.6..199.2      56212660       296786      1456.8     0.58
 

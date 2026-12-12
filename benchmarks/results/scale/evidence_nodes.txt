@@ -1,4 +1,4 @@
 NAME         STATUS   ROLES           AGE     VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
-k3s-node-1   Ready    <none>          2d1h    v1.37.3+k3s1   192.168.1.52    <none>        Ubuntu 24.04.5 LTS   6.8.0-139-generic (amd64)   containerd://2.3.7-k3s1
-k3s-node-2   Ready    <none>          2d1h    v1.37.3+k3s1   192.168.1.53    <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
-k3s-node-3   Ready    control-plane   4d18h   v1.37.3+k3s1   192.168.1.242   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-1   Ready    <none>          2d2h    v1.37.3+k3s1   192.168.1.52    <none>        Ubuntu 24.04.5 LTS   6.8.0-139-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-2   Ready    <none>          2d2h    v1.37.3+k3s1   192.168.1.53    <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+k3s-node-3   Ready    control-plane   4d19h   v1.37.3+k3s1   192.168.1.242   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1

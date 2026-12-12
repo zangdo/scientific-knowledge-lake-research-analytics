@@ -1,0 +1,187 @@
+=== MICRO BUILD 2026-12-12 05:56:03 UTC ===
+[2026-12-12 05:56:08] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 05:56:09] [etl-micro-055608] đã submit: executors=3 job=jobs/silver.py --tier micro --namespace silver_micro --tables works,work_authorships,work_institutions,work_citations --no-dq
+[2026-12-12 05:56:26] [etl-micro-055608] driver = openalex-silver-576fa8a268d2d37d-driver
+[2026-12-12 05:57:11] [etl-micro-055608] executor Running: openalex-silver-micro-6dfd03a268d35cae-exec-1@k3s-node-3 openalex-silver-micro-6dfd03a268d35cae-exec-2@k3s-node-2 openalex-silver-micro-6dfd03a268d35cae-exec-3@k3s-node-1 
+[2026-12-12 06:03:33] [etl-micro-055608] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/etl-micro-055608.driver.log
+[etl-micro] [06:00:18]   works staged: {'bronze_rows': 119487, 'by_reason': {'type_excluded': 7712, 'year_out_of_range': 64550, 'ok': 46098, 'xpac': 1127}, 'duplicate_rows': 0, 'duplicate_rows_ok': 0, 'stage_seconds': 135.61}
+[etl-micro] [06:01:23]   wrote lake.silver_micro.works: 46,098 rows in 54.7s
+[etl-micro] [06:01:44]   wrote lake.silver_micro.work_authorships: 143,952 rows in 17.8s
+[etl-micro] [06:02:04]   wrote lake.silver_micro.work_institutions: 46,670 rows in 16.9s
+[etl-micro] [06:02:24]   wrote lake.silver_micro.work_citations: 382,702 rows in 17.2s
+[etl-micro] [06:02:47] done in 276.69s; Silver data = 0.009 GB
+[2026-12-12 06:03:34] đang bật Trino (1+2) và Superset (0)...
+[2026-12-12 06:04:44] Trino trả lời OK
+[2026-12-12 06:04:44] [dims-micro] chép institutions/topics/sources + authors (semi-join) bằng Trino...
+Dec 12, 2026 6:06:36 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:06:52 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 06:07:01] [check-micro] works không có trong large = 0 (phải = 0); authors dùng/tìm thấy = 115365	115348
+Dec 12, 2026 6:07:06 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:07:15 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:07:26 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:07:52 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:08:02 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:08:20 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:08:29 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:08:36 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:08:50 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:09:00 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:09:08 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:09:20 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:09:35 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:09:48 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 06:10:17] Kích thước từng tier:
+tier   table              rows      data_files  data_bytes
+micro  works              46098     11          3308660
+micro  work_authorships   143952    11          3181685
+micro  work_institutions  46670     11          477597
+micro  work_citations     382702    11          2385364
+micro  authors            115348    1           3258183
+micro  institutions       143455    1           5521019
+micro  topics             4516      1           110770
+large  works              3971813   11          289025703
+large  work_authorships   14990926  11          271484891
+large  work_institutions  5203798   11          34380720
+large  work_citations     52240847  11          312460816
+large  authors            6569764   100         179526418
+large  institutions       143455    6           5865218
+large  topics             4516      1           112008
+[2026-12-12 06:10:22] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 06:10:22] XONG dựng tier: micro
+=== MICRO BENCH 2026-12-12 06:10:22 UTC ===
+[2026-12-12 06:10:22] [e2-micro-x3] E2 tier=micro silver=silver_micro executors=3 repeat=2 warmup=1 verify=0 workloads=all variants=all label=scale:exec=3
+[2026-12-12 06:10:26] đã tắt Trino/Superset để không tranh tài nguyên với Spark (lưu replica ở /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/services_replicas.txt)
+[2026-12-12 06:10:28] [e2-micro-x3-061026] đã submit: executors=3 job=jobs/bench.py run --experiments E2 --tier micro --silver silver_micro --repeat 2 --warmup 1 --label scale:exec=3
+[2026-12-12 06:10:45] [e2-micro-x3-061026] driver = openalex-bench-551c96a268dfeb8d-driver
+[2026-12-12 06:11:31] [e2-micro-x3-061026] executor Running: openalex-bench-micro-ee3892a268e06f15-exec-1@k3s-node-3 openalex-bench-micro-ee3892a268e06f15-exec-2@k3s-node-2 openalex-bench-micro-ee3892a268e06f15-exec-3@k3s-node-1 
+[e2-micro-x3-061026]   E2.join5.default                                     warm ok     wall=   33.46s shuffleR=      0.2MB spill=    0.0MB task p50/max=6205/12998ms joins=BroadcastHashJoin:4
+[e2-micro-x3-061026]   E2.join5.default                                       r0 ok     wall=   23.88s shuffleR=      0.2MB spill=    0.0MB task p50/max=7080/8233ms joins=BroadcastHashJoin:4
+[e2-micro-x3-061026]   E2.join5.default                                       r1 ok     wall=   20.80s shuffleR=      0.2MB spill=    0.0MB task p50/max=5907/8385ms joins=BroadcastHashJoin:4
+[e2-micro-x3-061026]   E2.inst_collab.default                               warm ok     wall=   10.78s shuffleR=      0.1MB spill=    0.0MB task p50/max=3230/4194ms joins=BroadcastHashJoin:1
+[e2-micro-x3-061026]   E2.inst_collab.default                                 r0 ok     wall=    9.99s shuffleR=      0.1MB spill=    0.0MB task p50/max=2896/4112ms joins=BroadcastHashJoin:1
+[e2-micro-x3-061026]   E2.inst_collab.default                                 r1 ok     wall=    9.35s shuffleR=      0.1MB spill=    0.0MB task p50/max=3000/3394ms joins=BroadcastHashJoin:1
+[e2-micro-x3-061026]   E2.cite_flow.default                                 warm ok     wall=   14.57s shuffleR=      0.0MB spill=    0.0MB task p50/max=4604/4720ms joins=BroadcastHashJoin:2
+[e2-micro-x3-061026]   E2.cite_flow.default                                   r0 ok     wall=   11.33s shuffleR=      0.0MB spill=    0.0MB task p50/max=4947/5265ms joins=BroadcastHashJoin:2
+[e2-micro-x3-061026]   E2.cite_flow.default                                   r1 ok     wall=    8.97s shuffleR=      0.0MB spill=    0.0MB task p50/max=3058/3343ms joins=BroadcastHashJoin:2
+[2026-12-12 06:17:49] [e2-micro-x3-061026] XONG (driver Succeeded). Log: /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/logs/e2-micro-x3-061026.driver.log
+[2026-12-12 06:17:49] [e2-micro-x3] tổng thời gian bước: 7 phút
+=== REGEN TIER SIZES 2026-12-12 06:17:49 UTC ===
+[2026-12-12 06:17:51] đang bật Trino (1+2) và Superset (0)...
+[2026-12-12 06:19:04] Trino trả lời OK
+Dec 12, 2026 6:19:09 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:19:29 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:19:40 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:19:48 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:19:57 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:20:07 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:20:16 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:20:26 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:20:35 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:20:43 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:20:52 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:21:01 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:21:10 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:21:18 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:21:27 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:21:35 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:21:44 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:22:16 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:22:26 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:22:37 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:22:46 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:22:54 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:23:09 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:23:21 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:23:34 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:23:47 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:24:00 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:24:08 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+=== EXPORT 2026-12-12 06:24:14 UTC ===
+[2026-12-12 06:24:15] đang bật Trino (1+2) và Superset (1)...
+[2026-12-12 06:24:34] Trino trả lời OK
+Dec 12, 2026 6:24:39 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Dec 12, 2026 6:25:51 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[2026-12-12 06:26:32] đã xuất -> /home/bigdata/scientific-knowledge-lake-research-analytics/benchmarks/results/scale/bench_runs_scale.csv và bench_runs_all.csv
+
+=== A. DATA SCALE (E2, 3 executor, label scale:exec=3) ===
+workload     tier      n  median_s          min..max    input_rows       rows/s  shuffleMiB    exp_b
+join5        micro     2     22.34        20.8..23.9        453369        20293         0.2        -
+join5        small     2     50.39        48.2..52.6       3036642        60265        72.9     0.43
+join5        medium    2     86.51        76.6..96.5      10733942       124075       250.2     0.43
+join5        large     2    212.61      188.3..236.9      25680474       120785       630.9     1.03
+inst_collab  micro     2      9.67         9.3..10.0         93340         9655         0.1        -
+inst_collab  small     2     12.56        12.0..13.2        571370        45475        24.3     0.14
+inst_collab  medium    2     20.40        19.0..21.8       1950325        95621        81.2     0.39
+inst_collab  large     2     33.15        29.6..36.7       5203798       156961       211.3     0.49
+cite_flow    micro     2     10.15         9.0..11.3        428800        42238         0.0        -
+cite_flow    small     2     41.93        41.5..42.3       5354373       127690       139.3     0.56
+cite_flow    medium    2    104.00      101.1..106.9      20039891       192699       520.4     0.69
+cite_flow    large     2    189.41      179.6..199.2      56212660       296786      1456.8     0.58
+
+=== B. SCALE-OUT (E2, tier large) — speedup S(n)=T(1)/T(n), efficiency E(n)=S(n)/n ===
+workload     exec   n  median_s          min..max   speedup     eff    task_time_s  shuffleMiB checksum_ok
+join5           3   2    212.61      188.3..236.9         -       -         1101.8       630.9         yes
+inst_collab     1   2     29.94        25.4..34.5      1.00    1.00           42.5       211.0         yes
+inst_collab     2   2     21.90        21.0..22.8      1.37    0.68           54.5       211.0         yes
+inst_collab     3   2     33.15        29.6..36.7      0.90    0.30          112.1       211.3         yes
+cite_flow       1   2    186.53      186.2..186.9      1.00    1.00          345.7      1456.8         yes
+cite_flow       2   2    141.95      126.9..157.0      1.31    0.66          501.9      1456.8         yes
+cite_flow       3   2    189.41      179.6..199.2      0.98    0.33          968.8      1456.8         yes
+
+=== C. DRIFT (3 executor cuối buổi vs đầu buổi, large) ===
+inst_collab  đầu    33.15s  cuối    35.53s  lệch    7.2%
+cite_flow    đầu   189.41s  cuối   200.45s  lệch    5.8%
+
+=== D. E5b (kill executor giữa shuffle, cite_flow large) ===
+wall=234.20s stage_retries=1 failed_tasks=4 executors_cuối=[3] checksum_khớp=True
+
+=== CẢNH BÁO (0) ===
+không có
+[2026-12-12 06:26:34] XONG export. Mở Superset: http://192.168.1.242:30888 (admin/admin), Spark History: http://192.168.1.242:31808
+=== DONE 2026-12-12 06:26:34 UTC ===

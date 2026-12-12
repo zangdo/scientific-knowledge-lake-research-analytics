@@ -1,0 +1,38 @@
+Apache Superset 4.1.1 — dashboard `openalex-analytics-large` (dựng 2026-12-12 06:35 UTC)
+NodePort :30888 | Login admin/admin | Database: `Trino Lake` (trino://admin@trino.lake.svc.cluster.local:8080/lake)
+Dựng tự động bằng: python3 scripts/analytics/superset_dashboard.py --base-url http://localhost:30888
+
+DATASETS (virtual, SQL lấy từ sql/analytics/trino/*.sql)
+  id  table_name                    kind
+   1  q1a_works_by_year_domain      virtual
+   2  q1b_citation_long_tail        virtual
+   3  q2b_top_countries             virtual
+   4  q3b_emerging_topic_trends     virtual
+   5  q4a_oa_status_by_year         virtual
+   6  q4c_top_sources               virtual
+   7  q5a_top_institution_pairs     virtual
+   8  q5b_institution_degree        virtual
+
+CHARTS (10 = 2 KPI + 8 chart)
+  id  viz_type                 dataset  slice_name
+   1  big_number_total             1     KPI · Tổng số công trình            (3.97M)
+   2  big_number_total             1     KPI · Tổng số trích dẫn             (20.5M)
+   3  echarts_timeseries_bar       1     G1 · Công trình theo năm × lĩnh vực
+   4  echarts_timeseries_line      2     G1 · Đuôi dài trích dẫn (p50/p90/p99)
+   5  echarts_timeseries_bar       3     G2 · Top 30 quốc gia theo số công trình
+   6  echarts_timeseries_line      4     G3 · Xu hướng 5 chủ đề mới nổi
+   7  echarts_area                 5     G4 · Tỷ trọng Open Access theo năm
+   8  table                        6     G4 · Top tạp chí / nguồn
+   9  table                        7     G5 · Cặp viện hợp tác mạnh nhất
+  10  table                        8     G5 · Bậc liên kết của viện (top 25)
+
+DASHBOARD
+  id 1  slug=openalex-analytics-large  published=true  charts=10/10
+  URL: http://192.168.1.242:30888/superset/dashboard/openalex-analytics-large/
+
+GHI CHÚ KỸ THUẬT
+- Superset 4 KHÔNG tự tạo quan hệ dashboard_slices từ position_json; script gắn bằng
+  SQLAlchemy trong pod (`kubectl -n lake exec deploy/superset -- python -c ...`).
+- POST vào collection phải có dấu "/" cuối (/api/v1/dataset/), nếu không Superset trả 308.
+- Cần X-CSRFToken (GET /api/v1/security/csrf_token/) cho mọi POST/PUT, kể cả khi dùng JWT.
+- PUT /api/v1/dataset/{id} không nhận trường `database`/`schema` (immutable).

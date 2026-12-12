@@ -1,0 +1,15 @@
+Dec 12, 2026 6:04:49 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+DELETE
+""
+INSERT: 143455 rows
+DELETE
+""
+INSERT: 4516 rows
+DELETE
+""
+INSERT: 268629 rows
+DELETE
+""
+SET SESSION
+INSERT: 115348 rows

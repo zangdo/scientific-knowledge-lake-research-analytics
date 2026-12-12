@@ -1,4 +1,11 @@
 tier	table	rows	data_files	data_bytes
+micro	works	46098	11	3308660
+micro	work_authorships	143952	11	3181685
+micro	work_institutions	46670	11	477597
+micro	work_citations	382702	11	2385364
+micro	authors	115348	1	3258183
+micro	institutions	143455	1	5521019
+micro	topics	4516	1	110770
 small	works	401217	11	28402032
 small	work_authorships	1511479	11	31239651
 small	work_institutions	571370	11	4553084
