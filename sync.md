@@ -49,6 +49,17 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-11 — Máy 2 (Thành viên B) — Kiểm chứng lại số liệu `large` + soạn kế hoạch & script chạy bổ sung Scale
+- **Đã tính lại toàn bộ `bench_runs.csv` (141 runs) + `plan_final` + log E5 + Spark History.** Những điểm cần sửa khi viết báo cáo, so với `docs/REPORT_WRITING_GUIDE.md` §3:
+  - **E3:** mọi run có `skew_splits = 0`, plan ghi `AQEShuffleRead ... coalesced` (không phải `skewed`). AQE nhanh hơn vì **gộp 200 partition còn ~7**: tổng thời gian task `inst_pairs` giảm từ 214 s xuống 120 s. Skew join **không kích hoạt**. `skew_ratio` giảm từ 6.82 xuống 1.89 chủ yếu do gộp partition. Kết quả này xác nhận giả thuyết ở `ETL_ANALYTICS_BENCHMARKS.md` §5.3: skew nằm ở đầu ra k² cặp, không ở kích thước byte đầu vào.
+  - **E4:** khoảng 00:15–00:20 UTC ngày 11/12, node-2 bị Windows Update restart. Từ `point_lookup/C1` trở đi, app chỉ còn **2 executor / 4 core**: run `point_lookup/C1` r0 mất 337.8 s và có 2 failed task; `join_authorships/C1` và toàn bộ layout `C2` cũng chạy trong tình trạng này. Vì vậy **không so wall-time trực tiếp với A/B**. Dùng `executor_run_s` và `files_scanned` để so.
+  - **E5:** app E5 chỉ có **2 executor**: ID 1 và 2, executor thay thế nhận ID 3. Lúc kill (00:53:23), exec-2 đang **rảnh**, task cuối của nó đã xong lúc 00:53:20. Vì thế `stage_retries = 0`, `failed_tasks = 0`, tức là **chưa có** FetchFailed hay tính lại theo lineage. Mới chứng minh được executor thay thế lên sau ~33 s và checksum khớp. Thời gian E5 so với E2 không so sánh được: E5 `cite_flow` chạy 2 executor mà chỉ mất 114.9 s, trong khi baseline 3 executor mất 158.6 s, nghĩa là môi trường dao động mạnh giữa các phiên.
+  - **E1a:** `bhj` và `shj` ngang nhau trong mức nhiễu (trung bình 25.99 s và 25.77 s, n = 3).
+  - **E2:** **thiếu data scale** (đề bài bắt buộc *"repeat ... on increasingly large subsets"*) và thiếu scale-out 1→2→3.
+- **Đã soạn [`docs/SCALE_RERUN_PLAN.md`](./docs/SCALE_RERUN_PLAN.md) + `scripts/scale/`** (`run_all.sh`, preflight, sửa thứ tự MinIO, dựng `lake.silver_{micro,small,medium}`, E2 với x1/x2/x3 executor, drift check, E5b kill giữa shuffle, export, `50_check.py`).
+- **Ngày 12/12:** Máy 2 điều khiển, script chạy trong `tmux` trên VM Master `k3s-node-3`. **Máy 1 và Máy 3 chỉ cần:** tạm dừng Windows Update, đặt chế độ không ngủ khi cắm sạc, tắt Docker Desktop, bật VM theo Mục 4.1 của plan (Master trước).
+- Chưa chạy gì trên cụm (cụm đang tắt).
+
 ### 2026-12-11 — Máy 1 — Export kết quả `large` + bằng chứng cụm & viết `docs/REPORT_WRITING_GUIDE.md`
 - **Export số liệu & bằng chứng cụm:** đã xuất toàn bộ `benchmarks/results/large/bench_runs.csv` (141 runs E1–E5), `silver_dq_report.csv`, 10 file bằng chứng cụm/MinIO/Trino/Spark History/Superset/E5 trong `benchmarks/results/large/evidence/`, và 12 bảng Gold nhẹ trong `benchmarks/results/large/gold/` lên GitHub.
 - **3 bảng Gold lớn (`>= 60 MB`):** đã đóng gói vào `benchmarks/results/large/gold_large_tables.zip` (`128.3 MB`, đã thêm vào `.gitignore` cùng 3 file gốc `author_impact.csv`, `institution_collab_edges.csv`, `institution_topic_impact.csv`) để gửi riêng qua Google Drive/email. Bên máy viết báo cáo chỉ cần giải nén vào `benchmarks/results/large/gold/`.

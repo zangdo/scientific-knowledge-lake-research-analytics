@@ -1,0 +1,15 @@
+# Pod template cho executor Spark (spark.kubernetes.executor.podTemplateFile).
+# Mục đích: mỗi node chạy TỐI ĐA 1 executor, để "1 -> 2 -> 3 executor" đúng nghĩa
+# "1 -> 2 -> 3 node" trong thí nghiệm scale-out, và lần chạy 3 executor giống lần 10/12
+# (3 executor nằm trên 3 node: 10.42.0.x / 10.42.1.x / 10.42.2.x).
+# Nhãn spark-role=executor do Spark tự gắn cho mọi executor pod.
+apiVersion: v1
+kind: Pod
+spec:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              spark-role: executor
+          topologyKey: kubernetes.io/hostname
