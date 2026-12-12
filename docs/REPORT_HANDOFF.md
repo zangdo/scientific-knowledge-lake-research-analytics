@@ -53,6 +53,14 @@ Cách dùng: giải nén 3 CSV vào `benchmarks/results/large/gold/` (đúng tê
 Các file đã nằm trong Git nhưng cũng khá nặng: `top_sources.csv` (22,5 MB),
 `institution_output.csv` (10,4 MB), `institution_degree.csv` (5,7 MB) — **không cần tải thêm**.
 
+> **✅ Đã kiểm chứng zip còn là bản hiện tại (2026-12-12):**
+> - SHA256 từng file **trong zip trùng khít** file CSV đang có trong `benchmarks/results/large/gold/`
+>   (`author_impact 9F6257A5…`, `institution_collab_edges 825356C7…`, `institution_topic_impact 3EB6F529…`).
+> - Snapshot mới nhất của 3 bảng Iceberg tương ứng là **2026-12-10 19:01–19:02 UTC**; đợt rerun
+>   11–12/12 **không** ghi lại Gold (chỉ tạo `silver_{micro,small,medium}` và bảng thí nghiệm `lake.exp`).
+> - Row count khớp: `author_impact` **2.021.879**, `institution_collab_edges` **2.516.440**,
+>   `institution_topic_impact` **390.005**.
+
 ---
 
 ## 3. Số liệu chốt (dùng nguyên văn)

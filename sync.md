@@ -58,6 +58,7 @@
   raw OpenAlex `*.gz`/`*.parquet` ~22 GB (nằm trên MinIO).
   Đã push được (dưới ngưỡng 100 MB): `gold/top_sources.csv` 22,5 MB, `gold/institution_output.csv` 10,4 MB,
   `gold/institution_degree.csv` 5,7 MB, `scale/bench_runs_all.csv` 2,1 MB. Git pack hiện ~164 KiB + loose ~19 MiB, không có file nào > 100 MB trong lịch sử.
+- **Kiểm chứng `gold_large_tables.zip` còn dùng được:** SHA256 trong zip **trùng khít** 3 CSV hiện có (`9F6257A5…`, `825356C7…`, `3EB6F529…`); snapshot gần nhất của `gold.author_impact` (12-10 19:01 UTC), `gold.institution_collab_edges` (19:02), `gold.institution_topic_impact` (18:56) → rerun 11–12/12 không ghi lại Gold; row count khớp **2.021.879 / 2.516.440 / 390.005**. Kết luận: **không cần nén lại zip**.
 
 ### 2026-12-12 — Toàn cụm 3 node — Bổ sung tier `micro` (đủ 4 tier) + Dashboard Superset (2 KPI + 8 chart)
 - **Mục tiêu:** đóng 2 việc còn thiếu của gói lite: (1) tier `micro` để `tier_sizes.tsv` đủ **4 tier** theo §6 `docs/SCALE_RERUN_PLAN.md`; (2) dashboard Superset cho Chương 7 (trước đó `0 chart / 0 dashboard`).
