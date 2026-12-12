@@ -42,12 +42,18 @@
 | Node | Máy | VM (VirtualBox) | MAC Adapter 1 | IP LAN gần nhất | SSH / sudo | Snapshot | Repo trong VM |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `k3s-node-1` | Máy 1 | `D:\VMs\k3s-node-1` (**4 vCPU / 10 GB** / 120 GB) | `08:00:27:c2:5a:38` | **`192.168.1.244`** (Wi-Fi `Giai Tich 4`, 2026-12-10; host `192.168.1.224`). Bridged qua `Intel(R) Wi-Fi 6 AX201 160MHz` | Key `ed25519` từ Windows host; `bigdata` sudo `NOPASSWD` (`/etc/sudoers.d/bigdata`) | `clean-node-ready` | — |
-| `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (**4 vCPU** / 10 GB / 120 GB) | `08:00:27:21:43:45` | **`192.168.1.241`** (Wi-Fi `Giai Tich 4`, 2026-12-10). NIC1 = **Bridged** qua card Wi-Fi `Killer(R) Wi-Fi 6 AX1650i` của Máy 2 (host Windows `192.168.1.3` từ 2026-12-11, trước là `.240`), đã xóa rule NAT `2222` → `ssh bigdata@192.168.1.241` | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
+| `k3s-node-2` | Máy 2 | `D:\VMs\k3s-node-2` (**4 vCPU** / 10 GB / 120 GB) | `08:00:27:21:43:45` | **`192.168.1.53`** (Wi-Fi `Giai Tich 4`, DHCP cấp lại 2026-12-12; trước đó `.241` từ 2026-12-10). NIC1 = **Bridged** qua card Wi-Fi `Killer(R) Wi-Fi 6 AX1650i` của Máy 2 (host Windows hiện `192.168.1.51`), đã xóa rule NAT `2222` → `ssh bigdata@192.168.1.53` | Key `ed25519` từ Windows host; `bigdata` sudo **không cần mật khẩu** (`/etc/sudoers.d/90-bigdata`) | `clean-node-ready` | `~/scientific-knowledge-lake-research-analytics` |
 | `k3s-node-3` | Máy 3 (`DESKTOP-MHFC8K5`, remote) | `D:\VMs\k3s-node-2` (4 vCPU / 16 GB / 120 GB, hostname `k3s-node-3`, **`paravirtprovider=kvm` + `hpet=off`** từ 2026-12-10) | `08:00:27:49:0b:fc` | **`192.168.1.242` tĩnh** (từ 2026-12-10; trước đó DHCP, có lần cấp nhầm `.10`). Wi-Fi `Giai Tich 4`, host `192.168.1.239`. IP cũ `192.168.4.108` chỉ còn trong SAN chứng chỉ và qua `198.18.0.22` Cloudflare Tunnel | `bigdata` / `bigdata` (cloud-init `ssh_pwauth`), sudo `NOPASSWD` | *(chưa chụp)* | Host: `D:\Project4`; VM: `~/scientific-knowledge-lake-research-analytics` |
 
 ---
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
+
+### 2026-12-12 — `k3s-node-2` (Máy 2) — Bật lại VM, vào lại cụm với IP mới `192.168.1.53`
+- VM tắt từ 2026-12-11 nên lease DHCP `.241` hết hạn; router cấp **`192.168.1.53`** (tìm bằng quét LAN + MAC `08-00-27-21-43-45`). Host Windows giờ là `192.168.1.51`.
+- `k3s-agent` tự khởi động lại 4 lần trong lúc nhận IP mới (`NodeIPs changed`, `error getting node subnet`), rồi ổn định từ 00:41 UTC: node `Ready`, InternalIP và annotation flannel `public-ip` đều là `.53`, pod CIDR vẫn `10.42.2.0/24`. Ping qua VXLAN tới `10.42.0.0` (node-3) và `10.42.1.0` (node-1) đều thông.
+- `/` `rw`, NTP đồng bộ sau khi restart `systemd-timesyncd`. Pod trên node-2: `lake/minio-0` (đúng node gốc theo `format.json`, lỗi #19), `lake/trino-worker`, `kube-system/svclb-traefik`, đều `Running`.
+- **Máy 1:** SSH vào node-2 giờ là `ssh bigdata@192.168.1.53`. Nếu muốn giữ IP cố định như Master, có thể đặt IP tĩnh cho node-2 bằng netplan (cách ở lỗi #17).
 
 ### 2026-12-11 — Máy 2 (Thành viên B) — Kiểm chứng lại số liệu `large` + soạn kế hoạch & script chạy bổ sung Scale
 - **Đã tính lại toàn bộ `bench_runs.csv` (141 runs) + `plan_final` + log E5 + Spark History.** Những điểm cần sửa khi viết báo cáo, so với `docs/REPORT_WRITING_GUIDE.md` §3:
