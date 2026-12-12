@@ -53,6 +53,7 @@
 - VM tắt từ 2026-12-11 nên lease DHCP `.241` hết hạn; router cấp **`192.168.1.53`** (tìm bằng quét LAN + MAC `08-00-27-21-43-45`). Host Windows giờ là `192.168.1.51`.
 - `k3s-agent` tự khởi động lại 4 lần trong lúc nhận IP mới (`NodeIPs changed`, `error getting node subnet`), rồi ổn định từ 00:41 UTC: node `Ready`, InternalIP và annotation flannel `public-ip` đều là `.53`, pod CIDR vẫn `10.42.2.0/24`. Ping qua VXLAN tới `10.42.0.0` (node-3) và `10.42.1.0` (node-1) đều thông.
 - `/` `rw`, NTP đồng bộ sau khi restart `systemd-timesyncd`. Pod trên node-2: `lake/minio-0` (đúng node gốc theo `format.json`, lỗi #19), `lake/trino-worker`, `kube-system/svclb-traefik`, đều `Running`.
+- 07:43 (giờ VN), ổ USB `D:` của Máy 2 lại rớt (lỗi #15; Event `Partition/Diagnostic` 1006, `exfat` 50 *Delayed Write Failed* trên `VBox.log`). Lần này VirtualBox tự **pause** VM thay vì để guest lỗi ghi. Đã `poweroff` + bật lại headless: `/` `rw`, ext4 `clean`, IP vẫn `.53`, node `Ready`, 3 pod `Running`. Sáng nay ổ còn rớt lúc 07:15:32, đúng 1 s sau khi rút sạc (`Kernel-Power` 105 `AcOnline=false`). Trên Máy 2, *USB selective suspend* đang **tắt khi cắm sạc** nhưng **bật khi chạy pin**, nên phải cắm sạc suốt buổi.
 - **Máy 1:** SSH vào node-2 giờ là `ssh bigdata@192.168.1.53`. Nếu muốn giữ IP cố định như Master, có thể đặt IP tĩnh cho node-2 bằng netplan (cách ở lỗi #17).
 
 ### 2026-12-11 — Máy 2 (Thành viên B) — Kiểm chứng lại số liệu `large` + soạn kế hoạch & script chạy bổ sung Scale
