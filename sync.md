@@ -49,6 +49,16 @@
 
 ## 3. Nhật Ký Đồng Bộ (Mới Nhất Ở Trên)
 
+### 2026-12-12 — Máy 2 — Bàn giao viết báo cáo: `docs/REPORT_HANDOFF.md` + rà soát file nặng
+- **Tạo [`docs/REPORT_HANDOFF.md`](./docs/REPORT_HANDOFF.md)** cho người viết báo cáo/slide: bản đồ dữ liệu trong Git, danh sách file **không** đẩy lên được (kèm kích thước + cách lấy), **toàn bộ số liệu chốt** (E1a 5 lần đo, E1b, E2 4 tier + scale-out, E3, E4, E5b, dashboard), bản đồ **15 ảnh** `screenshots/01–15`, bố cục 8 chương + slide 15–20 phút, danh sách **điều được nói / không được nói**, lệnh tái lập và checklist nộp.
+- **Đánh dấu cảnh báo đầu [`docs/REPORT_WRITING_GUIDE.md`](./docs/REPORT_WRITING_GUIDE.md):** file này viết trước đợt rerun nên số E1–E5 cũ; chỉ rõ 5 điểm phải dùng bản mới (E5b, E3 coalesced, E1a rerun, E2 đủ 4 tier, dashboard đã có).
+- **File nặng không nằm trong Git** (đã bị `.gitignore` chặn, cần gửi qua Drive/email):
+  `gold_large_tables.zip` **128,3 MB**, `gold/author_impact.csv` **290,0 MB**,
+  `gold/institution_collab_edges.csv` **109,5 MB**, `gold/institution_topic_impact.csv` **60,0 MB**;
+  raw OpenAlex `*.gz`/`*.parquet` ~22 GB (nằm trên MinIO).
+  Đã push được (dưới ngưỡng 100 MB): `gold/top_sources.csv` 22,5 MB, `gold/institution_output.csv` 10,4 MB,
+  `gold/institution_degree.csv` 5,7 MB, `scale/bench_runs_all.csv` 2,1 MB. Git pack hiện ~164 KiB + loose ~19 MiB, không có file nào > 100 MB trong lịch sử.
+
 ### 2026-12-12 — Toàn cụm 3 node — Bổ sung tier `micro` (đủ 4 tier) + Dashboard Superset (2 KPI + 8 chart)
 - **Mục tiêu:** đóng 2 việc còn thiếu của gói lite: (1) tier `micro` để `tier_sizes.tsv` đủ **4 tier** theo §6 `docs/SCALE_RERUN_PLAN.md`; (2) dashboard Superset cho Chương 7 (trước đó `0 chart / 0 dashboard`).
 - **Micro (05:56–06:26 UTC, 30 phút, `tmux micro` trên master):**

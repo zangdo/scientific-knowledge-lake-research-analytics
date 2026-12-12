@@ -1,5 +1,17 @@
 # Hướng Dẫn Viết Báo Cáo Kỹ Thuật & Slide Bảo Vệ — Project 4
 
+> **⚠️ ĐỌC TRƯỚC — cập nhật 2026-12-12:** tài liệu này viết trước đợt *Scale rerun*, nên **một số
+> số liệu E1–E5 ở đây đã bị thay thế**. Bản chuẩn để viết báo cáo là
+> **[`docs/REPORT_HANDOFF.md`](./REPORT_HANDOFF.md)** (số liệu chốt, ảnh 01–15, điều được/không
+> được nói, checklist). Các điểm lệch quan trọng:
+> - **E5:** dùng **E5b 12/12** (`stage_retries = 1`, `failed_tasks = 4`), không dùng bản 10/12
+>   (exec-2 rảnh, `stage_retries = 0`).
+> - **E3:** `skew_splits = 0` ở mọi run → AQE nhanh hơn nhờ **gộp partition (200 → 7)**, không
+>   phải skew join; salted chậm hơn baseline.
+> - **E1a:** dùng bản rerun 5 lần đo (SMJ 27,6 / SHJ 20,4 / BHJ 25,4 s).
+> - **E2:** đã có đủ **4 tier** (`micro` bổ sung 12/12) + scale-out có kết quả âm ở 3 executor.
+> - **Superset:** dashboard đã có (10 chart) — `docs/SUPERSET_DASHBOARD.md`.
+
 > **Mục đích tài liệu này:** Hướng dẫn chi tiết cho thành viên nhóm (hoặc AI Agent trên máy viết báo cáo) tổng hợp toàn bộ kết quả thực nghiệm thật trên cụm 3 node K3s thành **Final Technical Report** và **Slide thuyết trình 15–20 phút** đạt chuẩn tiêu chí chấm điểm của đề bài `BDSP_6_Project_Topics_2026.pdf` (Project 4: *Scientific Knowledge Lake: Large-Scale Research Analytics*).
 >
 > **Giả định đầu vào:** Máy viết báo cáo đã:
